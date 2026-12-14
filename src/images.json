@@ -1,222 +1,334 @@
 {
- "container-crane.jpg": [
-  1024,
-  1024
- ],
- "container-factory.jpg": [
-  1248,
-  832
- ],
- "container-hero.jpg": [
-  1344,
-  756
- ],
- "container-interior.jpg": [
-  895,
-  1120
- ],
- "ecom-hero.jpg": [
-  895,
-  1120
- ],
- "ecom-prep.jpg": [
-  1344,
-  756
- ],
- "ecom-studio.jpg": [
-  1248,
-  832
- ],
- "ecom-toys.jpg": [
-  1024,
-  1024
- ],
- "electronics-accessories.jpg": [
-  1248,
-  832
- ],
- "electronics-burnin.jpg": [
-  895,
-  1120
- ],
- "electronics-hero.jpg": [
-  1152,
-  864
- ],
- "electronics-reels.jpg": [
-  1024,
-  1024
- ],
- "electronics-smt.jpg": [
-  1344,
-  756
- ],
- "gym-floor.jpg": [
-  1344,
-  756
- ],
- "gym-hero.png": [
-  1024,
-  1024
- ],
- "gym-plates.jpg": [
-  895,
-  1120
- ],
- "gym-welding.jpg": [
-  1248,
-  832
- ],
- "home-factory.jpg": [
-  1344,
-  756
- ],
- "home-hero-3d.jpg": [
-  1494,
-  640
- ],
- "home-inspection.jpg": [
-  1024,
-  1024
- ],
- "home-loading.jpg": [
-  1344,
-  756
- ],
- "home-market.jpg": [
-  844,
-  562
- ],
- "home-port.jpg": [
-  1248,
-  832
- ],
- "kitchen-commercial.jpg": [
-  1344,
-  756
- ],
- "kitchen-cookware.jpg": [
-  1344,
-  756
- ],
- "kitchen-decor.jpg": [
-  1024,
-  1024
- ],
- "kitchen-droptest.jpg": [
-  895,
-  1120
- ],
- "kitchen-hero.jpg": [
-  895,
-  1120
- ],
- "medical-clinic.jpg": [
-  1344,
-  756
- ],
- "medical-consumables.jpg": [
-  1024,
-  1024
- ],
- "medical-hero.jpg": [
-  1152,
-  864
- ],
- "medical-lab.jpg": [
-  895,
-  1120
- ],
- "wholesale-hero.jpg": [
-  1344,
-  756
- ],
- "wholesale-samples.jpg": [
-  895,
-  1120
- ],
- "equip-hero.jpg": [
-  1024,
-  1024
- ],
- "equip-hotel.jpg": [
-  1248,
-  832
- ],
- "equip-retail.jpg": [
-  1248,
-  832
- ],
- "equip-salon.jpg": [
-  1248,
-  832
- ],
- "equip-school.jpg": [
-  1248,
-  832
- ],
- "equip-solar.jpg": [
-  1248,
-  832
- ],
- "equip-warehouse.jpg": [
-  1248,
-  832
- ],
- "quote-desk.jpg": [
-  895,
-  1120
- ],
- "wholesale-pallets.jpg": [
-  1248,
-  832
- ],
- "cat-outdoor.jpg": [
-  1248,
-  832
- ],
- "cat-storage.jpg": [
-  1248,
-  832
- ],
- "cat-pet.jpg": [
-  1248,
-  832
- ],
- "cat-kitchen-gadgets.jpg": [
-  1248,
-  832
- ],
- "cat-phone.jpg": [
-  1248,
-  832
- ],
- "cat-apparel.jpg": [
-  1248,
-  832
- ],
- "cat-hardware.jpg": [
-  1248,
-  832
- ],
- "cat-fitness.jpg": [
-  1248,
-  832
- ],
- "cat-baby.jpg": [
-  1248,
-  832
- ],
- "cat-beauty.jpg": [
-  1248,
-  832
- ],
- "cat-stationery.jpg": [
-  1248,
-  832
- ],
- "cat-car.jpg": [
-  1248,
-  832
- ]
+"cat-apparel.jpg": [
+1248,
+832
+],
+"cat-appliances.jpg": [
+1248,
+832
+],
+"cat-auto-parts.jpg": [
+1248,
+832
+],
+"cat-baby.jpg": [
+1248,
+832
+],
+"cat-bakery.jpg": [
+1248,
+832
+],
+"cat-bathroom.jpg": [
+1248,
+832
+],
+"cat-beauty.jpg": [
+1248,
+832
+],
+"cat-bottling.jpg": [
+1248,
+832
+],
+"cat-building.jpg": [
+1248,
+832
+],
+"cat-cafe.jpg": [
+1248,
+832
+],
+"cat-car.jpg": [
+1248,
+832
+],
+"cat-cnc.jpg": [
+1248,
+832
+],
+"cat-cold-room.jpg": [
+1248,
+832
+],
+"cat-event.jpg": [
+1248,
+832
+],
+"cat-fitness.jpg": [
+1248,
+832
+],
+"cat-footwear.jpg": [
+1248,
+832
+],
+"cat-furniture.jpg": [
+1248,
+832
+],
+"cat-gaming.jpg": [
+1248,
+832
+],
+"cat-garden.jpg": [
+1248,
+832
+],
+"cat-gifts.jpg": [
+1248,
+832
+],
+"cat-greenhouse.jpg": [
+1248,
+832
+],
+"cat-hardware.jpg": [
+1248,
+832
+],
+"cat-jewelry.jpg": [
+1248,
+832
+],
+"cat-kitchen-gadgets.jpg": [
+1248,
+832
+],
+"cat-kitchen-storage.jpg": [
+1248,
+832
+],
+"cat-laundry.jpg": [
+1248,
+832
+],
+"cat-lighting.jpg": [
+1248,
+832
+],
+"cat-outdoor.jpg": [
+1248,
+832
+],
+"cat-packaging.jpg": [
+1248,
+832
+],
+"cat-party.jpg": [
+1248,
+832
+],
+"cat-pet.jpg": [
+1248,
+832
+],
+"cat-phone.jpg": [
+1248,
+832
+],
+"cat-playground.jpg": [
+1248,
+832
+],
+"cat-smart-home.jpg": [
+1248,
+832
+],
+"cat-sports.jpg": [
+1248,
+832
+],
+"cat-stationery.jpg": [
+1248,
+832
+],
+"cat-steel.jpg": [
+1248,
+832
+],
+"cat-storage.jpg": [
+1248,
+832
+],
+"cat-textiles.jpg": [
+1248,
+832
+],
+"cat-wellness.jpg": [
+1248,
+832
+],
+"container-crane.jpg": [
+1024,
+1024
+],
+"container-factory.jpg": [
+1248,
+832
+],
+"container-hero.jpg": [
+1344,
+756
+],
+"container-interior.jpg": [
+895,
+1120
+],
+"ecom-hero.jpg": [
+895,
+1120
+],
+"ecom-prep.jpg": [
+1344,
+756
+],
+"ecom-studio.jpg": [
+1248,
+832
+],
+"ecom-toys.jpg": [
+1024,
+1024
+],
+"electronics-accessories.jpg": [
+1248,
+832
+],
+"electronics-burnin.jpg": [
+895,
+1120
+],
+"electronics-hero.jpg": [
+1152,
+864
+],
+"electronics-reels.jpg": [
+1024,
+1024
+],
+"electronics-smt.jpg": [
+1344,
+756
+],
+"equip-hero.jpg": [
+1024,
+1024
+],
+"equip-hotel.jpg": [
+1248,
+832
+],
+"equip-retail.jpg": [
+1248,
+832
+],
+"equip-salon.jpg": [
+1248,
+832
+],
+"equip-school.jpg": [
+1248,
+832
+],
+"equip-solar.jpg": [
+1248,
+832
+],
+"equip-warehouse.jpg": [
+1248,
+832
+],
+"gym-floor.jpg": [
+1344,
+756
+],
+"gym-hero.png": [
+1024,
+1024
+],
+"gym-plates.jpg": [
+895,
+1120
+],
+"gym-welding.jpg": [
+1248,
+832
+],
+"home-factory.jpg": [
+1344,
+756
+],
+"home-hero-3d.jpg": [
+1494,
+640
+],
+"home-inspection.jpg": [
+1024,
+1024
+],
+"home-loading.jpg": [
+1344,
+756
+],
+"home-market.jpg": [
+844,
+562
+],
+"home-port.jpg": [
+1248,
+832
+],
+"kitchen-commercial.jpg": [
+1344,
+756
+],
+"kitchen-cookware.jpg": [
+1344,
+756
+],
+"kitchen-decor.jpg": [
+1024,
+1024
+],
+"kitchen-droptest.jpg": [
+895,
+1120
+],
+"kitchen-hero.jpg": [
+895,
+1120
+],
+"medical-clinic.jpg": [
+1344,
+756
+],
+"medical-consumables.jpg": [
+1024,
+1024
+],
+"medical-hero.jpg": [
+1152,
+864
+],
+"medical-lab.jpg": [
+895,
+1120
+],
+"quote-desk.jpg": [
+895,
+1120
+],
+"wholesale-hero.jpg": [
+1344,
+756
+],
+"wholesale-pallets.jpg": [
+1248,
+832
+],
+"wholesale-samples.jpg": [
+895,
+1120
+]
 }
