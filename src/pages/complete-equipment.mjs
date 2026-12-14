@@ -56,6 +56,7 @@ section{padding-block:clamp(80px,9vw,140px)}
 .eh .btn{--btn-bg:${C.y};--btn-ink:${C.ink};--btn-hover:#fff;--btn-hover-ink:${C.ink};min-height:56px}
 .eh .tlink{color:#fff}
 .eh .pic{min-height:min(76svh,720px)}
+.eh .pic .slot-img{object-position:30% 50%}
 .pk-g{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:clamp(32px,5vw,80px)}
 .pk h2{font-size:clamp(2.5rem,4.6vw,4.5rem);line-height:.95;max-width:9ch}
 .pk .intro{margin-top:18px;max-width:34ch}
@@ -123,7 +124,7 @@ section{padding-block:clamp(80px,9vw,140px)}
     <p class="lead rv" style="--i:1">Gyms, kitchens, clinics, hotels, shops and homes. We buy each part from the factory that makes it best, check it, and ship everything as one project to your site.</p>
     <div class="acts rv" style="--i:2"><a class="btn" href="#rfq">Send my floor plan ${arrow}</a><a class="tlink" href="#list">See what ships</a></div>
   </div>
-  <div class="pic slot" data-img="assets/img/home-loading.jpg" data-alt="Cartons stacked inside a shipping container ready for loading">${ph(600, 600, C.navyD)}</div>
+  <div class="pic slot" data-img="assets/img/equip-hero.jpg" data-alt="Newly fitted restaurant and lobby with wrapped pallets of furniture by the door">${ph(600, 600, C.navyD)}</div>
 </section>
 
 <section class="wrap pk" id="list" aria-labelledby="pk-h">
