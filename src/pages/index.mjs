@@ -44,6 +44,9 @@ const board = (() => { const facts = { 0: ['h', 'Shipped your way'], 7: ['f', 'F
 
 const ports = [['Los Angeles, USA', 16, 22], ['New York, USA', 30, 38], ['Vancouver, Canada', 14, 20], ['Manzanillo, Mexico', 18, 25], ['Santos, Brazil', 35, 42], ['Felixstowe, UK', 30, 38], ['Rotterdam, Netherlands', 30, 36], ['Hamburg, Germany', 32, 38], ['Jebel Ali, UAE', 16, 22], ['Jeddah, Saudi Arabia', 20, 26], ['Karachi, Pakistan', 16, 22], ['Nhava Sheva, India', 14, 20], ['Lagos, Nigeria', 35, 45], ['Mombasa, Kenya', 22, 30], ['Durban, South Africa', 24, 30], ['Sydney, Australia', 14, 20], ['Auckland, New Zealand', 18, 24]];
 
+// Drawn stand-in for a category thumbnail until its photo exists
+const thumb = (g, i) => { const pal = [[C.red, C.mar, C.mus], [C.sl, C.ink, C.mus], [C.mar, C.red, C.bg]][g]; const k = (i * 7) % 3;
+  return `<svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="400" height="300" fill="${C.sf}"/><rect x="0" y="230" width="400" height="70" fill="${pal[k]}"/><rect x="${70 + (i * 37) % 80}" y="${120 - (i * 13) % 40}" width="${110 + (i * 17) % 60}" height="${110 + (i * 13) % 40}" fill="${pal[(k + 1) % 3]}"/><circle cx="${270 - (i * 23) % 60}" cy="${170}" r="${40 + (i * 11) % 25}" fill="${pal[(k + 2) % 3]}"/></svg>`; };
 const faq = [
   ['How do you charge for sourcing?', 'You get our fee in writing before you commit to anything. It is usually a percentage of the order value, and inspections or factory visits are priced per visit. Telling us what you need and getting a first plan costs nothing.'],
   ['Is there a minimum order?', 'Minimums are set by each factory, not by us. We often negotiate a smaller first run for a trial, and we can combine goods from several factories into one shipment so each supplier’s minimum stays low.'],
@@ -63,20 +66,51 @@ export default {
   faq,
   css: `
 body{--bg:${C.bg};--sf:${C.sf};--ink:${C.ink};--soft:${C.soft};--accent:${C.sl};--accent-ink:#fff;--f-display:'Inter Tight',system-ui,sans-serif;--f-text:'Inter Tight',system-ui,sans-serif;--track-display:-.04em;--w-display:600;--radius:0;--ax:42%;--ft-bg:${C.red};--ft-ink:#fff;--sel-bg:${C.mus};--sel-ink:${C.ink}}
-.hero{position:relative;padding:0;min-height:min(calc(100svh - 88px),820px);display:flex;align-items:center;background:#e3ddd1;overflow:hidden}
+.hero{position:relative;padding:0;min-height:min(calc(100svh - 250px),700px);display:flex;align-items:center;background:#e3ddd1;overflow:hidden}
 .h3d{position:absolute;top:0;right:0;width:64%;height:100%;object-fit:cover;object-position:88% 60%}
 @media (prefers-reduced-motion:no-preference){.h3d{animation:drift 18s var(--ease-io) infinite alternate}@keyframes drift{to{transform:scale(1.04) translateX(-1%)}}}
 .h-in{position:relative;width:100%;padding-block:clamp(48px,7vh,96px)}
 .hero h1{font-size:clamp(3rem,6.4vw,7rem);line-height:.92;letter-spacing:-.05em}
 .stand{font-size:var(--step-lead,1.375rem);line-height:1.38;max-width:34ch;margin-top:24px;letter-spacing:-.01em}
 .acts{display:flex;flex-wrap:wrap;align-items:center;gap:14px 28px;margin-top:30px}
-.mast{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));height:clamp(180px,22vh,240px)}
-.mt{position:relative;display:block;overflow:hidden;text-decoration:none;color:${C.ink}}
-.mt svg{width:100%;height:100%;transition:transform 900ms var(--ease-out)}
-@media (hover:hover){.mt:hover svg{transform:scale(1.06)}}
-.mt span{position:absolute;left:14px;top:12px;right:14px;font-weight:600;font-size:1.0625rem;line-height:1.2;background:${C.bg};padding:6px 9px;width:max-content;max-width:calc(100% - 28px)}
-.mt:focus-visible{outline-offset:-4px}
 section{padding-block:clamp(72px,8.5vw,120px)}
+.gsw{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;padding-block:20px 0}
+.gs{display:grid;grid-template-columns:96px 1fr 22px;gap:16px;align-items:center;background:${C.sf};padding:12px 18px 12px 12px;text-decoration:none;transition:background-color 200ms ease,transform 160ms var(--ease-out)}
+.gs-i{display:block;aspect-ratio:4/3;overflow:hidden}
+.gs-t b{display:block;font-size:clamp(1.0625rem,1.4vw,1.3125rem);line-height:1.15;letter-spacing:-.02em}
+.gs-t span{display:block;margin-top:4px;font-size:.9375rem;color:var(--soft)}
+.gs>svg{width:22px;height:22px;transition:transform 200ms var(--ease-out)}
+.gs:active{transform:scale(.98)}
+@media (hover:hover){.gs:hover{background:${C.mus}}.gs:hover>svg{transform:translateY(4px) rotate(90deg)}}
+.grp{scroll-margin-top:40px}
+.grp-h{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,4vw,64px);align-items:end}
+.grp-i{display:block;aspect-ratio:16/10;overflow:hidden}
+.grp-i .slot-img,.ct .slot-img{transition:transform 700ms var(--ease-out)}
+.grp h2{font-size:clamp(2.6rem,5.4vw,5.5rem);line-height:.92;letter-spacing:-.05em;max-width:12ch}
+.grp-h p{margin-top:18px;font-size:clamp(1.125rem,1.5vw,1.375rem);max-width:34ch}
+.grp-h .tlink{display:inline-block;margin-top:18px}
+.cg{list-style:none;margin:clamp(40px,5vw,64px) 0 0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:24px 16px}
+.cg a{display:block;text-decoration:none;position:relative}
+.ct{display:block;aspect-ratio:4/3;overflow:hidden}
+.cg h3{margin-top:12px;font-size:1.125rem;line-height:1.2;letter-spacing:-.01em;padding-right:28px}
+.cg a>svg{position:absolute;right:0;bottom:2px;width:20px;height:20px;transition:transform 200ms var(--ease-out)}
+@media (hover:hover){.cg a:hover .slot-img,.grp-i:hover .slot-img{transform:scale(1.05)}.cg a:hover>svg{transform:translateX(5px)}.cg a:hover h3{text-decoration:underline}}
+.grp-ecom{background:${C.sl};color:#fff}
+.grp-ecom h2,.grp-ecom .tlink,.grp-ecom h3{color:#fff}
+.grp-ecom .grp-h{grid-template-columns:minmax(0,7fr) minmax(0,5fr)}
+.grp-ecom .grp-i{order:2}
+.grp-ecom .cg{grid-template-columns:repeat(2,minmax(0,1fr));gap:4px}
+.grp-ecom .cg a{display:grid;grid-template-columns:120px 1fr 24px;gap:18px;align-items:center;background:#3f6075;padding:10px 16px 10px 10px;transition:background-color 200ms ease}
+.grp-ecom .ct{aspect-ratio:4/3}
+.grp-ecom .cg h3{margin:0;font-size:1.25rem;padding:0}
+.grp-ecom .cg a>svg{position:static}
+@media (hover:hover){.grp-ecom .cg a:hover{background:${C.ink}}}
+.grp-equip{background:${C.mar};color:#fff}
+.grp-equip h2,.grp-equip .tlink,.grp-equip h3{color:#fff}
+.grp-equip .cg{grid-template-columns:repeat(4,minmax(0,1fr))}
+.grp-equip .cg li:nth-child(-n+2){grid-column:span 2}
+.grp-equip .cg li:nth-child(-n+2) .ct{aspect-ratio:16/9}
+.grp-equip .cg li:nth-child(-n+2) h3{font-size:1.5rem}
 .intro{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px;row-gap:40px}
 .intro>p.big{grid-column:7/13;font-size:clamp(1.375rem,2.1vw,2rem);line-height:1.25;letter-spacing:-.02em;text-indent:3em}
 .intro .ph{grid-column:1/5;grid-row:2;aspect-ratio:1;margin-top:-8vw;background:${C.sf}}
@@ -117,16 +151,6 @@ section{padding-block:clamp(72px,8.5vw,120px)}
 .cny{margin-top:24px;background:${C.mus};color:${C.ink};padding:14px 16px;font-weight:500}
 .cny[hidden]{display:none}
 .plan small{display:block;margin-top:20px;color:#cdb3aa;font-size:.875rem;max-width:60ch}
-/* who */
-.who{display:grid;grid-template-columns:3fr 9fr;gap:24px}
-.who h2{font-size:clamp(1.75rem,2.4vw,2rem);line-height:1.05}
-.who-c{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px}
-.who-c h3{font-size:clamp(1.375rem,2vw,1.75rem);line-height:1.1;letter-spacing:-.02em}
-.who-c h3 a{text-decoration:none;color:${C.red}}
-.who-c p{margin-top:10px;color:var(--soft);font-size:1rem;line-height:1.45;max-width:28ch}
-.who-c ul{list-style:none;padding:0;margin:18px 0 0}
-.who-c li a{display:block;font-size:clamp(1.0625rem,1.3vw,1.25rem);line-height:1.5;padding:3px 0;text-decoration:none}
-@media (hover:hover){.who-c a:hover{text-decoration:underline;color:${C.red}}}
 /* board */
 .wide{margin-top:56px;aspect-ratio:21/8;overflow:hidden}
 .wide img{object-position:center 60%}
@@ -168,21 +192,24 @@ section{padding-block:clamp(72px,8.5vw,120px)}
   .f-low>div:first-child{display:none}
   .proc-top p{margin-top:20px}
   .plan .lede{margin-bottom:36px}
-  .who{grid-template-columns:1fr}
+  .grp-h,.grp-ecom .grp-h{grid-template-columns:1fr}.grp-ecom .grp-i{order:0}
+  .gsw{gap:8px}.gs{grid-template-columns:1fr;padding:8px 8px 14px}.gs-i{aspect-ratio:16/9}.gs>svg{display:none}
+  .cg{grid-template-columns:repeat(3,minmax(0,1fr))}.grp-equip .cg{grid-template-columns:repeat(2,minmax(0,1fr))}.grp-ecom .cg{grid-template-columns:1fr}
   .faq-row,.faq-head{grid-template-columns:1fr}
   .faq-row h3,.faq-head h2,.faq-row p{grid-column:1}.faq-row p{margin-top:12px}
   .close-g>p{margin-bottom:32px}
 }
 @media (max-width:640px){
-  .mast{grid-template-columns:repeat(3,minmax(0,1fr));height:auto}.mt{aspect-ratio:1}
-  .mt span{font-size:.875rem;left:8px;top:8px;max-width:calc(100% - 16px)}
   .hero h1{font-size:15vw}
   .ctl{grid-template-columns:1fr}
   .gr{grid-template-columns:1fr;gap:4px}
   .board{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
   .tl{background-size:300% 800%;background-position:calc(var(--pc) * 50%) calc(var(--pr) * 14.28%)}
   .cf p{font-size:.9375rem}
-  .who-c{grid-template-columns:1fr;gap:40px}
+  .cg{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 12px}.cg h3{font-size:1rem}
+  .grp-equip .cg li:nth-child(-n+2){grid-column:span 2}
+  .grp-ecom .cg a{grid-template-columns:96px 1fr 20px;gap:14px}.grp-ecom .cg h3{font-size:1.0625rem}
+  .gsw{grid-template-columns:1fr}.gs{grid-template-columns:80px 1fr 20px;padding:10px 16px 10px 10px}.gs-i{aspect-ratio:4/3}.gs>svg{display:block}
 }`,
   body: `
 <section class="hero" aria-labelledby="h1">
@@ -193,9 +220,19 @@ section{padding-block:clamp(72px,8.5vw,120px)}
     <div class="acts rv" style="--i:3"><a class="btn" href="quote.html">Request a free quote ${arrow}</a><a class="tlink" href="#planner">See when your order could land</a></div>
   </div>
 </section>
-<nav class="mast" aria-label="What we source">
-  ${tiles.map(([s, n, svg]) => `<a class="mt" href="${s}.html">${svg}<span>${n}</span></a>`).join('')}
+<nav class="gsw wrap" aria-label="Who are you buying for?">
+  ${GROUPS.map((g, i) => `<a class="gs rv" style="--i:${i}" href="#g-${g.id}"><span class="gs-i slot" data-img="assets/img/${g.img}" data-alt="">${thumb(i, 0)}</span><span class="gs-t"><b>${g.name}</b><span>${g.cats.length} categories</span></span>${arrow}</a>`).join('')}
 </nav>
+
+${GROUPS.map((g, gi) => `<section class="grp grp-${g.id}" id="g-${g.id}" aria-labelledby="g-${g.id}-h">
+  <div class="wrap">
+    <div class="grp-h">
+      <a class="grp-i slot rv" href="${g.hub}" tabindex="-1" aria-hidden="true" data-img="assets/img/${g.img}" data-alt="">${thumb(gi, 0)}</a>
+      <div><h2 id="g-${g.id}-h" class="rv" style="--i:1">${g.name}</h2><p class="rv" style="--i:2">${g.sub}.</p><a class="tlink rv" style="--i:3" href="${g.hub}">${gi === 2 ? 'How complete fit-outs work' : 'How we work with ' + g.name.toLowerCase()}</a></div>
+    </div>
+    <ul class="cg">${g.cats.map(([n, h, img], i) => `<li class="rv" style="--i:${i % 5}"><a href="${h}"><span class="ct slot" data-img="assets/img/${img}" data-alt="">${thumb(gi, i + 1)}</span><h3>${n}</h3>${arrow}</a></li>`).join('')}</ul>
+  </div>
+</section>`).join('\n')}
 
 <section class="wrap intro" aria-label="Why buyers use a sourcing agent">
   <p class="big rv">Most orders from China go wrong between the sample you approved and the cartons that arrive. We work in that gap: we visit the factory, watch production and check the goods before they ship.</p>
@@ -255,14 +292,7 @@ section{padding-block:clamp(72px,8.5vw,120px)}
   </div>
 </section>
 
-<section class="wrap" id="buyers" aria-labelledby="who-h">
-  <div class="who">
-    <h2 id="who-h" class="rv">Three ways<br>we buy</h2>
-    <div class="who-c">
-      ${GROUPS.map((g, i) => `<div class="rv" style="--i:${i}"><h3><a href="${g.hub}">${g.name}</a></h3><p>${g.sub}</p><ul>${g.cats.map(([n, h]) => `<li><a href="${h.replace(/&/g, '&amp;')}">${n}</a></li>`).join('')}</ul></div>`).join('')}
-    </div>
-  </div>
-</section>
+
 
 <div class="wrap pics"><figure class="pp slot rv" data-img="assets/img/home-market.jpg" data-alt="Corridor of a wholesale goods market lined with sample shops"><svg viewBox="0 0 4 3" aria-hidden="true"><rect width="4" height="3" fill="#ccc"/></svg></figure><figure class="pp slot rv" style="--i:1" data-img="assets/img/home-loading.jpg" data-alt="Cartons stacked inside a shipping container ready for loading"><svg viewBox="0 0 4 3" aria-hidden="true"><rect width="4" height="3" fill="#ccc"/></svg></figure></div>
 <section class="brd" aria-label="Shipping">

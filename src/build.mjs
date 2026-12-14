@@ -9,6 +9,7 @@ const header = (p) => {
   const cur = (h) => (h === p.slug + '.html' ? ' aria-current="page"' : '');
   const col = (g) => `<div class="menu-col"><a class="mg" href="${g.hub}"${cur(g.hub)}>${g.name}<span>${g.sub}</span></a>${g.cats.map(([n, h]) => `<a href="${h.replace(/&/g, '&amp;')}">${n}</a>`).join('')}</div>`;
   return `<a class="skip" href="#main">Skip to content</a>
+<div class="sb" aria-hidden="true"><div class="sb-sea"></div><div class="sb-wake"></div><div class="sb-route"><span class="sb-p" style="--x:0" data-x="0"><i></i><em>Shanghai</em></span><span class="sb-p" style="--x:0.3" data-x="0.3"><i></i><em>Singapore</em></span><span class="sb-p" style="--x:0.52" data-x="0.52"><i></i><em>Jebel Ali</em></span><span class="sb-p" style="--x:0.74" data-x="0.74"><i></i><em>Rotterdam</em></span><span class="sb-p" style="--x:1" data-x="1"><i></i><em>Your port</em></span></div><svg class="sb-ship" viewBox="0 0 64 30"><g class="sb-bob"><path d="M2 18h60l-7 10H9Z" fill="#dc1928"/><path d="M2 18h60v3H2z" fill="#952625"/><rect x="10" y="10" width="9" height="8" fill="#e0a912"/><rect x="20" y="10" width="9" height="8" fill="#4a6f84"/><rect x="30" y="10" width="9" height="8" fill="#f2efe8"/><rect x="20" y="3" width="9" height="7" fill="#e0a912"/><rect x="10" y="3" width="9" height="7" fill="#f2efe8"/><rect x="45" y="5" width="10" height="13" fill="#f2efe8"/><rect x="47" y="7" width="6" height="3" fill="#10314f"/><rect x="49" y="0" width="3" height="5" fill="#10314f"/></g></svg></div>
 <header class="hd wrap">
   <a class="brand" href="index.html" aria-label="${BRAND} home">${chop(p.chopFill, p.chopInk)}<span class="bn">${BRAND}</span></a>
   <nav aria-label="Main">
@@ -93,20 +94,22 @@ ${p.script ? `<script>{${p.script}}</script>` : ''}
 };
 
 const IMG = JSON.parse(readFileSync(join(here, 'images.json'), 'utf8'));
-const realImgs = (html) => { let n = 0; return html.replace(/(<(div|figure)[^>]*?class="[^"]*\bslot\b[^"]*"[^>]*?data-img="assets\/img\/([^"]+)" data-alt="([^"]*)"[^>]*>)[\s\S]*?<\/svg>(?=<\/\2>)/g, (m, open, tag, f, alt) => {
+const realImgs = (html) => { let n = 0; return html.replace(/(<(div|figure|span|a)[^>]*?class="[^"]*\bslot\b[^"]*"[^>]*?data-img="assets\/img\/([^"]+)" data-alt="([^"]*)"[^>]*>)[\s\S]*?<\/svg>(?=<\/\2>)/g, (m, open, tag, f, alt) => {
   const d = IMG[f]; if (!d) return m; n++;
   return open.replace(/ data-img="[^"]*" data-alt="[^"]*"/, '').replace('slot', 'slot has-img') + `<img class="slot-img" src="assets/img/${f}" alt="${alt}" width="${d[0]}" height="${d[1]}"${n > 1 ? ' loading="lazy"' : ' fetchpriority="high"'} decoding="async">`; }); };
 const files = readdirSync(join(here, 'pages')).filter((f) => f.endsWith('.mjs'));
 const urls = [];
 for (const f of files) {
-  const p = (await import(pathToFileURL(join(here, 'pages', f)).href + '?' + Date.now())).default;
-  writeFileSync(join(out, `${p.slug}.html`), realImgs(page(p)));
-  urls.push([p.slug === 'index' ? SITE + '/' : `${SITE}/${p.slug}.html`, p.slug === 'index' ? '1.0' : '0.8']);
+  const mod = (await import(pathToFileURL(join(here, 'pages', f)).href + '?' + Date.now())).default;
+  for (const p of [].concat(mod)) {
+    writeFileSync(join(out, `${p.slug}.html`), realImgs(page(p)));
+    urls.push([p.slug === 'index' ? SITE + '/' : `${SITE}/${p.slug}.html`, p.slug === 'index' ? '1.0' : '0.8']);
+  }
 }
 copyFileSync(join(here, 'base.css'), join(out, 'assets', 'base.css'));
 copyFileSync(join(here, 'site.js'), join(out, 'assets', 'site.js'));
 const today = new Date().toISOString().slice(0, 10);
 writeFileSync(join(out, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map(([u, pr]) => `  <url><loc>${u}</loc><lastmod>${today}</lastmod><priority>${pr}</priority></url>`).join('\n')}\n</urlset>\n`);
 writeFileSync(join(out, 'robots.txt'), `User-agent: *\nAllow: /\n\n# AI search crawlers are welcome to read and cite this site\nUser-agent: GPTBot\nAllow: /\nUser-agent: OAI-SearchBot\nAllow: /\nUser-agent: PerplexityBot\nAllow: /\nUser-agent: ClaudeBot\nAllow: /\nUser-agent: Google-Extended\nAllow: /\n\nSitemap: ${SITE}/sitemap.xml\n`);
-console.log('built', files.length, 'pages');
+console.log('built', urls.length, 'pages');
 writeFileSync(join(out, 'llms.txt'), `# ${BRAND}\n\n> China sourcing agent for business buyers worldwide: supplier search and verification, price negotiation, samples, production follow-up, quality inspection and shipping door to door.\n\n## Pages\n- [Home](${SITE}/): how the service works, order timeline planner, FAQ\n${PAGES.map((p) => `- [${p.name}](${SITE}/${p.slug}.html): ${p.sub}`).join('\n')}\n- [Request a quote](${SITE}/quote.html)\n`);

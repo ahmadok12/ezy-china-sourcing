@@ -153,3 +153,28 @@ Nine images are still needed. Two are from the original list and seven are for t
 Add the usual ending to every prompt: `no text, no logos, no brand names, no watermarks, no readable labels`.
 
 Until `equip-hero.jpg` arrives, the hero uses the loading photo you already sent (home-loading.jpg).
+
+---
+
+# Category thumbnails (added 14 Dec 2026)
+
+Twelve new images. Each one is used twice: as the category's thumbnail on the home page and as the hero picture on that category's own page. Make them **3:2, at least 2000 px wide**. Keep the main subject centred, because the home page crops the thumbnails to 4:3.
+
+**Style line (paste at the start of each prompt):** `Clean commercial product photograph, soft daylight from a large window, products neatly arranged on a plain light surface with plenty of space around them, true-to-life colours, shallow but not blurry depth, no people,`
+
+| File | Category | Prompt |
+|---|---|---|
+| `cat-hardware.jpg` | Hardware and tools | hand tools (spanners, pliers, a hammer, screwdrivers), a cordless drill and small trays of screws and bolts laid out on a steel workbench |
+| `cat-stationery.jpg` | Stationery and packaging | notebooks, pens, a stack of printed kraft mailer boxes and a paper shopping bag arranged on a white table |
+| `cat-apparel.jpg` | Apparel and bags | folded T-shirts in several colours, a backpack, a tote bag and fabric swatches on a cutting table |
+| `cat-kitchen-gadgets.jpg` | Kitchen gadgets | silicone utensils, a garlic press, a vegetable chopper, measuring cups and a digital scale on a light kitchen counter |
+| `cat-phone.jpg` | Phone and tech accessories | phone cases, a wireless charger, braided cables, earbuds in their case and a power bank in a tidy grid on a light surface |
+| `cat-storage.jpg` | Home and storage | stackable clear storage boxes, woven baskets, drawer organisers and hangers on open shelving |
+| `cat-pet.jpg` | Pet supplies | a dog bed, stainless steel pet bowls, a rope toy, a collar and lead and a cat scratcher on a light floor |
+| `cat-beauty.jpg` | Beauty tools | makeup brushes in a holder, a hair straightener, a round LED mirror, a facial roller and nail tools on a dressing table |
+| `cat-fitness.jpg` | Fitness accessories | coloured resistance bands, a rolled yoga mat, neoprene dumbbells, a jump rope and a foam roller on a wooden studio floor |
+| `cat-baby.jpg` | Baby products | silicone baby plates and bibs, a baby bottle, a soft plush toy, a teether and a folded muslin blanket on a pale surface |
+| `cat-outdoor.jpg` | Outdoor and camping | a small dome tent, two folding camping chairs, a lantern, a cooler box and enamel mugs on grass at a campsite, daylight |
+| `cat-car.jpg` | Car accessories | a phone mount, a car charger, a small dash camera, a rubber floor mat and a microfibre cleaning kit laid out on a grey surface |
+
+Add the usual ending to every prompt: `no text, no logos, no brand names, no watermarks, no readable labels`.

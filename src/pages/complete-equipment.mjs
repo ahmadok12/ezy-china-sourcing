@@ -3,17 +3,17 @@ const C = { bg: '#e3e7ea', sf: '#d2d9df', ink: '#0e1b26', soft: '#3d4b57', navy:
 const ph = (w, h, f) => `<svg viewBox="0 0 ${w} ${h}" aria-hidden="true"><rect width="${w}" height="${h}" fill="${f}"/></svg>`;
 
 // Each fit-out and the lines that usually ship in it
-const FIT = [
+export const FIT = [
   ['gym', 'Gym and fitness centre', 'gym-equipment.html', ['Power racks, benches and cable stations', 'Selectorised strength machines', 'Treadmills, bikes, rowers and cross-trainers', 'Plates, dumbbells and storage', 'Rubber flooring and platforms', 'Mirrors, lockers and reception desk']],
   ['kitchen', 'Commercial kitchen', 'kitchen-home.html#commercial', ['Ranges, fryers, griddles and combi ovens', 'Reach-in fridges, freezers and cold rooms', 'Stainless prep tables, shelving and sinks', 'Extraction hoods and ducting', 'Dishwashers and wash-up area', 'Smallwares, pans and utensils']],
   ['clinic', 'Clinic or medical facility', 'medical-supplies.html#clinics', ['Examination couches and lights', 'Diagnostic devices and monitors', 'Sterilisation and autoclaves', 'Medical cabinets and trolleys', 'First stock of consumables', 'Waiting room seating']],
   ['homes', 'Prefab and container homes', 'container-homes.html', ['Container or flat-pack modules', 'Windows, doors and insulation', 'Kitchen and bathroom sets', 'Wiring, lighting and plumbing kits', 'Furniture and appliances', 'Site fixings and spare parts']],
-  ['hotel', 'Hotel and furniture fit-out', '#hotel', ['Beds, wardrobes and case goods', 'Sofas and lounge seating', 'Lighting and lamps', 'Bathroom fittings and vanities', 'Curtains, carpets and bedding', 'Lobby and restaurant furniture']],
-  ['retail', 'Retail or supermarket', '#retail', ['Gondola shelving and end caps', 'Refrigerated display cases', 'Checkout counters', 'Trolleys and baskets', 'Shelf labels, signage and lighting', 'Back-of-store racking']],
-  ['salon', 'Salon or spa', '#salon', ['Styling chairs and stations', 'Backwash units', 'Spa beds and pedicure chairs', 'Trolleys, tools and towel warmers', 'Reception desk and retail shelving', 'Mirrors and lighting']],
-  ['school', 'School or office', '#school', ['Desks and task chairs', 'Storage, lockers and filing', 'Whiteboards and AV screens', 'Meeting and lab tables', 'Partitions and acoustic panels', 'Lighting']],
-  ['solar', 'Solar and power system', '#solar', ['Solar panels', 'Inverters', 'Battery storage', 'Mounting structures', 'Cables, breakers and protection', 'Monitoring and meters']],
-  ['warehouse', 'Warehouse and racking', '#warehouse', ['Pallet racking', 'Long-span shelving', 'Mezzanine floors', 'Pallet trucks and stackers', 'Safety barriers and netting', 'Dock levellers and doors']],
+  ['hotel', 'Hotel and furniture fit-out', 'hotel-fit-out.html', ['Beds, wardrobes and case goods', 'Sofas and lounge seating', 'Lighting and lamps', 'Bathroom fittings and vanities', 'Curtains, carpets and bedding', 'Lobby and restaurant furniture']],
+  ['retail', 'Retail or supermarket', 'retail-fit-out.html', ['Gondola shelving and end caps', 'Refrigerated display cases', 'Checkout counters', 'Trolleys and baskets', 'Shelf labels, signage and lighting', 'Back-of-store racking']],
+  ['salon', 'Salon or spa', 'salon-fit-out.html', ['Styling chairs and stations', 'Backwash units', 'Spa beds and pedicure chairs', 'Trolleys, tools and towel warmers', 'Reception desk and retail shelving', 'Mirrors and lighting']],
+  ['school', 'School or office', 'school-office-fit-out.html', ['Desks and task chairs', 'Storage, lockers and filing', 'Whiteboards and AV screens', 'Meeting and lab tables', 'Partitions and acoustic panels', 'Lighting']],
+  ['solar', 'Solar and power system', 'solar-power.html', ['Solar panels', 'Inverters', 'Battery storage', 'Mounting structures', 'Cables, breakers and protection', 'Monitoring and meters']],
+  ['warehouse', 'Warehouse and racking', 'warehouse-racking.html', ['Pallet racking', 'Long-span shelving', 'Mezzanine floors', 'Pallet trucks and stackers', 'Safety barriers and netting', 'Dock levellers and doors']],
 ];
 const MORE = [
   ['hotel', 'Hotels and furniture', 'Bedrooms, lobbies and restaurants furnished to your interior designer’s drawings, room by room, with finish samples approved before production.'],
@@ -146,7 +146,7 @@ section{padding-block:clamp(80px,9vw,140px)}
 
 <section class="wrap more" aria-labelledby="more-h">
   <h2 id="more-h" class="rv">More buildings we equip</h2>
-  <div class="more-g">${MORE.map(([id, n, t], i) => `<div id="${id}" class="rv" style="--i:${i % 3}"><div class="mp slot" data-img="assets/img/equip-${id}.jpg" data-alt="${ALT[id]}">${ph(600, 400, [C.sf, C.navyD, C.sf, '#d9a93a', C.sf, C.navyD][i])}</div><div class="mt"><h3>${n}</h3><p>${t}</p><a href="quote.html?item=${encodeURIComponent(list(id)[1].replace('Hotel and furniture fit-out', 'Hotel and furniture fit-outs').replace('Retail or supermarket', 'Retail and supermarket fit-outs').replace('Salon or spa', 'Salons and spas').replace('School or office', 'Schools and offices').replace('Solar and power system', 'Solar and power systems'))}">Get a quote</a></div></div>`).join('')}</div>
+  <div class="more-g">${MORE.map(([id, n, t], i) => `<div id="${id}" class="rv" style="--i:${i % 3}"><div class="mp slot" data-img="assets/img/equip-${id}.jpg" data-alt="${ALT[id]}">${ph(600, 400, [C.sf, C.navyD, C.sf, '#d9a93a', C.sf, C.navyD][i])}</div><div class="mt"><h3>${n}</h3><p>${t}</p><a href="${list(id)[2]}">See the full fit-out</a></div></div>`).join('')}</div>
 </section>
 
 <section class="flow" aria-labelledby="flow-h">

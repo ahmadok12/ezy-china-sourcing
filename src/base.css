@@ -105,3 +105,19 @@ html{scrollbar-color:var(--ink) var(--bg)}
 .pics2 figure{aspect-ratio:4/3;overflow:hidden;border-radius:var(--radius-img,0)}
 .side-ph{margin-top:32px;aspect-ratio:4/5;overflow:hidden;max-width:360px;border-radius:var(--radius-img,0)}
 @media (max-width:640px){.pics2{grid-template-columns:1fr}.side-ph{max-width:none;aspect-ratio:4/3}}
+
+/* Scroll progress: a container ship sails from Shanghai to your port as the page is read */
+body{padding-top:40px}
+.sb{position:fixed;inset:0 0 auto 0;height:40px;z-index:60;background:#10314f;overflow:hidden;color:#fff;font-family:var(--f-text);pointer-events:none}
+.sb-sea{position:absolute;left:-40px;right:-40px;bottom:0;height:12px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='12'%3E%3Cpath d='M0 8q10-6 20 0t20 0v4H0z' fill='%23194670'/%3E%3C/svg%3E") repeat-x 0 0/40px 12px}
+.sb-wake{position:absolute;left:0;bottom:0;height:12px;width:calc(var(--px,0px) + 16px);background:#2a6496}
+.sb-route{position:absolute;left:20px;right:20px;top:0;height:20px}
+.sb-p{position:absolute;left:calc(var(--x) * 100%);top:0;height:20px;display:flex;align-items:center;gap:5px;transform:translateX(calc(var(--x) * -100%));opacity:.55;transition:opacity 300ms ease}
+.sb-p i{width:7px;height:7px;background:#fff;flex:none;transition:background-color 300ms ease,transform 300ms var(--ease-out)}
+.sb-p em{font-style:normal;font-size:.75rem;font-weight:600;white-space:nowrap;letter-spacing:.01em}
+.sb-p.on{opacity:1}.sb-p.on i{background:#e0a912;transform:rotate(45deg)}
+.sb-ship{position:absolute;left:20px;bottom:2px;width:44px;height:21px;transform:translateX(var(--px,0px));will-change:transform}
+@media (prefers-reduced-motion:no-preference){.sb-sea{animation:sea 3.5s linear infinite}@keyframes sea{to{transform:translateX(40px)}}.sb-bob{transform-origin:32px 24px;animation:bob 2.6s ease-in-out infinite alternate}@keyframes bob{from{transform:rotate(-2deg) translateY(.5px)}to{transform:rotate(1.5deg) translateY(-.5px)}}}
+@media (max-width:640px){.sb-p em{display:none}.sb-p:first-child em,.sb-p:last-child em{display:inline}}
+.menu-panel{max-height:calc(100svh - 130px)}
+@media (max-width:820px){.menu-panel{top:112px}}

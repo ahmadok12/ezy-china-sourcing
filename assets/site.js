@@ -42,6 +42,19 @@
   // quote.html?item=Pet%20supplies preselects the category from a menu link
   const it = new URLSearchParams(location.search).get('item'), cat = document.getElementById('q-cat');
   if (it && cat) { const o = [...cat.options].find((x) => x.text === it); if (o) cat.value = o.text; }
+  // Ship progress bar
+  const sb = document.querySelector('.sb');
+  if (sb) {
+    const ship = sb.querySelector('.sb-ship'), ports = [...sb.querySelectorAll('.sb-p')];
+    let tick = false;
+    const draw = () => { tick = false;
+      const max = document.documentElement.scrollHeight - innerHeight, p = max > 0 ? Math.min(1, Math.max(0, scrollY / max)) : 0;
+      const px = p * (sb.clientWidth - 40 - ship.clientWidth);
+      sb.style.setProperty('--px', px.toFixed(1) + 'px');
+      for (const el of ports) el.classList.toggle('on', p >= +el.dataset.x - 0.001); };
+    addEventListener('scroll', () => { if (!tick) { tick = true; requestAnimationFrame(draw); } }, { passive: true });
+    addEventListener('resize', draw); draw();
+  }
   const y = document.getElementById('yr'); if (y) y.textContent = new Date().getFullYear();
 }
 {
