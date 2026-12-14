@@ -1,7 +1,7 @@
 import { rfq, EMAIL, PHONE, GROUPS } from '../lib.mjs';
 const C = { bg: '#f4f1ec', ink: '#1c1412', red: '#dc1928', sf: '#e8e2d8', soft: '#5a4c46', sl: '#4a6f84' };
 const extra = `
-  <div class="fld"><label for="q-cat">Category</label><select id="q-cat" name="category"><option value="">Choose one</option>${GROUPS.map((g) => `<optgroup label="${g.name}">${g.cats.map(([n]) => `<option>${n}</option>`).join('')}</optgroup>`).join('')}<option>Something else</option></select></div>
+  <div class="fld"><label for="q-cat">Category</label><select id="q-cat" name="category"><option value="">Choose one</option>${(() => { const seen = new Set(); return GROUPS.map((g) => `<optgroup label="${g.name}">${g.cats.filter(([n]) => !seen.has(n) && seen.add(n)).map(([n]) => `<option>${n}</option>`).join('')}</optgroup>`).join(''); })()}<option>Something else</option></select></div>
   <div class="fld"><label for="q-type">You are</label><select id="q-type" name="buyer"><option value="">Choose one</option><option>Wholesaler or distributor</option><option>Online seller</option><option>Retailer</option><option>Contractor or developer</option><option>Starting a new business</option><option>Other</option></select></div>
   <div class="fld"><label for="q-when">When do you need it?</label><select id="q-when" name="timeline"><option>As soon as possible</option><option>In 1 to 3 months</option><option>In 3 to 6 months</option><option>Just pricing for now</option></select></div>
   <div class="fld"><label for="q-bud">Budget <span class="hint">(optional)</span></label><input id="q-bud" name="budget" placeholder="e.g. US$15,000 for the first order"></div>`;

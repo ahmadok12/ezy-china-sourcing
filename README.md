@@ -14,4 +14,5 @@ The built site is served straight from the repository root (works with GitHub Pa
 
 - Replace the placeholder domain, email and phone in `src/lib.mjs`, and add the office address.
 - Wire the quote forms: set `data-endpoint` on the form in `src/lib.mjs` (for example a Formspree or Basin URL). Without it the form shows a preview notice and sends nothing.
-- Add `assets/og-<page>.jpg` share images and `assets/logo.png`.
+- Add `assets/og-<page>.jpg` share images. The logo is `assets/logo.png` (`logo-light.png` on dark pages) and the icons are `assets/icon-*.png`.
+- Hero video prompts are in `docs/hero-video-prompt.md`.

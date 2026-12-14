@@ -42,6 +42,16 @@
   // quote.html?item=Pet%20supplies preselects the category from a menu link
   const it = new URLSearchParams(location.search).get('item'), cat = document.getElementById('q-cat');
   if (it && cat) { const o = [...cat.options].find((x) => x.text === it); if (o) cat.value = o.text; }
+  // Home: "more categories" toggles
+  for (const b of document.querySelectorAll('.more-b')) {
+    const list = document.getElementById(b.getAttribute('aria-controls')), t = b.querySelector('span');
+    b.addEventListener('click', () => { const open = b.getAttribute('aria-expanded') !== 'true';
+      b.setAttribute('aria-expanded', open); list.classList.toggle('open', open);
+      list.querySelectorAll('.rv').forEach((el) => el.classList.add('in'));
+      t.textContent = open ? 'Show fewer categories' : `Show ${b.dataset.n} more categories`; });
+  }
+  // Open the right group when arriving from an "All categories" link
+  const hg = location.hash.match(/^#g-(\w+)/); if (hg) document.querySelector(`[aria-controls="more-${hg[1]}"]`)?.click();
   // Ship progress bar
   const sb = document.querySelector('.sb');
   if (sb) {

@@ -1,17 +1,17 @@
 import { readdirSync, writeFileSync, copyFileSync, mkdirSync, readFileSync } from 'node:fs';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { dirname, join } from 'node:path';
-import { SITE, BRAND, EMAIL, PHONE, PAGES, GROUPS, esc, arrow, chop } from './lib.mjs';
+import { SITE, BRAND, EMAIL, PHONE, PAGES, GROUPS, TOP, esc, arrow, chop } from './lib.mjs';
 const here = dirname(fileURLToPath(import.meta.url));
 const out = join(here, '..'); // the built site is served from the repo root
 mkdirSync(join(out, 'assets'), { recursive: true });
 const header = (p) => {
   const cur = (h) => (h === p.slug + '.html' ? ' aria-current="page"' : '');
-  const col = (g) => `<div class="menu-col"><a class="mg" href="${g.hub}"${cur(g.hub)}>${g.name}<span>${g.sub}</span></a>${g.cats.map(([n, h]) => `<a href="${h.replace(/&/g, '&amp;')}">${n}</a>`).join('')}</div>`;
+  const col = (g) => `<div class="menu-col"><a class="mg" href="${g.hub}"${cur(g.hub)}>${g.name}<span>${g.sub}</span></a>${g.cats.slice(0, TOP).map(([n, h]) => `<a href="${h.replace(/&/g, '&amp;')}">${n}</a>`).join('')}<a class="mm" href="index.html#g-${g.id}">All ${g.cats.length} categories</a></div>`;
   return `<a class="skip" href="#main">Skip to content</a>
 <div class="sb" aria-hidden="true"><div class="sb-sea"></div><div class="sb-wake"></div><div class="sb-route"><span class="sb-p" style="--x:0" data-x="0"><i></i><em>Shanghai</em></span><span class="sb-p" style="--x:0.3" data-x="0.3"><i></i><em>Singapore</em></span><span class="sb-p" style="--x:0.52" data-x="0.52"><i></i><em>Jebel Ali</em></span><span class="sb-p" style="--x:0.74" data-x="0.74"><i></i><em>Rotterdam</em></span><span class="sb-p" style="--x:1" data-x="1"><i></i><em>Your port</em></span></div><svg class="sb-ship" viewBox="0 0 64 30"><g class="sb-bob"><path d="M2 18h60l-7 10H9Z" fill="#dc1928"/><path d="M2 18h60v3H2z" fill="#952625"/><rect x="10" y="10" width="9" height="8" fill="#e0a912"/><rect x="20" y="10" width="9" height="8" fill="#4a6f84"/><rect x="30" y="10" width="9" height="8" fill="#f2efe8"/><rect x="20" y="3" width="9" height="7" fill="#e0a912"/><rect x="10" y="3" width="9" height="7" fill="#f2efe8"/><rect x="45" y="5" width="10" height="13" fill="#f2efe8"/><rect x="47" y="7" width="6" height="3" fill="#10314f"/><rect x="49" y="0" width="3" height="5" fill="#10314f"/></g></svg></div>
 <header class="hd wrap">
-  <a class="brand" href="index.html" aria-label="${BRAND} home">${chop(p.chopFill, p.chopInk)}<span class="bn">${BRAND}</span></a>
+  <a class="brand" href="index.html"><img class="logo" src="assets/${p.darkHeader ? 'logo-light' : 'logo'}.png" alt="${BRAND} home" width="900" height="207"></a>
   <nav aria-label="Main">
     <div class="menu"><button class="menu-btn" aria-expanded="false" aria-controls="menu-panel"><span class="mb-t">What we source</span><svg class="mb-i" viewBox="0 0 20 20" aria-hidden="true"><path d="M2 5h16M2 10h16M2 15h16" stroke="currentColor" stroke-width="2"/></svg><span class="vh mb-v">Menu</span> <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4.5 6 8.5 10 4.5" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></button>
       <div class="menu-panel" id="menu-panel" hidden>${GROUPS.map(col).join('')}</div></div>
@@ -34,7 +34,7 @@ const footer = (p) => `
         <p>Placeholder contact details: replace with the real email, WhatsApp number and China office address before launch.</p>
       </div>
       <div class="ft-links">
-        ${GROUPS.map((g) => `<div><h2><a href="${g.hub}">${g.name}</a></h2>${g.cats.map(([n, h]) => `<a href="${h.replace(/&/g, '&amp;')}">${n}</a>`).join('')}</div>`).join('')}
+        ${GROUPS.map((g) => `<div><h2><a href="${g.hub}">${g.name}</a></h2>${g.cats.slice(0, TOP).map(([n, h]) => `<a href="${h.replace(/&/g, '&amp;')}">${n}</a>`).join('')}<a href="index.html#g-${g.id}">All ${g.cats.length} categories</a></div>`).join('')}
       </div>
     </div>
     <div class="ft-legal"><span>© <span id="yr">2026</span> ${BRAND}. Sourcing, quality control and shipping from China.</span>${p.credit ? `<span>${p.credit}</span>` : ''}<a href="#top">Back to top</a></div>
@@ -42,7 +42,7 @@ const footer = (p) => `
 </footer>`;
 
 const ld = (p) => {
-  const org = { '@type': 'Organization', '@id': `${SITE}/#org`, name: BRAND, url: SITE + '/', logo: `${SITE}/assets/logo.png`, email: EMAIL, telephone: PHONE, areaServed: 'Worldwide',
+  const org = { '@type': 'Organization', '@id': `${SITE}/#org`, name: BRAND, url: SITE + '/', logo: `${SITE}/assets/icon-512.png`, email: EMAIL, telephone: PHONE, areaServed: 'Worldwide',
     contactPoint: { '@type': 'ContactPoint', contactType: 'sales', email: EMAIL, availableLanguage: ['English', 'Chinese'] } };
   const url = p.slug === 'index' ? SITE + '/' : `${SITE}/${p.slug}.html`;
   const graph = [org];
@@ -73,10 +73,12 @@ const page = (p) => {
 <meta property="og:url" content="${url}">
 <meta property="og:image" content="${SITE}/assets/og-${p.slug}.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="data:image/svg+xml,${encodeURIComponent(chop().replace('class="chop" ', 'xmlns="http://www.w3.org/2000/svg" '))}">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/icon-32.png">
+<link rel="apple-touch-icon" href="assets/icon-180.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?${p.fonts}&family=Ma+Shan+Zheng&text=%E6%98%93&display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?${p.fonts}&display=swap">
+<script>document.documentElement.classList.add("js")</script>
 <link rel="stylesheet" href="assets/base.css">
 <style>${p.css}</style>
 <script type="application/ld+json">${ld(p)}</script>

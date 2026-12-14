@@ -1,5 +1,6 @@
 import { rfq, arrow, faqHTML, GROUPS } from '../lib.mjs';
 import { CATS } from '../cats.mjs';
+import { CATS_MORE } from '../cats-more.mjs';
 import { FIT } from './complete-equipment.mjs';
 
 const BOQ = Object.fromEntries(FIT.map((f) => [f[0], f[3]]));
@@ -46,6 +47,7 @@ const heroCSS = {
 @media (max-width:900px){.ch-g{grid-template-columns:1fr}.ch .pic{aspect-ratio:3/2}}`,
 };
 
+const lum = (h) => { const n = parseInt(h.slice(1), 16), c = [n >> 16, (n >> 8) & 255, n & 255].map((v) => { v /= 255; return v <= .03928 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4; }); return .2126 * c[0] + .7152 * c[1] + .0722 * c[2]; };
 const page = (c) => {
   const g = hub[c.group], equip = c.group === 'equip';
   const disp = c.font[0], text = (c.text || c.font)[0];
@@ -60,20 +62,20 @@ const page = (c) => {
     field: `<section class="ch" aria-labelledby="h1"><div class="wrap ch-g"><div class="ch-t">${copy}${lead}${acts}</div>${pic}</div></section>`,
     banner: `<section class="ch" aria-labelledby="h1"><div class="wrap"><div class="ch-g">${copy}<div>${lead}${acts}</div></div>${pic}</div></section>`,
   }[c.hero];
-  const items = equip ? BOQ[c.boq].map((x) => [x, '']) : c.items;
-  const sibs = g.cats.filter(([n]) => n !== c.name);
+  const items = c.items || BOQ[c.boq].map((x) => [x, '']);
+  const sibs = g.cats.filter(([n, h]) => h !== c.slug + '.html');
   const P = c.pal;
   return {
-    slug: c.slug, h1: c.h1, crumb: c.name, theme: P.acc, chopFill: P.acc, chopInk: '#fff',
+    slug: c.slug, darkHeader: lum(P.bg) < .2, h1: c.h1, crumb: c.name, theme: P.acc, chopFill: P.acc, chopInk: '#fff',
     title: `${c.name} ${equip ? 'Sourcing' : 'from China'}: ${equip ? 'Complete Fit-out from China' : 'Verified Factories and QC'} | EzyChinaSourcing`,
     desc: `${c.name} sourced from verified Chinese factories for ${equip ? 'complete projects' : g.name.toLowerCase()}: ${c.lead.replace(/,? with .*$/, '').toLowerCase()}`.slice(0, 158),
     search: `${c.name} sourcing page for ${g.name.toLowerCase()}: what we source, how each order is checked, the paperwork handled and a quote form.`,
     fonts, service: { name: `${c.name} sourcing`, type: `${c.name} sourcing, quality control and shipping from China`, offers: items.map((x) => x[0]).slice(0, 8) },
     faq: c.faq,
     css: `
-body{--bg:${P.bg};--ink:${P.ink};--soft:${P.ink};--accent:${P.acc};--accent-ink:#fff;--field:${P.field};--field-ink:${P.fieldInk};--f-display:'${disp}',system-ui,sans-serif;--f-text:'${text}',system-ui,sans-serif;--w-display:700;--track-display:-.02em;--radius:0;--ft-bg:${P.ink};--ft-ink:${P.bg};--ft-accent:${P.acc};--btn-hover:${P.ink};--btn-hover-ink:${P.bg}}
+body{--bg:${P.bg};--ink:${P.ink};--soft:${P.ink};--accent:${P.acc};--accent-ink:${lum(P.acc) > .4 ? (lum(P.ink) < .2 ? P.ink : '#111') : '#fff'};--field:${P.field};--field-ink:${P.fieldInk};--f-display:'${disp}',system-ui,sans-serif;--f-text:'${text}',system-ui,sans-serif;--w-display:700;--track-display:-.02em;--radius:0;--ft-bg:${lum(P.ink) < lum(P.bg) ? P.ink : P.bg};--ft-ink:${lum(P.ink) < lum(P.bg) ? P.bg : P.ink};--ft-accent:${lum(P.ink) < lum(P.bg) ? P.bg : P.ink};--btn-hover:${P.ink};--btn-hover-ink:${P.bg}}
 section{padding-block:clamp(72px,8vw,128px)}
-h1{font-size:clamp(2.6rem,5.6vw,5.5rem);line-height:.95;max-width:13ch}
+h1{font-size:clamp(2.4rem,4.8vw,4.75rem);line-height:.98;max-width:16ch}
 h2{font-size:clamp(2.2rem,4vw,3.75rem);line-height:1}
 .lead{margin-top:26px;font-size:clamp(1.125rem,1.5vw,1.375rem);max-width:38ch}
 .acts{margin-top:32px;display:flex;flex-wrap:wrap;gap:14px 26px;align-items:center}
@@ -83,7 +85,7 @@ ${(c.hero === 'bleed' || c.hero === 'field') && P.field === P.acc ? `.ch-t .btn{
 .what-g{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:clamp(32px,5vw,80px)}
 .what .intro{margin-top:16px;max-width:32ch}
 .items{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:4px}
-.items li{background:#fff;padding:22px 22px 24px;transition:background-color 200ms ease,transform 200ms var(--ease-out)}
+.items li{background:color-mix(in srgb,var(--ink) 7%,var(--bg));padding:22px 22px 24px;transition:background-color 200ms ease,transform 200ms var(--ease-out)}
 .items b{display:block;font-family:var(--f-display);font-size:1.375rem;line-height:1.1}
 .items span{display:block;margin-top:6px}
 @media (hover:hover){.items li:hover{background:var(--field);color:var(--field-ink);transform:translateY(-3px)}}
@@ -103,7 +105,7 @@ ${(c.hero === 'bleed' || c.hero === 'field') && P.field === P.acc ? `.ch-t .btn{
 .also{margin-top:36px}
 .also p{font-weight:600}
 .also div{margin-top:12px;display:flex;flex-wrap:wrap;gap:8px}
-.also a{padding:9px 14px;background:#fff;text-decoration:none;font-size:.9375rem;transition:background-color 160ms ease,color 160ms ease}
+.also a{padding:9px 14px;background:color-mix(in srgb,var(--ink) 8%,var(--bg));text-decoration:none;font-size:.9375rem;transition:background-color 160ms ease,color 160ms ease}
 @media (hover:hover){.also a:hover{background:var(--accent);color:#fff}}
 .fq-g{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:40px}
 .qa{display:grid;grid-template-columns:1fr 1fr;gap:36px 48px}
@@ -113,7 +115,7 @@ ${(c.hero === 'bleed' || c.hero === 'field') && P.field === P.acc ? `.ch-t .btn{
 .crfq h2,.crfq .intro{color:var(--field-ink)}
 .crfq-g{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:clamp(32px,5vw,80px)}
 .crfq .intro{margin-top:18px;max-width:34ch}
-.crfq .rfq{--accent:${P.field === P.ink ? P.acc : P.ink};--accent-ink:#fff;--btn-hover:#fff;--btn-hover-ink:${P.ink};--focus:${P.fieldInk}}
+.crfq .rfq{--accent:${P.field === P.ink ? P.acc : P.ink};--accent-ink:${lum(P.field === P.ink ? P.acc : P.ink) > .4 ? '#111' : '#fff'};--btn-hover:#fff;--btn-hover-ink:${P.ink};--focus:${P.fieldInk}}
 .crfq .rfq-done{background:#fff;color:${P.ink}}
 @media (max-width:900px){.what-g,.chk-g,.doc-g,.fq-g,.crfq-g{grid-template-columns:1fr}.qa{grid-template-columns:1fr}}
 @media (max-width:640px){.items,.chk dl{grid-template-columns:1fr}}`,
@@ -158,4 +160,4 @@ ${hero}
   };
 };
 
-export default CATS.map(page);
+export default [...CATS, ...CATS_MORE].map(page);

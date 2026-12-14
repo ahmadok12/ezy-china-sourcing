@@ -178,3 +178,53 @@ Twelve new images. Each one is used twice: as the category's thumbnail on the ho
 | `cat-car.jpg` | Car accessories | a phone mount, a car charger, a small dash camera, a rubber floor mat and a microfibre cleaning kit laid out on a grey surface |
 
 Add the usual ending to every prompt: `no text, no logos, no brand names, no watermarks, no readable labels`.
+
+---
+
+# New category photos, batch 2 (added 14 Dec 2026)
+
+There are 28 new images. Like the first category batch, each one is used twice: as the thumbnail on the home page and as the hero picture on its own category page. Make them **3:2 and at least 2000 px wide**, and keep the main subject centred.
+
+**Product style line** (paste it at the start of every prompt in the first table): `Clean commercial product photograph, soft daylight from a large window, products neatly arranged with space around them, true-to-life colours, no people,`
+
+**Place style line** (paste it at the start of every prompt in the second table): `Architectural interior or site photograph, bright even daylight, clean and newly installed, straight verticals, wide lens at eye level, no people or one person far in the background,`
+
+## Products (product style line)
+
+| File | Category | Prompt |
+|---|---|---|
+| `cat-furniture.jpg` | Furniture | a fabric sofa, two dining chairs, an office task chair and a wooden side table arranged in a bright furniture showroom |
+| `cat-lighting.jpg` | Lighting and LED | pendant lights, an LED panel, LED bulbs and a floor lamp all switched on in a dim showroom, warm and cool light |
+| `cat-bathroom.jpg` | Bathroom and sanitary ware | a white basin on a wooden vanity, a chrome mixer tap, a rain shower set and a wall-hung toilet in a sanitary showroom |
+| `cat-building.jpg` | Building materials | neat stacks of porcelain tiles, flooring planks, an interior door and an aluminium window frame in a clean warehouse |
+| `cat-auto-parts.jpg` | Auto parts and spares | brake discs and pads, oil and air filters, a headlamp unit and a shock absorber laid out on a grey workbench |
+| `cat-sports.jpg` | Sports goods | a football, a basketball, two tennis rackets, shuttlecocks and training cones on an indoor court floor |
+| `cat-gifts.jpg` | Gifts, promo and seasonal | plain mugs, tote bags, notebooks and water bottles beside a small box of Christmas ornaments on a table, logo areas blank |
+| `cat-jewelry.jpg` | Jewelry and accessories | gold and silver necklaces, earrings, rings, hair clips and a pair of sunglasses arranged on cream linen |
+| `cat-footwear.jpg` | Footwear | white sneakers, brown leather shoes, sandals and slippers lined up on a light shelf |
+| `cat-textiles.jpg` | Home textiles | folded towels in soft colours, stacked bed linen, pillows and curtain fabric swatches |
+| `cat-appliances.jpg` | Small home appliances | a kettle, an air fryer, a blender and a toaster on a light kitchen counter |
+| `cat-smart-home.jpg` | Smart home gadgets | smart plugs, a video doorbell, an indoor security camera, a smart speaker and smart bulbs on a light surface |
+| `cat-gaming.jpg` | Gaming accessories | an RGB mechanical keyboard, a gaming mouse on a large mouse pad, a headset and a controller on a dark desk, soft purple rim light |
+| `cat-party.jpg` | Party and seasonal products | balloons, a paper garland, party plates and cups and a small pumpkin decoration on a pastel table |
+| `cat-garden.jpg` | Garden tools and accessories | pruning shears, a trowel, a watering can, garden gloves, terracotta pots and a coiled hose on a sunny patio |
+| `cat-kitchen-storage.jpg` | Kitchen storage and organisers | clear food containers with bamboo lids, spice jars on a rack and drawer organisers in a neat pantry |
+| `cat-wellness.jpg` | Wellness and massage devices | a massage gun with heads, a neck massager, a foot massager and a heating pad on a calm light surface |
+| `cat-packaging.jpg` | Custom packaging and inserts | plain printed mailer boxes, a rigid gift box with a foam insert, tissue paper and blank thank-you cards |
+
+## Places and equipment (place style line)
+
+| File | Category | Prompt |
+|---|---|---|
+| `cat-laundry.jpg` | Commercial laundry | a row of stainless industrial washer extractors and dryers in a clean commercial laundry, linen trolleys |
+| `cat-bakery.jpg` | Bakery and food production | a stainless spiral dough mixer, a deck oven and cooling racks of bread in a clean bakery production room |
+| `cat-bottling.jpg` | Packaging and bottling machinery | a bottle filling and capping line with conveyors carrying clear bottles in a clean factory |
+| `cat-greenhouse.jpg` | Agriculture and greenhouses | inside a large greenhouse with drip irrigation lines and long rows of green crops, sunlight through the roof |
+| `cat-cold-room.jpg` | Cold rooms and refrigeration | an open walk-in cold room with white insulated panels, a door, evaporator unit and stocked shelves, cool light |
+| `cat-cnc.jpg` | CNC and workshop machinery | a CNC machining centre and a lathe in a clean, bright workshop with yellow floor markings |
+| `cat-playground.jpg` | Playgrounds and amusement | a colourful outdoor playground with slides, climbing frames and rubber safety surfacing, blue sky |
+| `cat-steel.jpg` | Construction machinery and steel structures | a steel-frame warehouse under construction with an excavator and stacked steel beams on site |
+| `cat-cafe.jpg` | Cafés and coffee shops | a café counter with an espresso machine, grinders, a cake display fridge and wooden seating, warm daylight |
+| `cat-event.jpg` | Event and stage equipment | a concert stage with aluminium truss, moving head lights and speaker stacks, lit and empty before a show |
+
+Add the usual ending to every prompt: `no text, no logos, no brand names, no watermarks, no readable labels`.

@@ -12,23 +12,36 @@ export const PAGES = [
   { slug: 'wholesalers', name: 'Wholesalers and distributors', sub: 'Mixed containers, repeat orders', group: 'w' },
   { slug: 'complete-equipment', name: 'Complete equipment sourcing', sub: 'Whole fit-outs, shipped as one project', group: 't' },
 ];
-// The three buyer groups that organise the menu, home page and footer: [name, link, thumbnail]
+// The three buyer groups that organise the menu, home page and footer: [name, link, thumbnail].
+// The first TOP of each group are the most common and show as thumbnails; the rest sit behind "more categories".
+export const TOP = 10;
 export const GROUPS = [
   { id: 'wholesale', name: 'Wholesalers', hub: 'wholesalers.html', img: 'wholesale-hero.jpg', sub: 'Mixed containers and repeat orders for distributors and retail chains', cats: [
-    ['Kitchenware and tableware', 'kitchen-home.html', 'kitchen-cookware.jpg'], ['Home decor and textiles', 'kitchen-home.html#decor', 'kitchen-decor.jpg'], ['Toys and baby', 'ecommerce-sellers.html#toys', 'ecom-toys.jpg'],
-    ['Mobile accessories', 'electronics.html', 'electronics-accessories.jpg'], ['Consumer electronics', 'electronics.html', 'electronics-hero.jpg'], ['Electronic components', 'electronics.html#components', 'electronics-reels.jpg'],
-    ['Hardware and tools', 'hardware-tools.html', 'cat-hardware.jpg'], ['Stationery and packaging', 'stationery-packaging.html', 'cat-stationery.jpg'], ['Apparel and bags', 'apparel-bags.html', 'cat-apparel.jpg'],
-    ['Medical and PPE consumables', 'medical-supplies.html', 'medical-consumables.jpg'] ] },
+    ['Consumer electronics', 'electronics.html', 'electronics-hero.jpg'], ['Mobile accessories', 'electronics.html', 'electronics-accessories.jpg'], ['Kitchenware and tableware', 'kitchen-home.html', 'kitchen-cookware.jpg'],
+    ['Furniture', 'furniture.html', 'cat-furniture.jpg'], ['Home decor and textiles', 'kitchen-home.html#decor', 'kitchen-decor.jpg'], ['Lighting and LED', 'lighting-led.html', 'cat-lighting.jpg'],
+    ['Small home appliances', 'small-appliances.html', 'cat-appliances.jpg'], ['Apparel and bags', 'apparel-bags.html', 'cat-apparel.jpg'], ['Toys and baby', 'ecommerce-sellers.html#toys', 'ecom-toys.jpg'],
+    ['Building materials', 'building-materials.html', 'cat-building.jpg'],
+    ['Electronic components', 'electronics.html#components', 'electronics-reels.jpg'], ['Hardware and tools', 'hardware-tools.html', 'cat-hardware.jpg'], ['Auto parts and spares', 'auto-parts.html', 'cat-auto-parts.jpg'],
+    ['Home textiles', 'home-textiles.html', 'cat-textiles.jpg'], ['Bathroom and sanitary ware', 'bathroom-sanitary.html', 'cat-bathroom.jpg'], ['Sports goods', 'sports-goods.html', 'cat-sports.jpg'],
+    ['Gifts, promo and seasonal', 'gifts-promo.html', 'cat-gifts.jpg'], ['Jewelry and accessories', 'jewelry-accessories.html', 'cat-jewelry.jpg'], ['Footwear', 'footwear.html', 'cat-footwear.jpg'],
+    ['Stationery and packaging', 'stationery-packaging.html', 'cat-stationery.jpg'], ['Medical and PPE consumables', 'medical-supplies.html', 'medical-consumables.jpg'] ] },
   { id: 'ecom', name: 'Amazon and ecom sellers', hub: 'ecommerce-sellers.html', img: 'ecom-prep.jpg', sub: 'Private label, small first orders and FBA-ready prep', cats: [
-    ['Kitchen gadgets', 'kitchen-home.html', 'cat-kitchen-gadgets.jpg'], ['Phone and tech accessories', 'ecommerce-sellers.html#accessories', 'cat-phone.jpg'], ['Home and storage', 'kitchen-home.html#decor', 'cat-storage.jpg'],
-    ['Pet supplies', 'pet-supplies.html', 'cat-pet.jpg'], ['Beauty tools', 'beauty-tools.html', 'cat-beauty.jpg'], ['Fitness accessories', 'fitness-accessories.html', 'cat-fitness.jpg'],
-    ['Toys and games', 'ecommerce-sellers.html#toys', 'ecom-studio.jpg'], ['Baby products', 'baby-products.html', 'cat-baby.jpg'], ['Outdoor and camping', 'outdoor-camping.html', 'cat-outdoor.jpg'],
-    ['Car accessories', 'car-accessories.html', 'cat-car.jpg'] ] },
+    ['Phone and tech accessories', 'ecommerce-sellers.html#accessories', 'cat-phone.jpg'], ['Kitchen gadgets', 'kitchen-home.html', 'cat-kitchen-gadgets.jpg'], ['Home and storage', 'kitchen-home.html#decor', 'cat-storage.jpg'],
+    ['Smart home gadgets', 'smart-home.html', 'cat-smart-home.jpg'], ['Pet supplies', 'pet-supplies.html', 'cat-pet.jpg'], ['Beauty tools', 'beauty-tools.html', 'cat-beauty.jpg'],
+    ['Fitness accessories', 'fitness-accessories.html', 'cat-fitness.jpg'], ['Toys and games', 'ecommerce-sellers.html#toys', 'ecom-studio.jpg'], ['Baby products', 'baby-products.html', 'cat-baby.jpg'],
+    ['Car accessories', 'car-accessories.html', 'cat-car.jpg'],
+    ['Outdoor and camping', 'outdoor-camping.html', 'cat-outdoor.jpg'], ['Kitchen storage and organisers', 'kitchen-storage.html', 'cat-kitchen-storage.jpg'], ['Gaming accessories', 'gaming-accessories.html', 'cat-gaming.jpg'],
+    ['Wellness and massage devices', 'wellness-massage.html', 'cat-wellness.jpg'], ['Party and seasonal products', 'party-seasonal.html', 'cat-party.jpg'], ['Garden tools and accessories', 'garden-tools.html', 'cat-garden.jpg'],
+    ['Jewelry and accessories', 'jewelry-accessories.html', 'cat-jewelry.jpg'], ['Custom packaging and inserts', 'custom-packaging.html', 'cat-packaging.jpg'] ] },
   { id: 'equip', name: 'Complete equipment sourcing', hub: 'complete-equipment.html', img: 'equip-hero.jpg', sub: 'Whole fit-outs bought from many factories and shipped as one', cats: [
-    ['Gym and fitness centres', 'gym-equipment.html', 'gym-floor.jpg'], ['Commercial kitchens', 'kitchen-home.html#commercial', 'kitchen-commercial.jpg'], ['Clinics and medical facilities', 'medical-supplies.html#clinics', 'medical-clinic.jpg'],
-    ['Prefab and container homes', 'container-homes.html', 'container-hero.jpg'], ['Hotel and furniture fit-outs', 'hotel-fit-out.html', 'equip-hotel.jpg'], ['Retail and supermarket fit-outs', 'retail-fit-out.html', 'equip-retail.jpg'],
-    ['Salons and spas', 'salon-fit-out.html', 'equip-salon.jpg'], ['Schools and offices', 'school-office-fit-out.html', 'equip-school.jpg'], ['Solar and power systems', 'solar-power.html', 'equip-solar.jpg'],
-    ['Warehouses and racking', 'warehouse-racking.html', 'equip-warehouse.jpg'] ] },
+    ['Gym and fitness centres', 'gym-equipment.html', 'gym-floor.jpg'], ['Commercial kitchens', 'kitchen-home.html#commercial', 'kitchen-commercial.jpg'], ['Hotel and furniture fit-outs', 'hotel-fit-out.html', 'equip-hotel.jpg'],
+    ['Retail and supermarket fit-outs', 'retail-fit-out.html', 'equip-retail.jpg'], ['Clinics and medical facilities', 'medical-supplies.html#clinics', 'medical-clinic.jpg'], ['Prefab and container homes', 'container-homes.html', 'container-hero.jpg'],
+    ['Cafés and coffee shops', 'cafe-coffee-shop.html', 'cat-cafe.jpg'], ['Cold rooms and refrigeration', 'cold-rooms.html', 'cat-cold-room.jpg'], ['Solar and power systems', 'solar-power.html', 'equip-solar.jpg'],
+    ['Salons and spas', 'salon-fit-out.html', 'equip-salon.jpg'],
+    ['Schools and offices', 'school-office-fit-out.html', 'equip-school.jpg'], ['Warehouses and racking', 'warehouse-racking.html', 'equip-warehouse.jpg'], ['Commercial laundry', 'commercial-laundry.html', 'cat-laundry.jpg'],
+    ['Bakery and food production', 'bakery-food-production.html', 'cat-bakery.jpg'], ['Packaging and bottling machinery', 'packaging-bottling.html', 'cat-bottling.jpg'], ['Agriculture and greenhouses', 'agriculture-greenhouses.html', 'cat-greenhouse.jpg'],
+    ['CNC and workshop machinery', 'cnc-workshop.html', 'cat-cnc.jpg'], ['Playgrounds and amusement', 'playgrounds-amusement.html', 'cat-playground.jpg'], ['Construction machinery and steel structures', 'construction-steel.html', 'cat-steel.jpg'],
+    ['Event and stage equipment', 'event-stage.html', 'cat-event.jpg'] ] },
 ];
 export const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 export const arrow = '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h13M11 4.5 16.5 10 11 15.5" fill="none" stroke="currentColor" stroke-width="2"/></svg>';

@@ -1,4 +1,4 @@
-import { rfq, arrow, faqHTML, GROUPS } from '../lib.mjs';
+import { rfq, arrow, faqHTML, GROUPS, TOP } from '../lib.mjs';
 const C = { bg: '#e2dccf', sf: '#d7d0c1', ink: '#2a1110', soft: '#5e4640', red: '#dc1928', mar: '#952625', mus: '#e0a912', sl: '#4a6f84' };
 
 // Drawn tiles for the masthead: one object per category, cropped large
@@ -47,6 +47,7 @@ const ports = [['Los Angeles, USA', 16, 22], ['New York, USA', 30, 38], ['Vancou
 // Drawn stand-in for a category thumbnail until its photo exists
 const thumb = (g, i) => { const pal = [[C.red, C.mar, C.mus], [C.sl, C.ink, C.mus], [C.mar, C.red, C.bg]][g]; const k = (i * 7) % 3;
   return `<svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="400" height="300" fill="${C.sf}"/><rect x="0" y="230" width="400" height="70" fill="${pal[k]}"/><rect x="${70 + (i * 37) % 80}" y="${120 - (i * 13) % 40}" width="${110 + (i * 17) % 60}" height="${110 + (i * 13) % 40}" fill="${pal[(k + 1) % 3]}"/><circle cx="${270 - (i * 23) % 60}" cy="${170}" r="${40 + (i * 11) % 25}" fill="${pal[(k + 2) % 3]}"/></svg>`; };
+const card = (gi, n, h, img, i) => `<li class="rv" style="--i:${i % 5}"><a href="${h}"><span class="ct slot" data-img="assets/img/${img}" data-alt="">${thumb(gi, i + 1)}</span><h3>${n}</h3>${arrow}</a></li>`;
 const faq = [
   ['How do you charge for sourcing?', 'You get our fee in writing before you commit to anything. It is usually a percentage of the order value, and inspections or factory visits are priced per visit. Telling us what you need and getting a first plan costs nothing.'],
   ['Is there a minimum order?', 'Minimums are set by each factory, not by us. We often negotiate a smaller first run for a trial, and we can combine goods from several factories into one shipment so each supplier’s minimum stays low.'],
@@ -108,9 +109,18 @@ section{padding-block:clamp(72px,8.5vw,120px)}
 .grp-equip{background:${C.mar};color:#fff}
 .grp-equip h2,.grp-equip .tlink,.grp-equip h3{color:#fff}
 .grp-equip .cg{grid-template-columns:repeat(4,minmax(0,1fr))}
-.grp-equip .cg li:nth-child(-n+2){grid-column:span 2}
-.grp-equip .cg li:nth-child(-n+2) .ct{aspect-ratio:16/9}
-.grp-equip .cg li:nth-child(-n+2) h3{font-size:1.5rem}
+.grp-equip .cg:not(.cg-more) li:nth-child(-n+2){grid-column:span 2}
+.cg-more{margin-top:24px}
+.js .cg-more:not(.open){display:none}
+.more-b{display:none}
+.js .more-b{display:inline-flex;align-items:center;gap:12px;margin-top:36px;min-height:52px;padding:0 22px;border:0;background:var(--ink);color:var(--bg);font:inherit;font-weight:600;cursor:pointer;transition:transform 160ms var(--ease-out),background-color 200ms ease}
+.more-b svg{width:20px;height:20px;transform:rotate(90deg);transition:transform 260ms var(--ease-out)}
+.more-b[aria-expanded=true] svg{transform:rotate(-90deg)}
+.more-b:active{transform:scale(.97)}
+.grp-ecom .more-b,.grp-equip .more-b{background:#fff;color:${C.ink}}
+@media (prefers-reduced-motion:no-preference){.cg-more.open li{animation:pop 420ms var(--ease-out) both;animation-delay:calc(var(--i,0)*45ms)}@keyframes pop{from{opacity:0;transform:translateY(14px)}}}
+.grp-equip .cg:not(.cg-more) li:nth-child(-n+2) .ct{aspect-ratio:16/9}
+.grp-equip .cg:not(.cg-more) li:nth-child(-n+2) h3{font-size:1.5rem}
 .intro{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px;row-gap:40px}
 .intro>p.big{grid-column:7/13;font-size:clamp(1.375rem,2.1vw,2rem);line-height:1.25;letter-spacing:-.02em;text-indent:3em}
 .intro .ph{grid-column:1/5;grid-row:2;aspect-ratio:1;margin-top:-8vw;background:${C.sf}}
@@ -207,7 +217,16 @@ section{padding-block:clamp(72px,8.5vw,120px)}
   .tl{background-size:300% 800%;background-position:calc(var(--pc) * 50%) calc(var(--pr) * 14.28%)}
   .cf p{font-size:.9375rem}
   .cg{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 12px}.cg h3{font-size:1rem}
-  .grp-equip .cg li:nth-child(-n+2){grid-column:span 2}
+  .grp-equip .cg:not(.cg-more) li:nth-child(-n+2){grid-column:span 2}
+.cg-more{margin-top:24px}
+.js .cg-more:not(.open){display:none}
+.more-b{display:none}
+.js .more-b{display:inline-flex;align-items:center;gap:12px;margin-top:36px;min-height:52px;padding:0 22px;border:0;background:var(--ink);color:var(--bg);font:inherit;font-weight:600;cursor:pointer;transition:transform 160ms var(--ease-out),background-color 200ms ease}
+.more-b svg{width:20px;height:20px;transform:rotate(90deg);transition:transform 260ms var(--ease-out)}
+.more-b[aria-expanded=true] svg{transform:rotate(-90deg)}
+.more-b:active{transform:scale(.97)}
+.grp-ecom .more-b,.grp-equip .more-b{background:#fff;color:${C.ink}}
+@media (prefers-reduced-motion:no-preference){.cg-more.open li{animation:pop 420ms var(--ease-out) both;animation-delay:calc(var(--i,0)*45ms)}@keyframes pop{from{opacity:0;transform:translateY(14px)}}}
   .grp-ecom .cg a{grid-template-columns:96px 1fr 20px;gap:14px}.grp-ecom .cg h3{font-size:1.0625rem}
   .gsw{grid-template-columns:1fr}.gs{grid-template-columns:80px 1fr 20px;padding:10px 16px 10px 10px}.gs-i{aspect-ratio:4/3}.gs>svg{display:block}
 }`,
@@ -230,7 +249,9 @@ ${GROUPS.map((g, gi) => `<section class="grp grp-${g.id}" id="g-${g.id}" aria-la
       <a class="grp-i slot rv" href="${g.hub}" tabindex="-1" aria-hidden="true" data-img="assets/img/${g.img}" data-alt="">${thumb(gi, 0)}</a>
       <div><h2 id="g-${g.id}-h" class="rv" style="--i:1">${g.name}</h2><p class="rv" style="--i:2">${g.sub}.</p><a class="tlink rv" style="--i:3" href="${g.hub}">${gi === 2 ? 'How complete fit-outs work' : 'How we work with ' + g.name.toLowerCase()}</a></div>
     </div>
-    <ul class="cg">${g.cats.map(([n, h, img], i) => `<li class="rv" style="--i:${i % 5}"><a href="${h}"><span class="ct slot" data-img="assets/img/${img}" data-alt="">${thumb(gi, i + 1)}</span><h3>${n}</h3>${arrow}</a></li>`).join('')}</ul>
+    <ul class="cg">${g.cats.slice(0, TOP).map(([n, h, img], i) => card(gi, n, h, img, i)).join('')}</ul>
+    <ul class="cg cg-more" id="more-${g.id}">${g.cats.slice(TOP).map(([n, h, img], i) => card(gi, n, h, img, i + TOP)).join('')}</ul>
+    <button class="more-b" type="button" aria-expanded="false" aria-controls="more-${g.id}" data-n="${g.cats.length - TOP}"><span>Show ${g.cats.length - TOP} more categories</span>${arrow}</button>
   </div>
 </section>`).join('\n')}
 
