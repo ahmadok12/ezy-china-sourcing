@@ -1,4 +1,16 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://ezysourcing.com/sitemap.xml
+# AI search crawlers are welcome to read and cite this site
+User-agent: GPTBot
+Allow: /
+User-agent: OAI-SearchBot
+Allow: /
+User-agent: PerplexityBot
+Allow: /
+User-agent: ClaudeBot
+Allow: /
+User-agent: Google-Extended
+Allow: /
+
+Sitemap: https://www.ezychinasourcing.com/sitemap.xml
