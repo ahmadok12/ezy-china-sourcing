@@ -68,8 +68,10 @@ export default {
   css: `
 body{--bg:${C.bg};--sf:${C.sf};--ink:${C.ink};--soft:${C.soft};--accent:${C.sl};--accent-ink:#fff;--f-display:'Inter Tight',system-ui,sans-serif;--f-text:'Inter Tight',system-ui,sans-serif;--track-display:-.04em;--w-display:600;--radius:0;--ax:42%;--ft-bg:${C.red};--ft-ink:#fff;--sel-bg:${C.mus};--sel-ink:${C.ink}}
 .hero{position:relative;padding:0;min-height:min(calc(100svh - 250px),700px);display:flex;align-items:center;background:#e3ddd1;overflow:hidden}
-.h3d{position:absolute;top:0;right:0;width:64%;height:100%;object-fit:cover;object-position:88% 60%}
-@media (prefers-reduced-motion:no-preference){.h3d{animation:drift 18s var(--ease-io) infinite alternate}@keyframes drift{to{transform:scale(1.04) translateX(-1%)}}}
+.h3d{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:70% 50%}
+.hvid{display:none}
+@media (prefers-reduced-motion:no-preference){.hvid{display:block}.hstill{display:none}}
+@media (min-width:901px){.hero{background:#0d1b26;color:#f4f1ea}.hero::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(90deg,rgba(8,16,24,.82) 0%,rgba(8,16,24,.6) 32%,rgba(8,16,24,.18) 62%,rgba(8,16,24,0) 80%)}.hero .h-in{z-index:2}.hero .stand{color:#e9e4da}.hero .tlink{color:#f4f1ea}.hero{--btn-hover:#f4f1ea;--btn-hover-ink:#2a1110}}
 .h-in{position:relative;width:100%;padding-block:clamp(48px,7vh,96px)}
 .hero h1{font-size:clamp(3rem,6.4vw,7rem);line-height:.92;letter-spacing:-.05em}
 .stand{font-size:var(--step-lead,1.375rem);line-height:1.38;max-width:34ch;margin-top:24px;letter-spacing:-.01em}
@@ -191,7 +193,7 @@ section{padding-block:clamp(72px,8.5vw,120px)}
 .ft{--ft-accent:#fff}
 @media (max-width:900px){
   .h-body,.f-low,.proc-top,.plan-g,.close-g{grid-template-columns:1fr}
-  .hero{display:block;min-height:0}.h3d{position:relative;width:100%;height:62vw;object-position:90% 60%}.h-in{padding-block:36px 56px}
+  .hero{display:block;min-height:0}.h3d{position:relative;height:62vw;object-position:70% 50%}.h-in{padding-block:36px 56px}
   .pics{grid-template-columns:1fr}
   .intro>p.big{grid-column:1/-1;text-indent:0}
   .intro .ph{grid-column:5/13;grid-row:2;margin-top:0;aspect-ratio:4/5}
@@ -232,7 +234,8 @@ section{padding-block:clamp(72px,8.5vw,120px)}
 }`,
   body: `
 <section class="hero" aria-labelledby="h1">
-  <img class="h3d" src="assets/img/home-hero-3d.jpg" alt="" width="1494" height="640" fetchpriority="high">
+  <video class="h3d hvid" autoplay muted loop playsinline preload="metadata" poster="assets/img/home-hero-poster.jpg" aria-hidden="true"><source src="assets/video/home-hero.mp4" type="video/mp4"></video>
+  <img class="h3d hstill" src="assets/img/home-hero-poster.jpg" alt="" width="1920" height="1080" fetchpriority="high">
   <div class="wrap h-in">
     <h1 id="h1"><span class="mask"><span>Your buying</span></span><span class="mask" style="--i:1"><span>office in China</span></span></h1>
     <p class="stand rv" style="--i:2">We find the right factory, check every batch before it ships and deliver it to your door. For wholesalers, online sellers and full fit-out projects, in any country.</p>

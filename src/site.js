@@ -75,3 +75,6 @@
     im.src = s.dataset.img;
   }
 }
+
+// Hero video: drop it for reduced-motion users (the still image shows instead)
+(()=>{const v=document.querySelector('.hvid');if(v&&matchMedia('(prefers-reduced-motion: reduce)').matches){v.remove()}})();
