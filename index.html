@@ -25,7 +25,7 @@
 <link rel="stylesheet" href="assets/base.css">
 <style>
 body{--bg:#e2dccf;--sf:#d7d0c1;--ink:#2a1110;--soft:#5e4640;--accent:#4a6f84;--accent-ink:#fff;--f-display:'Inter Tight',system-ui,sans-serif;--f-text:'Inter Tight',system-ui,sans-serif;--track-display:-.04em;--w-display:600;--radius:0;--ax:42%;--ft-bg:#dc1928;--ft-ink:#fff;--sel-bg:#e0a912;--sel-ink:#2a1110}
-.hero{position:relative;padding:0;min-height:min(calc(100svh - 250px),700px);display:flex;align-items:center;background:#e3ddd1;overflow:hidden}
+.hero{position:relative;padding:0;aspect-ratio:16/9;display:flex;align-items:center;background:#e3ddd1;overflow:hidden}
 .h3d{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:70% 50%}
 .hvid{display:none}
 @media (prefers-reduced-motion:no-preference){.hvid{display:block}.hstill{display:none}}
@@ -151,7 +151,7 @@ section{padding-block:clamp(72px,8.5vw,120px)}
 .ft{--ft-accent:#fff}
 @media (max-width:900px){
   .h-body,.f-low,.proc-top,.plan-g,.close-g{grid-template-columns:1fr}
-  .hero{display:block;min-height:0}.h3d{position:relative;height:62vw;object-position:70% 50%}.h-in{padding-block:36px 56px}
+  .hero{display:block;aspect-ratio:auto}.h3d{position:relative;height:auto;aspect-ratio:16/9}.h-in{padding-block:36px 56px}
   .pics{grid-template-columns:1fr}
   .intro>p.big{grid-column:1/-1;text-indent:0}
   .intro .ph{grid-column:5/13;grid-row:2;margin-top:0;aspect-ratio:4/5}
