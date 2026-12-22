@@ -12,7 +12,7 @@ export default {
     mk: { us: ['CAL 117 and local fire code for upholstery and drapes', 'TSCA Title VI for wood boards', 'UL listing for lights', 'Anti-dumping check on wooden bedroom furniture'], eu: ['EN 1021 or national fire class for contract seating', 'CE for lighting and electrics', 'EUDR origin data for wood'], uk: ['BS 7176 for contract upholstery', 'BS 5867 for curtains'], other: ['Civil Defence approvals in the Gulf', 'Brand standard book if you are a franchise'] },
     faq: [['How long does a 50-room hotel take?', 'Plan six to eight months from drawings to delivery: about two for shop drawings and the mock-up, two to three for production, and the rest for freight and customs.'], ['Can you deliver by phase?', 'Yes. We can release floors or wings in order, so containers arrive as rooms are ready and nothing sits in the rain.'], ['Do you handle OS&E too?', 'Yes. Linen, minibars, safes, kettles and bathroom accessories can join the same shipment.']],
     rel: 'furniture bathroom-sanitary commercial-laundry home-textiles',
-    shots: ['Craftsman fitting a veneered headboard in a hotel furniture workshop', 'Hotel nightstand, brass lamp and folded linen in warm light', 'Designer checking wood and fabric samples against a finish board', 'Wrapped hotel furniture with plain room tags in a warehouse'],
+    shots: ['Craftsman fitting a veneered headboard in a hotel furniture workshop', 'Hotel nightstand with a brass lamp and folded towels', 'Designer checking wood and fabric samples against a finish board', 'Wrapped hotel furniture with plain room tags in a warehouse'],
   },
   'retail-fit-out': {
     h1: 'Shop and supermarket fit-outs sourced from China', title: 'Shop Fitting and Supermarket Equipment, China | EzyChinaSourcing',
@@ -26,7 +26,7 @@ export default {
     mk: { us: ['UL 60335-2-89 and NSF 7 for refrigeration', 'DOE energy rules', 'EPA limits on refrigerants', 'Duty check on boltless steel shelving'], eu: ['CE and F-gas rules', 'EU energy label for retail refrigeration', 'EPREL registration'], uk: ['CE or UKCA marking', 'GB F-gas rules'], other: ['MEPS and GEMS for Australia', 'SASO energy rules for Saudi Arabia'] },
     faq: [['Should I choose plug-in or remote refrigeration?', 'Plug-in cases are simpler for small stores and easy to move. Remote systems suit larger stores, because heat and noise stay outside, but you need a local refrigeration contractor.'], ['Can shelving match our existing bays?', 'Often. Send a photo and the pitch, depth and upright size. Factories make shelves compatible with several common systems.'], ['What does the installer need from you?', 'A layout drawing, a bay schedule, assembly guides and a carton list by aisle. We send them before the ship arrives.']],
     rel: 'cold-rooms warehouse-racking cafe-coffee-shop lighting-led',
-    shots: ['Powder-coated shelving uprights hanging on a paint line', 'Glass door supermarket fridge beside white gondola shelving', 'Technician loading a shelf with test weights', 'Shelving bundles strapped on pallets with plain aisle tags'],
+    shots: ['Powder-coated shelving uprights hanging on a paint line', 'Glass door supermarket fridge beside white gondola shelving', 'Technician loading a shelf with test weights', 'Shelving bundles strapped and tagged on pallets'],
   },
   'salon-fit-out': {
     h1: 'Salon and spa furniture sourced from China, in one shipment', title: 'Salon and Spa Furniture Suppliers in China | EzyChinaSourcing',
@@ -54,7 +54,7 @@ export default {
     mk: { us: ['BIFMA test reports', 'TSCA Title VI for wood boards', 'CPSIA for furniture made for young children'], eu: ['EN 1729 for schools and EN 527 or EN 1335 for offices', 'E1 emission limits', 'EUDR origin data for wood'], uk: ['BS EN 1729', 'Crib 5 for upholstered seating'], other: ['AS/NZS 4438 and AFRDI reports in Australia', 'GREENGUARD where a tender asks for it'] },
     faq: [['Can you help with a tender?', 'Yes. We gather test reports, samples, a warranty statement and delivery plan in the format the tender asks for. Start early, since new tests can take four weeks.'], ['How many spares should a school order?', 'About 3% extra chairs and 1 to 2% extra desks, plus glides, screws and lock keys. They come from the same batch, so colours match.'], ['Can furniture arrive in the school holidays?', 'Yes, if production starts about four months before. We work back from the week the building is empty.']],
     rel: 'furniture stationery-packaging lighting-led playgrounds-amusement',
-    shots: ['Robot welding steel school chair frames in a factory', 'Pale wood desk and navy chair in a bright classroom', 'Machine pressing repeatedly on an office chair seat in a test lab', 'Stacked school chairs and flat-packed desks on pallets'],
+    shots: ['Robot welding steel school chair frames in a factory', 'Worker placing a desk in a classroom with navy chairs', 'Machine pressing repeatedly on an office chair seat in a test lab', 'Stacked school chairs and flat-packed desks on pallets'],
   },
   'solar-power': {
     h1: 'Solar power systems sourced from China, matched part by part', title: 'Solar Panel and Inverter Suppliers in China | EzyChinaSourcing',
@@ -82,7 +82,7 @@ export default {
     mk: { us: ['Anti-dumping and countervailing duties on steel racks', 'ANSI MH16.1 design', 'Local building permit with stamped drawings'], eu: ['EN 15512 design and EN 15620 tolerances', 'CBAM for some steel structures', 'CE and anti-dumping check on hand pallet trucks'], uk: ['SEMA code and load signs', 'CE or UKCA for equipment'], other: ['AS 4084 in Australia', 'Load signs in the local language'] },
     faq: [['Do US buyers pay extra duty on Chinese racking?', 'Yes. Steel racks and boltless shelving from China are under anti-dumping and countervailing orders, on top of other tariffs. We work out the full landed cost before you compare it with local supply.'], ['What do you need to quote?', 'Building plan with clear height, pallet size and weight, number of positions, forklift type and the city, for the seismic zone.'], ['Can new racking connect to our old bays?', 'We do not advise mixing makers in one run, since the load rating no longer applies. A separate run beside it is fine.']],
     rel: 'retail-fit-out construction-steel cold-rooms packaging-bottling',
-    shots: ['Roll forming machine producing perforated steel uprights', 'Blue and orange pallet racking in a clean warehouse aisle', 'Inspector checking steel thickness with an ultrasonic gauge', 'Bundled racking beams strapped for container loading'],
+    shots: ['Roll forming machine producing perforated steel uprights', 'Blue and orange pallet racking in a clean warehouse aisle', 'Inspector checking the coating on a racking upright with a gauge', 'Strapped orange racking beams beside an open container'],
   },
   'commercial-laundry': {
     h1: 'Commercial laundry equipment sourced from China', title: 'Commercial Laundry Equipment from China | EzyChinaSourcing',
@@ -121,7 +121,7 @@ export default {
     mk: { us: ['UL or NFPA 79 electrical panels', 'FDA food-contact and 3-A where needed', 'OSHA guarding'], eu: ['CE under the Machinery rules, with a technical file', 'EC 1935/2004 for contact parts'], uk: ['CE or UKCA marking', 'PUWER guarding on site'], other: ['Local water licence and lab tests', 'Halal or GMP needs for some products'] },
     faq: [['What is a factory acceptance test?', 'A trial at the maker’s plant against numbers you agree in advance: speed, fill accuracy, reject rate and changeover time. We attend, record it, and the balance is paid only when it passes.'], ['Do I need water treatment too?', 'For drinking water, yes, and it depends on your source. Send a lab report of the raw water, and the factory sizes the filters, reverse osmosis and UV or ozone.'], ['What about technicians and spares?', 'We agree start-up support, travel costs and a two-year spares kit in the contract, not after a breakdown.']],
     rel: 'bakery-food-production custom-packaging warehouse-racking cold-rooms',
-    shots: ['Engineers assembling a rotary filling machine in a factory hall', 'Clear bottles moving along a stainless conveyor', 'Technician timing bottles during a speed trial', 'Stainless machine modules wrapped and crated for export'],
+    shots: ['Engineers assembling a rotary filling machine in a factory hall', 'Clear bottles moving along a stainless conveyor', 'Technician timing a filling line with a stopwatch', 'Stainless machine modules wrapped and crated for export'],
   },
   'agriculture-greenhouses': {
     h1: 'Greenhouses and farm equipment sourced from China', title: 'Greenhouse Manufacturers in China | EzyChinaSourcing',
@@ -134,7 +134,7 @@ export default {
     mk: { us: ['Local building code drawings', 'EPA rules for tractor engines', 'Duty check on steel and aluminium parts'], eu: ['EN 13031 for commercial greenhouses', 'CE for machines and pumps', 'CBAM for steel and aluminium goods'], uk: ['CE or UKCA for machinery', 'Planning permission on site'], other: ['Fumigation papers for crates', 'Local type approval for tractors'] },
     faq: [['How much does a greenhouse from China cost per square metre?', 'It ranges widely with cover, height and climate kit. Simple film tunnels cost a small fraction of a heated glass house. Send your city, crop and area, and we return two or three priced options.'], ['How long does the film last?', 'Good 200 micron film with UV stabiliser lasts three to five years. Polycarbonate lasts about ten, and glass for decades.'], ['Do you supply seeds or fertiliser?', 'No. Both need special import permits. We supply structures, equipment and trays.']],
     rel: 'solar-power construction-steel garden-tools cold-rooms',
-    shots: ['Workers bending galvanised steel tubes for greenhouse arches', 'Rows of lettuce growing in white hydroponic channels', 'Inspector measuring zinc coating on a steel pipe with a gauge', 'Marked bundles of greenhouse steel ready for loading'],
+    shots: ['Workers bending galvanised steel tubes for greenhouse arches', 'Grower tending rows of lettuce in white hydroponic channels', 'Inspector measuring zinc coating on a steel pipe with a gauge', 'Strapped bundles of greenhouse steel pipe ready for loading'],
   },
   'cold-rooms': {
     h1: 'Cold rooms and refrigeration sourced from China', title: 'Cold Room Suppliers in China: Panels and Units | EzyChinaSourcing',
@@ -173,7 +173,7 @@ export default {
     mk: { us: ['ASTM F1487 for public playgrounds, F1918 for soft play', 'IPEMA certification for tenders', 'ADA access routes'], eu: ['EN 1176 and EN 1177', 'Fire class for indoor foam, by country', 'EN 13814 for rides'], uk: ['BS EN 1176 with a post-installation inspection', 'BS 8409 for indoor play'], other: ['AS 4685 in Australia', 'Local ride licence and operator insurance'] },
     faq: [['How much space does an indoor play centre need?', 'From about 100 m² for a café corner to 500 m² or more for a stand-alone centre, with at least 3 m of clear height. Send a plan, and the factory returns a 3D layout.'], ['Do I need an inspection after installation?', 'Yes, and in many places it is a condition of insurance. Book an independent inspector for the finished site. The factory certificate covers the equipment and not the build.'], ['How long does design take?', 'Usually one to two weeks for a first 3D layout, then one or two rounds of changes before production.']],
     rel: 'school-office-fit-out event-stage sports-goods construction-steel',
-    shots: ['Rotomoulded yellow slides cooling in a playground factory', 'Colourful climbing net and tower against blue sky', 'Inspector checking a playground gap with a test probe', 'Playground panels and posts wrapped in foam for shipping'],
+    shots: ['Rotomoulded yellow slides cooling in a playground factory', 'Climbing net, tower and slide in an outdoor playground', 'Inspector tightening a bolt on a playground panel', 'Playground panels and posts wrapped in foam for shipping'],
   },
   'construction-steel': {
     h1: 'Steel buildings and construction machinery from China', title: 'Steel Structure Building Suppliers, China | EzyChinaSourcing',
@@ -186,7 +186,7 @@ export default {
     mk: { us: ['Section 232 steel duties and anti-dumping checks', 'Stamped drawings to IBC and AISC', 'EPA Tier 4 engines'], eu: ['EN 1090 and CE for structural steel', 'CBAM declarant for steel goods above the threshold', 'Stage V engines'], uk: ['UKCA or CE under BS EN 1090', 'Trade remedy check on some machines'], other: ['Civil Defence panel approval in the Gulf', 'Type approval for site machines'] },
     faq: [['What do you need to price a steel building?', 'Length, width, eave height, use, location, crane load if any, and door and window list. With the location, the factory can apply the right wind, snow and seismic data.'], ['What is CBAM, and does it affect me?', 'It is the EU’s carbon charge on imported steel, aluminium and some other goods. Since January 2026, importers above 50 tonnes a year need authorised status and must report embedded emissions. We collect the emissions data from the mill.'], ['Can you find cheap mini excavators?', 'Yes, but check the engine approval first. Units without Stage V or EPA papers can be refused at the border.']],
     rel: 'building-materials warehouse-racking agriculture-greenhouses cnc-workshop',
-    shots: ['Welder joining a large steel H beam in a fabrication hall', 'Red-primed steel frame rising against a pale sky', 'Inspector using an ultrasonic probe on a beam weld', 'Marked steel beams loaded into an open-top container'],
+    shots: ['Welder joining a large steel H beam in a fabrication hall', 'Red-primed steel frame rising against a pale sky', 'Inspector using an ultrasonic probe on a beam weld', 'Steel beams strapped inside a shipping container'],
   },
   'cafe-coffee-shop': {
     h1: 'Café and coffee shop equipment sourced from China', title: 'Coffee Shop Equipment Suppliers in China | EzyChinaSourcing',
@@ -199,7 +199,7 @@ export default {
     mk: { us: ['NSF and UL or ETL for equipment', 'FDA food-contact for cups and smallwares', 'Local health department plan review'], eu: ['CE and pressure equipment rules for boilers', 'EU food-contact declaration', 'Single-use plastics mark on lined cups'], uk: ['CE or UKCA marking', 'Written boiler inspection scheme', 'Crib 5 seating'], other: ['SAA and WaterMark in Australia', 'SASO and municipality approval in the Gulf'] },
     faq: [['Should I import the espresso machine?', 'Only if someone nearby can service it. Many owners buy the machine locally and import the counter, furniture, fridges and cups, where the saving is larger and the risk smaller.'], ['What is the minimum for printed cups?', 'Usually 5,000 to 10,000 per size for digital or short-run print, and 30,000 to 50,000 for the best price.'], ['Can you help with several branches?', 'Yes. After the first site we keep the drawings, finishes and supplier list, so the next café is a repeat order with a new counter length.']],
     rel: 'small-appliances retail-fit-out bakery-food-production furniture',
-    shots: ['Technician assembling an espresso machine at a workbench', 'Oak café counter with ceramic cups and a grinder', 'Engineer checking an espresso machine pressure gauge', 'Café chairs and boxed cups grouped for shipping'],
+    shots: ['Technician assembling an espresso machine at a workbench', 'Café counter with an espresso machine, ceramic cups and a grinder', 'Engineer checking an espresso machine pressure gauge', 'Worker packing ceramic cups into divided cartons beside café chairs'],
   },
   'event-stage': {
     h1: 'Stage, lighting and event equipment sourced from China', title: 'Stage and Event Equipment Suppliers, China | EzyChinaSourcing',

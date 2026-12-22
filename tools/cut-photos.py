@@ -1,7 +1,7 @@
 """Cut a 2 by 2 photo grid into the four photos of a category page.
 
 Usage: python3 tools/cut-photos.py <category-slug> <grid-image>
-Writes assets/img/detail/<slug>-1.webp to -4.webp at 1200 by 800. Needs Pillow.
+Writes assets/img/detail/<slug>-1.webp to -4.webp at 756 by 504. Needs Pillow.
 """
 import sys
 from pathlib import Path
@@ -9,7 +9,7 @@ from PIL import Image, ImageOps
 
 slug, src = sys.argv[1], sys.argv[2]
 out = Path(__file__).resolve().parent.parent / 'assets/img/detail'
-if not (out / f'{slug}-close-1.webp').exists():
+if not (out.parents[2] / f'{slug}.html').exists():
     sys.exit(f'Unknown category: {slug}')
 im = Image.open(src).convert('RGB')
 w, h = im.size
@@ -31,5 +31,5 @@ trim = max(3, w // 300)  # drops the soft edge beside the line
 boxes = [(0, 0, x1, y1), (x2, 0, w, y1), (0, y2, x1, h), (x2, y2, w, h)]
 for n, (l, t, r, b) in enumerate(boxes, 1):
     panel = im.crop((l + trim, t + trim, r - trim, b - trim))
-    ImageOps.fit(panel, (1200, 800), Image.LANCZOS).save(out / f'{slug}-{n}.webp', quality=80)
+    ImageOps.fit(panel, (756, 504), Image.LANCZOS).save(out / f'{slug}-{n}.webp', quality=80)
     print(f'{slug}-{n}.webp from {panel.width} by {panel.height}')

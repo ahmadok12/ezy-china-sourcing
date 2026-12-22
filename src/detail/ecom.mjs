@@ -37,7 +37,7 @@ export default {
     mk: { us: ['California Proposition 65 review', 'Latex allergy warning', 'UN38.3 for massage guns'], eu: ['REACH limits on phthalates and PAHs', 'EN ISO 20957 for training equipment', 'GPSR responsible person details'], uk: ['UK REACH', 'CE or UKCA for powered items'], other: ['Care and load warnings in the local language'] },
     faq: [['Which fitness items are best for a first order?', 'Light, small and easy to bundle: bands, sliders, jump ropes and yoga straps. They ship cheaply and let you test your brand before you commit to weights.'], ['How do you check resistance claims?', 'We stretch samples to a marked length on a scale and record the force, so 15 lb on the pack means 15 lb in use.']],
     rel: 'wellness-massage sports-goods outdoor-camping custom-packaging',
-    shots: ['Kettlebells being coated on a line in a fitness factory', 'Rolled yoga mat, resistance bands and dumbbells on a wooden floor', 'Technician stretching a resistance band on a force gauge', 'Rolled mats and bands packed into compact retail boxes'],
+    shots: ['Worker spray coating kettlebells on a hanging line', 'Rolled yoga mat, resistance bands and dumbbells on a wooden floor', 'Technician stretching a resistance band on a force gauge', 'Rolled mats and bands packed into compact retail boxes'],
   },
   'baby-products': {
     h1: 'Baby products made in China, lab tested before production', title: 'Baby Product Manufacturers in China | EzyChinaSourcing',
@@ -50,7 +50,7 @@ export default {
     mk: { us: ['CPSIA testing at a CPSC-accepted lab', 'Children’s Product Certificate, filed electronically at import', 'ASTM F963 for toys', 'Federal rules for cribs, carriers and high chairs'], eu: ['EN 71 and CE for toys', 'EN 14350 for bottles and EN 14372 for cutlery', 'GPSR responsible person details'], uk: ['CE or UKCA for toys', 'Nightwear flammability rules'], other: ['AS/NZS ISO 8124 for toys', 'Mandatory standards for cots in Australia'] },
     faq: [['Who issues the Children’s Product Certificate?', 'The US importer does, based on tests from a CPSC-accepted lab. That is usually you. We gather the reports and data you need, and your broker files the certificate details with the entry.'], ['How long does lab testing take?', 'Usually 5 to 10 working days once the lab has samples. A failure adds a round of changes, so we allow three weeks in the plan.'], ['Can I sell sleep products such as loungers?', 'Be careful. The US bans some inclined sleepers and regulates infant sleep products strictly. We check the current rule before we quote.']],
     rel: 'party-seasonal apparel-bags pet-supplies custom-packaging',
-    shots: ['Silicone baby plates coming out of a moulding press in a clean factory', 'Sage silicone feeding set and a knitted bunny on cream fabric', 'Lab technician pulling a soft toy eye with a tension gauge', 'Baby feeding sets being boxed with plain labels'],
+    shots: ['Silicone baby plates coming out of a moulding press in a clean factory', 'Sage silicone feeding set and a knitted bunny on cream fabric', 'Lab technician pulling a soft toy eye with a tension gauge', 'Workers boxing baby feeding sets'],
   },
   'outdoor-camping': {
     h1: 'Camping and outdoor gear sourced from China', title: 'Camping Gear Manufacturers in China | EzyChinaSourcing',
@@ -63,7 +63,7 @@ export default {
     mk: { us: ['CPAI-84 or state flammability rules for tents', 'FDA food-contact for cookware', 'EPA and CPSC rules for fuel stoves and heaters'], eu: ['ISO 5912 for tents', 'CE for gas appliances and lights', 'PFAS and flame retardant limits under REACH'], uk: ['CE or UKCA for lights and gas items', 'UK food-contact statement'], other: ['UN38.3 for power stations and lanterns', 'AS/NZS 5263 for gas stoves in Australia'] },
     faq: [['What waterproof rating should a family tent have?', 'A 2,000 to 3,000 mm fly sheet and a 3,000 to 5,000 mm floor suit most three-season camping. Seam taping matters as much as the number.'], ['When should I order for a spring launch?', 'Place the order by October or November. Lunar New Year stops most factories for two to four weeks in January or February.'], ['Can you make PFAS-free waterproof gear?', 'Yes. C0 water repellents are widely available. Some US states and the EU are restricting PFAS in textiles, so we recommend them for new lines.']],
     rel: 'garden-tools sports-goods car-accessories fitness-accessories',
-    shots: ['Workers sewing tent panels on long tables in a factory', 'Olive tent, camp chair and lantern on grass at dusk', 'Water spray test on a pitched tent in a factory yard', 'Folded camp chairs and tents in carry bags on a pallet'],
+    shots: ['Workers sewing tent panels on long tables in a factory', 'Olive tent, camp chair and lantern beside a lake at dusk', 'Water spray test on a pitched tent in a factory yard', 'Folded camp chairs and tents in carry bags on a pallet'],
   },
   'car-accessories': {
     h1: 'Car accessories sourced from China for online sellers', title: 'Car Accessories Suppliers in China | EzyChinaSourcing',
@@ -102,7 +102,7 @@ export default {
     mk: { us: ['FCC for all electronics', 'UN38.3 for wireless items', 'BIFMA tests for chairs'], eu: ['CE under EMC or the Radio Equipment Directive', 'RoHS and WEEE', 'EN 1335 or EN 12520 for chairs'], uk: ['CE or UKCA marking', 'Fire safety rules for upholstered chairs'], other: ['RCM for Australia', 'Console licences from Sony, Microsoft or Nintendo where claimed'] },
     faq: [['Can I sell keycaps with game or anime characters?', 'Only with a licence from the owner. Marketplaces remove unlicensed characters quickly. Original art is safer, and factories can print it from about 100 sets.'], ['Do keyboards need software?', 'Not always. Many support VIA or QMK, or store lighting on the board. If you want branded software, we agree who maintains it.'], ['Can you make a full desk bundle?', 'Yes. Keyboard, mouse, mat and headset can come from separate factories and be packed as one set.']],
     rel: 'smart-home car-accessories furniture custom-packaging',
-    shots: ['Workers fitting switches into mechanical keyboards on an assembly line', 'Black keyboard, mouse and headset with soft violet light', 'Robotic finger testing keyboard keys in a lab', 'Gaming headsets in moulded trays ready for boxing'],
+    shots: ['Workers fitting switches into mechanical keyboards on an assembly line', 'Black keyboard, mouse and headset with violet lighting', 'Robotic finger testing keyboard keys in a lab', 'Gaming headsets in moulded trays ready for boxing'],
   },
   'party-seasonal': {
     h1: 'Party and seasonal products from China, landed on time', title: 'Party Supplies Wholesale from China | EzyChinaSourcing',
@@ -115,7 +115,7 @@ export default {
     mk: { us: ['CPSIA and CPC for children’s items', 'Latex balloon choking warning', '16 CFR 1610 for costumes', 'Anti-dumping check on paper plates'], eu: ['EN 71 and CE for costumes and toys', 'Single-use plastics rules on plates, cutlery and cups', 'EU food-contact declaration'], uk: ['CE or UKCA for toys and costumes', 'Bans on some single-use plastics'], other: ['AS/NZS 8124 for toys in Australia', 'Balloon release rules in some states'] },
     faq: [['What are the order deadlines by season?', 'For sea freight, a safe guide is May for Halloween, June for Christmas, October for Valentine’s Day and November for Easter. Add a month for a first order with custom print.'], ['Can I import plastic party plates into the EU?', 'No. Single-use plastic plates and cutlery are banned there. Paper, bamboo and palm leaf are common replacements, and some still need a plastic-content mark.'], ['Can I use cartoon characters?', 'Only with a licence. We can suggest original themes in the same colours and mood.']],
     rel: 'gifts-promo baby-products custom-packaging stationery-packaging',
-    shots: ['Workers assembling paper honeycomb decorations at long tables', 'Pastel balloons, paper plates and garlands on a table', 'Inspector counting and checking a party kit against a list', 'Party kits packed in clear bags inside cartons'],
+    shots: ['Workers assembling paper honeycomb decorations at long tables', 'Pastel honeycomb balls, paper plates, cups, balloons and tassels', 'Inspector counting and checking a party kit against a list', 'Party kits packed in clear bags inside cartons'],
   },
   'garden-tools': {
     h1: 'Garden tools and accessories sourced from China', title: 'Garden Tools Suppliers in China | EzyChinaSourcing',
@@ -128,7 +128,8 @@ export default {
     mk: { us: ['EPA rules if you make pest control claims', 'California Proposition 65 review for hoses', 'UL or ETL for mains tools'], eu: ['CE and noise marking for powered tools', 'REACH and PAH limits on grips', 'EUDR origin data for wood handles where it applies'], uk: ['CE or UKCA for lights and power tools', 'UK REACH'], other: ['ISPM 15 for wood packing', 'Biosecurity cleaning rules in Australia and New Zealand'] },
     faq: [['Can hoses be sold as drinking water safe?', 'Only with a test report to a standard such as NSF/ANSI 61. Many garden hoses do not qualify, so say so on the pack.'], ['Which items suit a small first order?', 'Pruners, gloves, plant ties and solar lights. They are small, easy to brand and sell all season.'], ['Why does customs in Australia check garden tools?', 'Soil, seeds and untreated wood are a biosecurity risk. New tools must be clean, and wood parts treated and documented.']],
     rel: 'hardware-tools outdoor-camping agriculture-greenhouses pet-supplies',
-    shots: ['Worker grinding pruner blades in a garden tool factory', 'Green watering can, trowel and terracotta pots in sunlight', 'Hose fitting under a water pressure test', 'Garden tools on backing cards packed in cartons'],
+    checkNote: 'A pressure test on a hose fitting. Joints that spray like this one fail the check.',
+    shots: ['Worker grinding pruner blades in a garden tool factory', 'Green watering can, trowel and terracotta pots on a garden table', 'Hose fitting spraying water on a pressure test bench', 'Garden tools on backing cards packed in cartons'],
   },
   'kitchen-storage': {
     h1: 'Kitchen storage and organisers sourced from China', title: 'Kitchen Storage Manufacturers in China | EzyChinaSourcing',
@@ -141,7 +142,7 @@ export default {
     mk: { us: ['FDA food-contact materials', 'Rules on PFAS and BPA in some states', 'Lacey Act details for wood items'], eu: ['EU 10/2011 for plastics, LFGB for Germany', 'EU ban on BPA in food-contact materials, with transition dates', 'EUDR origin data for wood where it applies'], uk: ['UK food-contact declaration', 'Packaging EPR data'], other: ['Fumigation or treatment papers for bamboo in Australia'] },
     faq: [['Can I say airtight on the listing?', 'Only if the lid passes a leak test. We invert filled samples and record the result, so your claim has evidence behind it.'], ['Is bamboo and plastic mixed tableware allowed in the EU?', 'No. Bamboo powder used as a filler in plastic is not authorised for food contact there. Solid bamboo is different and is fine with the right paperwork.'], ['How do I avoid broken glass jars?', 'We use dividers or moulded pulp, drop test a full carton, and set a breakage allowance with the factory.']],
     rel: 'small-appliances custom-packaging home-textiles gifts-promo',
-    shots: ['Injection moulding line making clear food containers', 'Glass jars with bamboo lids and drawer trays on an oak shelf', 'Technician inverting a water-filled container to test the lid seal', 'Nested storage bins packed tightly in a carton'],
+    shots: ['Injection moulding line making clear food containers', 'Clear jars with bamboo lids and stacked storage drawers on a wooden shelf', 'Technician inverting a water-filled container to test the lid seal', 'Nested storage bins packed tightly in a carton'],
   },
   'wellness-massage': {
     h1: 'Massage and wellness devices made in China', title: 'Massage Device Manufacturers in China | EzyChinaSourcing',
@@ -154,7 +155,7 @@ export default {
     mk: { us: ['UL or ETL for mains items', 'FCC for electronics', 'FDA status: many massagers are class I or II devices'], eu: ['CE under Low Voltage, EMC and RoHS', 'Medical Device Regulation if you claim treatment', 'EU Batteries Regulation labels'], uk: ['CE or UKCA marking', 'MHRA registration if sold as medical'], other: ['TGA rules in Australia for therapeutic claims', 'UN38.3 and MSDS for battery items'] },
     faq: [['What claims can I safely make?', 'Relaxation, comfort and post-workout recovery are usually fine. Words such as treat, cure or relieve chronic pain can turn the product into a medical device in law.'], ['How loud should a massage gun be?', 'Good ones run at about 40 to 55 dB. We measure at a set distance and write the limit into the order.']],
     rel: 'fitness-accessories beauty-tools smart-home small-appliances',
-    shots: ['Worker assembling massage guns on an electronics line', 'Grey massage gun and neck massager on linen', 'Technician reading a noise meter beside a running massage gun', 'Massage guns in fitted cases ready for boxing'],
+    shots: ['Worker assembling massage guns on an electronics line', 'Grey massage gun and neck massager on linen', 'Technician reading a noise meter beside a running massage gun', 'Worker packing massage guns into fitted cases'],
   },
   'custom-packaging': {
     h1: 'Custom boxes and packaging made in China to your dieline', title: 'Custom Packaging Manufacturers in China | EzyChinaSourcing',
@@ -167,6 +168,6 @@ export default {
     mk: { us: ['Recycling label (How2Recycle) by agreement', 'State packaging EPR and toxics limits', 'FDA paper rules for food boxes'], eu: ['PPWR rules, applying since 12 August 2026', 'EPR registration in each country, such as LUCID in Germany', 'PFAS limits for food-contact packaging'], uk: ['Packaging EPR data', 'Plastic Packaging Tax records'], other: ['FSC claim only with the factory’s certificate', 'Amazon SIOC or FFP tests if you ship in your own box'] },
     faq: [['What changed with EU packaging rules in 2026?', 'The Packaging and Packaging Waste Regulation has applied since 12 August 2026. It covers restricted substances, technical documents and producer duties, with more recycling and labelling rules to follow. We collect the material data from the box factory for you.'], ['Is a plastic-free box possible?', 'Yes. Use uncoated or water-based varnished board, a moulded pulp insert and paper tape. Soft-touch film is plastic, and there are coated alternatives with a similar feel.'], ['How do boxes reach my product factory?', 'The box factory delivers by truck inside China, usually in two to four days. We count and check them before your goods are packed.']],
     rel: 'stationery-packaging gifts-promo beauty-tools packaging-bottling',
-    shots: ['Die-cutting machine punching box blanks in a packaging factory', 'Kraft mailer, rigid gift box and paper inserts in warm tones', 'Technician testing a corrugated box in a compression machine', 'Flat packed boxes bundled on a pallet'],
+    shots: ['Die-cutting machine punching box blanks in a packaging factory', 'Kraft mailer, rigid gift box and blank paper inserts', 'Technician testing a corrugated box in a compression machine', 'Flat packed boxes bundled on a pallet'],
   },
 };

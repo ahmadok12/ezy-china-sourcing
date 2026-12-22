@@ -1,11 +1,8 @@
-import { existsSync, readFileSync } from 'node:fs';
 import { rfq, arrow, GROUPS, esc } from '../lib.mjs';
 import { CATS } from '../cats.mjs';
 import { CATS_MORE } from '../cats-more.mjs';
 import { DETAIL } from '../detail/index.mjs';
 
-const root = new URL('../../', import.meta.url);
-const CLOSE = JSON.parse(readFileSync(new URL('../detail/closeups.json', import.meta.url), 'utf8'));
 const ALL = [...CATS, ...CATS_MORE];
 const bySlug = Object.fromEntries(ALL.map((c) => [c.slug, c]));
 const hub = Object.fromEntries(GROUPS.map((g) => [g.id, g]));
@@ -18,15 +15,9 @@ const mix = (a, b, t) => { const x = rgb(a), y = rgb(b); return '#' + x.map((v, 
 const fit = (c, against, min = 4.6) => { const to = lum(against) > .3 ? '#000000' : '#ffffff'; let o = c; for (let t = 0; ratio(o, against) < min && t < 1; t += .04) o = mix(c, to, t); return o; };
 const inkOn = (c) => (ratio('#ffffff', c) >= 4.5 ? '#ffffff' : ratio('#111111', c) >= ratio('#ffffff', c) ? '#111111' : '#ffffff');
 
-// Photo slots: 1 factory, 2 product, 3 check, 4 packing (assets/img/detail/<slug>-<n>.webp, 1200 by 800).
-// Until a page has them, product and check use close-ups of the category photo and the other two sections run without one.
-const shot = (c, n) => {
-  const f = `assets/img/detail/${c.slug}-${n}.webp`;
-  if (existsSync(new URL(f, root))) return img(f, DETAIL[c.slug].shots[n - 1], 1200, 800);
-  const k = { 2: 1, 3: 2 }[n];
-  return k ? img(`assets/img/detail/${c.slug}-close-${k}.webp`, CLOSE[c.slug][k - 1], 900, 600) : '';
-};
-const img = (src, alt, w, h, eager) => `<figure class="ph"><img src="${src}" alt="${esc(alt)}" width="${w}" height="${h}"${eager ? ' fetchpriority="high"' : ' loading="lazy"'} decoding="async"></figure>`;
+// Photo slots: 1 factory, 2 product, 3 check, 4 packing (assets/img/detail/<slug>-<n>.webp, 756 by 504).
+const shot = (c, n, note) => img(`assets/img/detail/${c.slug}-${n}.webp`, DETAIL[c.slug].shots[n - 1], 756, 504, false, note);
+const img = (src, alt, w, h, eager, note) => `<figure class="ph"><img src="${src}" alt="${esc(alt)}" width="${w}" height="${h}"${eager ? ' fetchpriority="high"' : ' loading="lazy"'} decoding="async">${note ? `<figcaption>${note}</figcaption>` : ''}</figure>`;
 
 const tick = '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="m4 10.5 4 4 8-9" fill="none" stroke="currentColor" stroke-width="2"/></svg>';
 const stop = '<svg viewBox="0 0 22 22" aria-hidden="true"><circle cx="11" cy="11" r="8.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M5 17 17 5" stroke="currentColor" stroke-width="1.8"/></svg>';
@@ -61,7 +52,6 @@ const page = (c) => {
   let at = 0;
   const gantt = steps.map(([n, w]) => { const s = at; at += w[1]; return `<li><span class="g-n">${n}</span><span class="g-t"><span class="g-b" style="--s:${s};--w:${w[1]};--t:${total[1]}">${weeks(w)}</span></span></li>`; }).join('');
 
-  const factory = shot(c, 1), packing = shot(c, 4);
   const mk = [['United States', d.mk.us], ['European Union', d.mk.eu], ['United Kingdom', d.mk.uk], ['Other markets', d.mk.other]];
   const full = d.title.length > 62 ? d.title.replace(/ \| EzyChinaSourcing$/, '') : d.title;
 
@@ -100,7 +90,7 @@ body{--bg:${P.bg};--ink:${P.ink};--soft:${P.ink};--accent:${accent};--accent-ink
 
 <section class="wrap" id="factories" aria-labelledby="fac-h">
   <div class="sec-h"><h2 id="fac-h">Where in China it is made</h2><p>Chinese industry clusters by town. Going to the right one means better prices, more choice and factories that know your product.</p></div>
-  <div class="mk-g${factory ? ' has-ph' : ''}"><ul class="hubs">${d.hubs.map(([a, b, x]) => `<li><b>${a}</b><span>${b}</span><p>${x}</p></li>`).join('')}</ul>${factory}</div>
+  <div class="mk-g"><ul class="hubs">${d.hubs.map(([a, b, x]) => `<li><b>${a}</b><span>${b}</span><p>${x}</p></li>`).join('')}</ul>${shot(c, 1)}</div>
 </section>
 
 <section class="choices${ratio(field, dark) < 1.2 ? ' light' : ''}" id="choices" aria-labelledby="cho-h"><div class="wrap">
@@ -109,7 +99,7 @@ body{--bg:${P.bg};--ink:${P.ink};--soft:${P.ink};--accent:${accent};--accent-ink
 </div></section>
 
 <section class="chk" id="checks" aria-labelledby="chk-h"><div class="wrap chk-g">
-  <div class="chk-l"><h2 id="chk-h">How we check ${equip ? 'the equipment' : 'your order'}</h2><p>We inspect finished goods at the factory, before you pay the balance. You get photos, readings and a clear pass or fail.</p>${shot(c, 3)}</div>
+  <div class="chk-l"><h2 id="chk-h">How we check ${equip ? 'the equipment' : 'your order'}</h2><p>We inspect finished goods at the factory, before you pay the balance. You get photos, readings and a clear pass or fail.</p>${shot(c, 3, d.checkNote)}</div>
   <dl>${c.checks.map(([t, x], i) => `<div><dt>${t}</dt><dd>${x}</dd><dd class="stop">${stop}<span><strong>What stops the order:</strong> ${d.fails[i]}.</span></dd></div>`).join('')}</dl>
 </div></section>
 
@@ -122,8 +112,7 @@ body{--bg:${P.bg};--ink:${P.ink};--soft:${P.ink};--accent:${accent};--accent-ink
 <section class="plan" id="plan" aria-labelledby="plan-h"><div class="wrap">
   <div class="sec-h"><h2 id="plan-h">Plan ${total[0]} to ${total[1]} weeks for a first order</h2><p>Typical times when goods go by sea. Repeat orders skip samples, and air freight replaces weeks at sea with days.</p></div>
   <ol class="gantt">${gantt}</ol>
-  <div class="plan-n"><div><h3>Filling the container</h3><p>${d.load}</p></div><div><h3>Paying safely</h3><p>Most factories ask for about 30% to start and 70% after inspection. We advise you not to release the balance until the goods have passed.</p></div><div><h3>Factory holidays</h3><p>Lunar New Year closes most factories for two to four weeks in January or February. Book early if your dates fall near it.</p></div></div>
-  ${packing}
+  <div class="plan-b">${shot(c, 4)}<div class="plan-n"><div><h3>Filling the container</h3><p>${d.load}</p></div><div><h3>Paying safely</h3><p>Most factories ask for about 30% to start and 70% after inspection. We advise you not to release the balance until the goods have passed.</p></div><div><h3>Factory holidays</h3><p>Lunar New Year closes most factories for two to four weeks in January or February. Book early if your dates fall near it.</p></div></div></div>
 </div></section>
 
 <section class="wrap" id="questions" aria-labelledby="faq-h">

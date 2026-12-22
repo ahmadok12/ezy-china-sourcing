@@ -11,7 +11,7 @@ The built site is served straight from the repository root (works with GitHub Pa
 - The home hero (enquiry bar, quote dialog, customer shortcuts) is `src/hero.mjs`, `src/hero.css` and `src/hero.js`, loaded on the home page only.
 - The main menu is in `src/nav.mjs`. Its small pictures are in `assets/img/menu/`: when you replace a category photo, replace its small copy there too (WebP, 144x144, or 640x400 for the feature pictures).
 - The 43 generated category pages are `src/pages/categories.mjs` with `src/cat.css` and `src/cat.js`. Colours, typeface, lead, checks and documents are in `src/cats.mjs` and `src/cats-more.mjs`; the longer content (factory towns, spec choices, paperwork by market, order times, questions) is in `src/detail/`.
-- Each category page has four photo slots: `assets/img/detail/<slug>-1.webp` (factory), `-2` (product), `-3` (check) and `-4` (packing). Prompts are in `docs/category-photo-prompts.md`. Run `python3 tools/cut-photos.py <slug> <image>` to cut a 2 by 2 image into the four files, then rebuild. Until then, slots 2 and 3 show close-ups of the category photo and slots 1 and 4 are left out.
+- Each category page has four photo slots: `assets/img/detail/<slug>-1.webp` (factory), `-2` (product), `-3` (check) and `-4` (packing). Prompts are in `docs/category-photo-prompts.md`. Run `python3 tools/cut-photos.py <slug> <image>` to cut a 2 by 2 image into the four files, then rebuild. All 172 photos are in place at 756 by 504.
 - Photos go in `assets/img/`. Add the file's width and height to `src/images.json` and rebuild; until then the slot shows a drawn placeholder. Prompts for the images still to make are in `docs/image-prompts.md`.
 
 ## Before launch

@@ -11,7 +11,7 @@ export default {
     mk: { us: ['UL or ETL listing for mains tools', 'FCC for tools with radios or chargers', 'UN38.3 for battery packs'], eu: ['CE under the Machinery, EMC and RoHS rules', 'CBAM data for steel fasteners above the yearly threshold', 'Anti-dumping duty check on steel screws and bolts'], uk: ['CE or UKCA marking', 'BS plug and fuse for corded tools', 'UK importer details on the pack'], other: ['SAA or RCM for Australia and New Zealand', 'SASO or Gulf conformity for Saudi Arabia and the GCC'] },
     faq: [['Do steel fasteners from China pay extra duty?', 'Often, yes. The EU charges anti-dumping duty on many iron and steel fasteners from China, and the US adds its own tariffs on steel goods. We check your exact tariff code before you order, so the landed cost holds no surprise.'], ['How do you prove the steel grade?', 'We take random pieces from the finished lot for a Rockwell hardness test and, for structural or safety items, send a sample to a lab for chemical composition.']],
     rel: 'garden-tools building-materials cnc-workshop auto-parts',
-    shots: ['Worker forging a steel spanner blank at a drop hammer in a hand tool factory', 'Neat rows of pliers, spanners and screwdrivers fresh from chrome plating', 'Inspector pressing a spanner under a Rockwell hardness tester', 'Boxes of screws and blister-packed tools stacked on a pallet'],
+    shots: ['Worker forging a steel spanner blank at a drop hammer in a hand tool factory', 'Neat rows of pliers, spanners and screwdrivers fresh from chrome plating', 'Inspector pressing a spanner under a Rockwell hardness tester', 'Cartons of screws and blister-packed tools on a pallet'],
   },
   'stationery-packaging': {
     h1: 'Stationery and printed packaging sourced from China', title: 'Stationery Suppliers in China: Sourcing and QC | EzyChinaSourcing',
@@ -37,7 +37,7 @@ export default {
     mk: { us: ['Fibre content, origin and RN number on the label', 'Flammability rules (16 CFR 1610), stricter for children’s sleepwear', 'CPSIA tests for children’s clothing', 'Cotton origin records under the UFLPA'], eu: ['Fibre names in the language of each country', 'REACH limits on azo dyes and nickel', 'GPSR responsible person details'], uk: ['Fibre content label', 'Nightwear flammability rules'], other: ['Care labelling to AS/NZS 1957 in Australia', 'OEKO-TEX or GOTS where you make the claim'] },
     faq: [['What is a tech pack, and do I need one?', 'It is the drawing, measurements, fabric and trim list for a style. If you do not have one, send a garment you like and the factory can build the pattern and size chart from it.'], ['Why does US customs ask about cotton?', 'The Uyghur Forced Labor Prevention Act presumes that goods with inputs from Xinjiang are barred. US buyers should ask for fabric and yarn origin records before production starts, and we collect them.']],
     rel: 'footwear home-textiles jewelry-accessories sports-goods',
-    shots: ['Rows of sewing machine operators stitching garments in a bright factory', 'Folded cotton t-shirts beside a canvas backpack and fabric swatches', 'Inspector measuring a t-shirt with a tape against a size chart', 'Garments in polybags being packed into cartons'],
+    shots: ['Rows of sewing machine operators stitching garments in a bright factory', 'Folded cotton t-shirts beside a canvas backpack and fabric swatches', 'Inspector measuring a t-shirt with a tape', 'Garments in polybags being packed into cartons'],
   },
   furniture: {
     h1: 'Furniture sourced from Foshan, checked before it ships', title: 'Furniture Sourcing Agent in Foshan, China | EzyChinaSourcing',
@@ -50,7 +50,7 @@ export default {
     mk: { us: ['TSCA Title VI for composite wood', '16 CFR 1640 (TB 117-2013) for upholstery', 'STURDY Act stability rules for clothing storage', 'Anti-dumping check on wooden bedroom furniture and mattresses'], eu: ['Formaldehyde limits under REACH', 'GPSR responsible person details', 'EUDR origin data for wood, applying in stages from 30 December 2026'], uk: ['Furniture and Furnishings Fire Safety Regulations, with permanent label'], other: ['ISPM 15 stamps on all solid wood packing', 'Stability warnings and labels for Australia'] },
     faq: [['Is it cheaper to buy furniture direct from Foshan?', 'Usually, once you fill a container. Below about 15 cubic metres, freight and local charges can remove the saving. We work out the landed cost per piece before you order.'], ['Can you copy a designer chair?', 'We do not source copies of protected designs. We can find factories with their own licensed or original pieces in a similar style, or develop one that belongs to you.'], ['Which extra duties apply in the United States?', 'Upholstered and wooden furniture can carry several layers of tariff, and wooden bedroom furniture from China is under an anti-dumping order. Rates change, so we check the current figure for each piece with your broker.']],
     rel: 'hotel-fit-out school-office-fit-out home-textiles lighting-led',
-    shots: ['Upholsterer stretching fabric over a sofa frame in a Foshan furniture workshop', 'Oak dining chairs lined up unfinished in a joinery shop', 'Inspector pressing a moisture meter against a wooden table leg', 'Sofas wrapped in foam and film being loaded into a container'],
+    shots: ['Upholsterer stretching fabric over a sofa frame in a Foshan furniture workshop', 'Unfinished wooden dining chairs lined up in a joinery shop', 'Inspector pressing a moisture meter against a wooden table leg', 'Sofas wrapped in foam and film being loaded into a container'],
   },
   'lighting-led': {
     h1: 'LED and decorative lighting sourced from Zhongshan', title: 'LED Lighting Suppliers in China, Tested | EzyChinaSourcing',
@@ -63,7 +63,7 @@ export default {
     mk: { us: ['UL or ETL listing', 'FCC Part 15 for LED drivers', 'DLC or Energy Star where a rebate needs it'], eu: ['CE under Low Voltage, EMC and RoHS', 'Energy label and EPREL entry for light sources', 'WEEE registration by the importer'], uk: ['CE or UKCA marking', 'UK energy label'], other: ['SAA approval for Australia', 'SASO and energy labels for Saudi Arabia', 'IECEE or CB reports to speed local approval'] },
     faq: [['How long should an LED light last?', 'Ask for an L70 figure backed by an LM-80 report on the chip, and a driver rated for the same hours. A claim of 50,000 hours with a cheap driver is not worth much.'], ['Can you match a custom colour temperature?', 'Yes. Most factories bin chips to a set range. We agree the range in writing, such as 2700 K within 3 SDCM, so reorders match the first batch.'], ['Can you make lights for a whole project?', 'Yes. Send a lighting schedule and we price each line, with drawings and samples for custom pieces.']],
     rel: 'smart-home hotel-fit-out event-stage building-materials',
-    shots: ['Assembly line workers soldering LED panels in a lighting factory', 'Brass and glass pendant lights glowing against a dark wall', 'Technician measuring a bulb in an integrating sphere light tester', 'LED floodlights lit on racks during a burn-in test'],
+    shots: ['Assembly line workers soldering LED panels in a lighting factory', 'Brass and glass pendant lights glowing against a dark wall', 'Technician placing a bulb in an integrating sphere light tester', 'LED floodlights lit on racks during a burn-in test'],
   },
   'bathroom-sanitary': {
     h1: 'Bathroom and sanitary ware sourced from China', title: 'Sanitary Ware and Tap Suppliers in China | EzyChinaSourcing',
@@ -76,7 +76,7 @@ export default {
     mk: { us: ['cUPC or IAPMO listing', 'NSF/ANSI 61 and 372 for lead', 'EPA WaterSense where claimed', 'Anti-dumping check on vanities and sinks'], eu: ['CE marking for sanitary appliances', 'Drinking water contact rules, set by country', 'GPSR details for consumer packs'], uk: ['Regulation 4 compliance, commonly shown by WRAS or KIWA approval', 'UK flush volume limits'], other: ['WaterMark and WELS for Australia', 'SASO water labels for Saudi Arabia'] },
     faq: [['What rough-in should I order for toilets?', 'Measure from the finished wall to the centre of the waste pipe. The US usually needs 305 mm (12 in), much of Europe uses a horizontal P-trap. We check this before the order, because it cannot be changed later.'], ['How many toilets fit in a container?', 'It depends on the model and packing. As a guide, plan around 250 to 350 one-piece toilets in a 40ft high cube, and we give you an exact plan from the carton sizes.']],
     rel: 'building-materials hotel-fit-out hardware-tools home-textiles',
-    shots: ['Worker spraying glaze on a ceramic basin in a sanitary ware factory', 'Matt black taps and shower heads arranged on stone', 'Technician pressure testing brass taps on a water bench', 'Toilets packed in cartons on pallets in a warehouse'],
+    shots: ['Worker spraying glaze on a ceramic basin in a sanitary ware factory', 'Matt black taps and shower heads set on grey stone', 'Technician pressure testing brass taps on a water bench', 'Toilets packed in cartons on pallets in a warehouse'],
   },
   'building-materials': {
     h1: 'Building materials sourced from China by the container', title: 'Building Materials Suppliers in China | EzyChinaSourcing',
@@ -89,7 +89,7 @@ export default {
     mk: { us: ['Anti-dumping and countervailing duty check: ceramic tile, quartz, plywood, wood flooring, aluminium extrusions', 'TSCA Title VI for wood boards', 'NFRC or AAMA ratings for windows'], eu: ['CE marking and Declaration of Performance', 'Anti-dumping duty on ceramic tiles', 'CBAM for steel and aluminium goods', 'EUDR origin data for wood'], uk: ['CE or UKCA marking for construction products', 'Fire door test evidence'], other: ['AS 2047 windows and NCC evidence in Australia', 'SASO or Saudi Quality Mark for the Gulf'] },
     faq: [['Why are Chinese tiles expensive to land in the US or EU?', 'Both charge anti-dumping duties on ceramic and porcelain tile from China, and the US rates are very high. For those markets we usually suggest other lines, or factories in another country. Buyers in Africa, the Gulf, Latin America and much of Asia are not affected in the same way.'], ['How much extra tile should I order?', 'Around 5 to 10% above the measured area. A second batch will not match exactly, so spares need to come from the first run.']],
     rel: 'bathroom-sanitary construction-steel hardware-tools furniture',
-    shots: ['Porcelain tiles moving along a glazing line in a tile factory', 'Stacked tile, oak door and aluminium window samples in a showroom', 'Inspector checking tile flatness with a straight edge and gauge', 'Forklift loading pallets of tiles into a container'],
+    shots: ['Porcelain tiles moving along a glazing line in a tile factory', 'Buyer comparing tile samples beside an oak door and aluminium window in a showroom', 'Inspector checking tile flatness with a straight edge and gauge', 'Forklift loading pallets of tiles into a container'],
   },
   'auto-parts': {
     h1: 'Aftermarket auto parts sourced from China by OE number', title: 'Auto Parts Suppliers in China, OE Matched | EzyChinaSourcing',
@@ -102,7 +102,7 @@ export default {
     mk: { us: ['DOT/FMVSS 108 marking for lamps', 'FMVSS 106 for brake hoses', 'EPA or CARB rules for emission parts'], eu: ['ECE R90 approval for replacement brake pads and discs', 'E-mark for lamps, mirrors and glass', 'REACH, including an asbestos-free statement'], uk: ['ECE approvals accepted for most parts', 'Asbestos-free declaration'], other: ['GSO or SASO certificates in the Gulf', 'ADR rules for Australia'] },
     faq: [['What should I send for a quote?', 'An Excel list with OE number, vehicle, yearly quantity and target price. Photos of the old part help for older models.'], ['Can parts carry the car maker’s logo?', 'No. That is a trademark infringement and customs will seize it. Parts can carry your brand, with the OE number shown as a reference only.'], ['How do you stop mixed-up boxes?', 'We check part number, label and contents on a random sample from every line, and you get a packing list by carton.']],
     rel: 'car-accessories hardware-tools construction-steel sports-goods',
-    shots: ['CNC lathe machining a cast iron brake disc in an auto parts factory', 'Brake discs, pads, filters and a shock absorber arranged on steel', 'Inspector measuring a brake disc with a micrometer', 'Shelves of boxed auto parts with plain labels in a warehouse'],
+    shots: ['CNC lathe machining a cast iron brake disc in an auto parts factory', 'Brake discs, pads, filters and a shock absorber arranged on steel', 'Inspector measuring a brake disc with a micrometer', 'Cartons of auto parts on warehouse racking'],
   },
   'sports-goods': {
     h1: 'Sports goods sourced from China for shops, clubs and schools', title: 'Sports Goods Suppliers in China | EzyChinaSourcing',
@@ -128,7 +128,7 @@ export default {
     mk: { us: ['CPSIA and CPC for children’s items', 'FDA food-contact for mugs and bottles', 'California Proposition 65 review', 'UL 588 for holiday lights'], eu: ['LFGB or EU food-contact declaration', 'EN 71 for toys and novelty items', 'GPSR responsible person details', 'CE for anything electrical'], uk: ['UKCA or CE for toys and lights', 'UK food-contact statement'], other: ['UN38.3 papers for power banks', 'SAA for mains lights in Australia'] },
     faq: [['Can you get goods to an event in four weeks?', 'Sometimes, with stock items, a one-colour print and air freight. Tell us the date first and we will say honestly what can make it.'], ['Can you kit several gifts in one box?', 'Yes. We bring items from different factories to one packing point, fill your box to a photo guide, and check a sample of finished kits.']],
     rel: 'party-seasonal custom-packaging stationery-packaging jewelry-accessories',
-    shots: ['Screen printing a logo on canvas tote bags in a workshop', 'Branded steel bottles, mugs and notebooks in earthy colours', 'Hand rubbing a printed mug to test the logo', 'Gift boxes being filled on a packing table'],
+    shots: ['Screen printing a logo on canvas tote bags in a workshop', 'Branded steel bottles, mugs and notebooks in earthy colours', 'Hand rubbing a printed mug to test the logo', 'Worker filling a gift box with a bottle, mug and notebook'],
   },
   'jewelry-accessories': {
     h1: 'Fashion jewelry and accessories sourced from China', title: 'Wholesale Jewelry Suppliers in China, Tested | EzyChinaSourcing',
@@ -154,7 +154,7 @@ export default {
     mk: { us: ['Origin marking and fibre or material details', 'CPSIA and CPC for children’s shoes', 'ASTM F2413 for protective footwear'], eu: ['Material pictogram label for upper, lining and sole', 'REACH limits on chromium VI and azo dyes', 'CE and EN ISO 20345 for safety footwear'], uk: ['Footwear material labelling', 'UKCA or CE for safety footwear'], other: ['AS/NZS 2210.3 for work boots', 'Desiccant and mould control for humid routes'] },
     faq: [['Can I order one size run of 100 pairs?', 'Yes for stock styles with your logo. New styles usually need 300 pairs or more per colour, because uppers and soles are bought in bulk.'], ['How do you stop mould in transit?', 'We check moisture before packing, use anti-mould stickers and desiccants, and avoid loading damp cartons in the rainy season.']],
     rel: 'apparel-bags sports-goods jewelry-accessories home-textiles',
-    shots: ['Worker pressing a sneaker sole onto an upper in a shoe factory', 'White sneakers and brown leather shoes on a wooden shelf', 'Technician bending a shoe in a flex test machine', 'Shoe boxes stacked in export cartons'],
+    shots: ['Worker pressing a sneaker sole onto an upper in a shoe factory', 'White sneakers and brown leather shoes on a wooden shelf', 'Technician bending a shoe in a flex test machine', 'Worker packing shoe boxes into an export carton'],
   },
   'home-textiles': {
     h1: 'Bedding, towels and curtains sourced from China', title: 'Bedding and Towel Suppliers in China | EzyChinaSourcing',
@@ -167,7 +167,7 @@ export default {
     mk: { us: ['Fibre content and origin label with RN', 'Cotton origin records under the UFLPA', '16 CFR 1632 and 1633 for mattresses and pads', 'State law labels for filled goods'], eu: ['Fibre label in local language', 'REACH limits on azo dyes and formaldehyde', 'Fire classes for contract curtains, by country'], uk: ['Fibre content label', 'BS 5867 for contract curtains', 'BS 7175 for some hotel bedding'], other: ['OEKO-TEX Standard 100 on request', 'RDS certificates for down'] },
     faq: [['What towel weight do hotels use?', 'Most choose 500 to 600 gsm for bath towels, with double-stitched hems. Lighter towels dry faster and cost less to launder, so gyms and pools often choose 400 to 450 gsm.'], ['Can you match our existing linen?', 'Send one piece. The mill checks weave, weight and shade, and sends a counter sample before production.']],
     rel: 'hotel-fit-out furniture commercial-laundry apparel-bags',
-    shots: ['Weaving looms producing white cotton fabric in a textile mill', 'Folded towels and linen bedding in soft neutral colours', 'Inspector cutting a round fabric swatch and weighing it on a GSM scale', 'Rolled bedding packed into cartons'],
+    shots: ['Weaving looms producing white cotton fabric in a textile mill', 'Folded towels and linen bedding in soft neutral colours', 'Inspector cutting a round fabric swatch beside a GSM scale', 'Rolled bedding packed into cartons'],
   },
   'small-appliances': {
     h1: 'Small home appliances sourced from China, safety tested', title: 'Small Appliance Manufacturers in China | EzyChinaSourcing',
@@ -180,6 +180,6 @@ export default {
     mk: { us: ['UL or ETL listing', 'FDA food-contact materials', 'DOE and state efficiency rules for some items', 'PFAS cookware rules in some states'], eu: ['CE under Low Voltage, EMC and RoHS', 'EU or LFGB food-contact reports', 'Ecodesign standby limits', 'WEEE registration and GPSR details'], uk: ['CE or UKCA marking', 'Fitted BS 1363 plug'], other: ['SAA or RCM and GEMS for Australia', 'SASO and G-mark for the Gulf', 'KC or PSE for Korea and Japan'] },
     faq: [['Can I use the factory’s CE or UL certificate?', 'Yes if it covers your exact model, voltage and brand name. A certificate for a similar model does not count. We check the number with the issuing lab, and arrange a brand extension where it is needed.'], ['How many spares should I order?', 'Usually 1 to 2% of the order in spare parts, such as switches, baskets and seals, agreed before the deposit.']],
     rel: 'smart-home kitchen-storage cafe-coffee-shop beauty-tools',
-    shots: ['Assembly line of air fryers in an appliance factory', 'Cream kettle, blender and toaster on a kitchen counter', 'Technician running an electrical hi-pot test on a kettle', 'Appliances packed in plain boxes with moulded pulp inserts'],
+    shots: ['Assembly line of air fryers in an appliance factory', 'Cream kettle, blender and toaster on a kitchen counter', 'Technician running an electrical safety test on a kettle', 'Kettle, blender and toaster in boxes with moulded pulp inserts'],
   },
 };
