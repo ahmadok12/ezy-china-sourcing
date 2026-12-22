@@ -42,6 +42,9 @@
   // quote.html?item=Pet%20supplies preselects the category from a menu link
   const it = new URLSearchParams(location.search).get('item'), cat = document.getElementById('q-cat');
   if (it && cat) { const o = [...cat.options].find((x) => x.text === it); if (o) cat.value = o.text; }
+  // quote.html?product=... carries the home enquiry over when the dialog script is not available
+  const pq = new URLSearchParams(location.search).get('product'), pt = document.getElementById('rfq-q-prod');
+  if (pq && pt && !pt.value) pt.value = pq;
   // Home: "more categories" toggles
   for (const b of document.querySelectorAll('.more-b')) {
     const list = document.getElementById(b.getAttribute('aria-controls')), t = b.querySelector('span');
@@ -52,13 +55,16 @@
   }
   // Open the right group when arriving from an "All categories" link
   const hg = location.hash.match(/^#g-(\w+)/); if (hg) document.querySelector(`[aria-controls="more-${hg[1]}"]`)?.click();
-  // Ship progress bar
+  // Header gains a slight blur once the page moves under it
+  const hd = document.querySelector('.hd');
+  if (hd) { const st = () => hd.classList.toggle('stuck', scrollY > 8); addEventListener('scroll', st, { passive: true }); st(); }
+  // Ship route in the shipping section
   const sb = document.querySelector('.sb');
   if (sb) {
     const ship = sb.querySelector('.sb-ship'), ports = [...sb.querySelectorAll('.sb-p')];
     let tick = false;
     const draw = () => { tick = false;
-      const max = document.documentElement.scrollHeight - innerHeight, p = max > 0 ? Math.min(1, Math.max(0, scrollY / max)) : 0;
+      const r = sb.parentElement.getBoundingClientRect(), a = innerHeight * .8, p = Math.min(1, Math.max(0, (a - r.top) / (a + r.height * .5 - innerHeight * .3)));
       const px = p * (sb.clientWidth - 40 - ship.clientWidth);
       sb.style.setProperty('--px', px.toFixed(1) + 'px');
       for (const el of ports) el.classList.toggle('on', p >= +el.dataset.x - 0.001); };
@@ -75,6 +81,3 @@
     im.src = s.dataset.img;
   }
 }
-
-// Hero video: drop it for reduced-motion users (the still image shows instead)
-(()=>{const v=document.querySelector('.hvid');if(v&&matchMedia('(prefers-reduced-motion: reduce)').matches){v.remove()}})();
