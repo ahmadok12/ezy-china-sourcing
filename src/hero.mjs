@@ -8,8 +8,9 @@ const customers = [
   ['Online sellers', 'Private label and FBA prep', '#g-ecom', icon('<path d="M6 11h22l1.6 19H4.4Z"/><path d="M11.5 15V9a5.5 5.5 0 0 1 11 0v6"/>')],
   ['Equipment projects', 'Complete fit-outs from multiple factories', '#g-equip', icon('<path d="M3 30V15l8.5 5v-5l8.5 5v-5l4 2.4V5h5l2 25Z"/><path d="M9 25h2M16 25h2M23 25h2"/>')],
 ];
-const src = (ext) => `assets/img/hero-campus-800.${ext} 800w, assets/img/hero-campus-1254.${ext} 1254w`;
-const sizes = '(max-width:640px) 100vw, (max-width:900px) 560px, min(53vw, 80vh, 820px)';
+const src = (ext) => `assets/img/hero-port-1000.${ext} 1000w, assets/img/hero-port-1672.${ext} 1672w`;
+// The picture always covers its box, so on phones it is far wider than the screen
+const sizes = '(max-width:640px) 190vw, (max-width:900px) 140vw, max(100vw, 140vh)';
 export const heroHead = `
 <link rel="preload" as="image" type="image/avif" imagesrcset="${src('avif')}" imagesizes="${sizes}" fetchpriority="high">`;
 
@@ -51,8 +52,7 @@ const dialog = `
   <div class="qd-done" id="qd-done" hidden><h3 id="qd-dh" tabindex="-1"></h3><p id="qd-dp"></p><dl id="qd-dl"></dl><button class="ob" id="qd-ok" type="button">Close</button> <button class="bk" id="qd-again" type="button" style="margin-left:6px">Back to the form</button></div>
 </dialog>`;
 
-const glow = (l, t, w, d) => `<i class="gl" style="left:${l}%;top:${t}%;width:${w}%;height:${w}%;--d:${d}s"></i>`;
-const route = (d, delay) => [0, 1.4].map((o) => `<path class="rt" pathLength="100" d="${d}" stroke="#ff9a3c" stroke-opacity=".45" stroke-width="16" style="--d:${delay + o}s"/><path class="rt" pathLength="100" d="${d}" stroke="#fff" stroke-width="7" style="--d:${delay + o}s"/>`).join('');
+const glow = (l, t, w, d) => `<i class="gl" style="left:${l}%;top:${t}%;width:${w}%;--d:${d}s"></i>`;
 
 export const hero = `<section class="hx" aria-labelledby="h1">
   <div class="hx-g">
@@ -72,11 +72,9 @@ export const hero = `<section class="hx" aria-labelledby="h1">
       <p class="eq-l" id="eq-l">Attach up to 8 images, 10&nbsp;MB each. JPG, PNG or WebP.</p>
       <p class="hx-c"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="10" cy="10" r="7.6"/><path d="M10 5.8V10l2.8 1.8"/></svg>Free enquiry · Reply within one working day</p>
     </div>
-    <div class="hx-v" role="img" aria-label="Chinese flag above three factories whose goods travel to one warehouse, where a forklift loads them into a single orange container"><div class="hx-p"><div class="hx-z">
-      <picture><source type="image/avif" srcset="${src('avif')}" sizes="${sizes}"><img class="bs" src="assets/img/hero-campus-1254.webp" srcset="${src('webp')}" sizes="${sizes}" alt="" width="1254" height="1254" fetchpriority="high" decoding="async"></picture>
-      <img class="fl" src="assets/img/hero-flag.webp" alt="" width="836" height="465" fetchpriority="high" decoding="async">
-      ${glow(31, 58, 24, 0)}${glow(49, 57, 22, -3)}${glow(22, 44, 14, -2)}${glow(47, 42, 13, -4)}${glow(68, 44, 14, -1)}
-      <svg viewBox="0 0 1400 1400" fill="none" aria-hidden="true">${route('M416 799C428 813 455 817 490 818.5L530 819.5C590 821 650 828 673 857', 0)}${route('M733 726C735 765 730 775 712 795C692 817 682 830 680.5 857', -.9)}${route('M1002 805C985 815 960 818 900 820.5L820 822C750 824 710 833 692 857', -1.8)}</svg>
+    <div class="hx-v" role="img" aria-label="A Chinese port at dusk: a forklift loads cartons into an orange container on a truck, a crane loads a ship behind it, and another container ship sails out to sea"><div class="hx-p"><div class="hx-z">
+      <picture><source type="image/avif" srcset="${src('avif')}" sizes="${sizes}"><img class="bs" src="assets/img/hero-port-1672.webp" srcset="${src('webp')}" sizes="${sizes}" alt="" width="1672" height="941" fetchpriority="high" decoding="async"></picture>
+      ${glow(63.6, 13, 9, 0)}${glow(73.7, 11.7, 9, -3)}${glow(92.9, 9.6, 11, -2)}${glow(78, 60, 20, -4)}${glow(59, 70, 8, -1)}${glow(49.6, 28.5, 8, -5)}
     </div></div></div>
   </div>
   <nav class="cu" aria-label="Who are you buying for?">
