@@ -1,26 +1,11 @@
 import { readdirSync, writeFileSync, copyFileSync, mkdirSync, readFileSync } from 'node:fs';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { dirname, join } from 'node:path';
-import { SITE, BRAND, EMAIL, PHONE, PAGES, GROUPS, TOP, esc, arrow, chop } from './lib.mjs';
+import { SITE, BRAND, EMAIL, PHONE, PAGES, GROUPS, TOP, esc } from './lib.mjs';
+import { header } from './nav.mjs';
 const here = dirname(fileURLToPath(import.meta.url));
 const out = join(here, '..'); // the built site is served from the repo root
 mkdirSync(join(out, 'assets'), { recursive: true });
-const header = (p) => {
-  const cur = (h) => (h === p.slug + '.html' ? ' aria-current="page"' : '');
-  const col = (g) => `<div class="menu-col"><a class="mg" href="${g.hub}"${cur(g.hub)}>${g.name}<span>${g.sub}</span></a>${g.cats.slice(0, TOP).map(([n, h]) => `<a href="${h.replace(/&/g, '&amp;')}">${n}</a>`).join('')}<a class="mm" href="index.html#g-${g.id}">All ${g.cats.length} categories</a></div>`;
-  return `<a class="skip" href="#main">Skip to content</a>
-<header class="hd"><div class="hd-in">
-  <a class="brand" href="index.html"><img class="logo" src="assets/logo-light.png" alt="${BRAND} home" width="900" height="207"></a>
-  <nav aria-label="Main">
-    <div class="menu"><button class="menu-btn" aria-expanded="false" aria-controls="menu-panel"><span class="mb-t">What we source</span><svg class="mb-i" viewBox="0 0 20 20" aria-hidden="true"><path d="M2 5h16M2 10h16M2 15h16" stroke="currentColor" stroke-width="2"/></svg><span class="vh mb-v">Menu</span> <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4.5 6 8.5 10 4.5" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></button>
-      <div class="menu-panel" id="menu-panel" hidden><div class="menu-sm"><a href="index.html#process">How it works</a><a href="index.html#faq">FAQ</a></div>${GROUPS.map(col).join('')}</div></div>
-    <a class="nl" href="index.html#process">How it works</a>
-    <a class="nl" href="index.html#faq">FAQ</a>
-    <a class="nq" href="quote.html">Get a quote <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5.5 14.5 14.5 5.5M7 5.5h7.5V13" fill="none" stroke="currentColor" stroke-width="2"/></svg></a>
-  </nav>
-</div></header>`;
-};
-
 const footer = (p) => `
 <footer class="ft">
   <p class="ft-name" aria-hidden="true">${BRAND}</p>
