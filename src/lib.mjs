@@ -1,7 +1,7 @@
 export const SITE = 'https://www.ezychinasourcing.com'; // placeholder domain
 export const BRAND = 'EzyChinaSourcing';
 export const EMAIL = 'ezychinasourcing@gmail.com';
-export const PHONE = '+86 000 0000 0000'; // placeholder
+export const PHONE = '+92 303 9447337';
 // The Google Apps Script web app link (ends in /exec) that emails quote requests. Empty = preview mode: forms say so and send nothing.
 export const QUOTE_ENDPOINT = 'https://script.google.com/macros/s/AKfycbxeJM597oEy_Pr4WbBpWHnt1Iph0AurDu8zzFuk7iDkp1WqUTN40GaSHawjQ2Nqo04ejQ/exec';
 export const PAGES = [

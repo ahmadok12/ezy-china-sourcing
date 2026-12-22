@@ -30,7 +30,6 @@ const footer = (p) => `
         <a href="mailto:${EMAIL}">${EMAIL}</a>
         <a href="tel:${PHONE.replace(/\s/g, '')}">${PHONE}</a>
         <a href="quote.html">Request a quote</a>
-        <p>Placeholder phone number: replace with the real WhatsApp number and add the China office address before launch.</p>
       </div>
       <div class="ft-links">
         ${GROUPS.map((g) => `<div><h2><a href="${g.hub}">${g.name}</a></h2>${g.cats.slice(0, TOP).map(([n, h]) => `<a href="${h.replace(/&/g, '&amp;')}">${n}</a>`).join('')}<a href="index.html#g-${g.id}">All ${g.cats.length} categories</a></div>`).join('')}
