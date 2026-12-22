@@ -173,9 +173,9 @@
     else if (e.key === 'Escape' && !ul.hidden) { e.preventDefault(); e.stopPropagation(); shut(); }
   });
 
-  // Picture: pointer parallax and a gentle wave on the flag layer, only while the hero is on screen
+  // Picture: pointer parallax and a gentle wave on the flag, only while the hero is on screen
   if (!calm.matches) {
-    const pic = hero.querySelector('.hx-p'), flag = hero.querySelector('.fl');
+    const pic = hero.querySelector('.hx-p'), img = hero.querySelector('.bs');
     let seen = true, tx = 0, ty = 0, x = 0, y = 0, raf = 0, wave = null;
     const loop = (t) => {
       raf = 0; if (!seen || document.hidden || calm.matches) return;
@@ -191,18 +191,20 @@
       hero.addEventListener('pointermove', (e) => { tx = (e.clientX / innerWidth - .5) * -14; ty = (e.clientY / innerHeight - .5) * -10; }, { passive: true });
       hero.addEventListener('pointerleave', () => { tx = ty = 0; });
     }
-    // The flag is its own transparent layer, so only the cloth moves. Without WebGL the still layer stays.
+    // A small patch of the picture around the flag is redrawn with a moving wave that fades to nothing at the patch edges. Without WebGL the picture stays still.
     const cloth = async () => {
-      const cv = document.createElement('canvas'), gl = cv.getContext('webgl', { alpha: true, premultipliedAlpha: true });
+      const cv = document.createElement('canvas'), gl = cv.getContext('webgl', { alpha: false });
       if (!gl) return;
-      const bmp = await createImageBitmap(await (await fetch(flag.currentSrc || flag.src)).blob(), { premultiplyAlpha: 'premultiply' });
-      cv.width = bmp.width; cv.height = bmp.height; cv.className = 'fl'; gl.viewport(0, 0, cv.width, cv.height);
+      await img.decode();
+      const full = await createImageBitmap(await (await fetch(img.currentSrc || img.src)).blob()), k = full.width / 1672;
+      const bmp = await createImageBitmap(full, Math.round(976 * k), Math.round(395 * k), Math.round(134 * k), Math.round(130 * k)); full.close();
+      cv.width = bmp.width * 2; cv.height = bmp.height * 2; cv.className = 'fl'; gl.viewport(0, 0, cv.width, cv.height);
       const sh = (k, s) => { const o = gl.createShader(k); gl.shaderSource(o, s); gl.compileShader(o); return o; }, pr = gl.createProgram();
       gl.attachShader(pr, sh(gl.VERTEX_SHADER, 'attribute vec2 p;varying vec2 v;void main(){v=vec2(p.x*.5+.5,.5-p.y*.5);gl_Position=vec4(p,0.,1.);}'));
       gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, `precision highp float;varying vec2 v;uniform sampler2D s;uniform float t;
-void main(){float a=smoothstep(.05,1.,v.x);float w=v.x*9.-t*2.1+v.y*1.4;
-vec2 o=vec2(.0035*a*cos(w*.8),.020*a*sin(w)+.006*a*sin(w*1.9+1.));
-vec4 c=texture2D(s,v+o);c.rgb*=1.+.10*a*cos(w);gl_FragColor=min(c,vec4(c.a));}`));
+void main(){float a=smoothstep(.05,.7,v.x)*smoothstep(1.,.78,v.x)*smoothstep(0.,.16,v.y)*smoothstep(1.,.86,v.y);float w=v.x*11.-t*2.1+v.y*1.4;
+vec2 o=vec2(.004*a*cos(w*.8),.026*a*sin(w)+.007*a*sin(w*1.9+1.));
+vec3 c=texture2D(s,v+o).rgb;c*=1.+.12*a*cos(w)*step(.45,c.r);gl_FragColor=vec4(c,1.);}`));
       gl.linkProgram(pr); if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) return;
       gl.useProgram(pr);
       gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
@@ -212,8 +214,8 @@ vec4 c=texture2D(s,v+o);c.rgb*=1.+.10*a*cos(w);gl_FragColor=min(c,vec4(c.a));}`)
       gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, bmp);
       const ut = gl.getUniformLocation(pr, 't');
       const draw = (t) => { gl.uniform1f(ut, t); gl.drawArrays(gl.TRIANGLES, 0, 3); };
-      draw(0); flag.after(cv); flag.style.visibility = 'hidden'; wave = draw;
-      cv.addEventListener('webglcontextlost', () => { wave = null; cv.remove(); flag.style.visibility = ''; });
+      draw(0); img.parentElement.after(cv); wave = draw;
+      cv.addEventListener('webglcontextlost', () => { wave = null; cv.remove(); });
     };
     const start = () => cloth().catch(() => {});
     const idle = () => ('requestIdleCallback' in window ? requestIdleCallback(start, { timeout: 1500 }) : setTimeout(start, 300));
