@@ -100,3 +100,23 @@ const sendEnquiry = async (form, files = []) => {
     im.src = s.dataset.img;
   }
 }
+{
+  // One row per visit in the Google Sheet: country, city, landing page, source and device.
+  // The IP address goes to the location service only and is not recorded. No cookies.
+  const ep = document.querySelector('form[data-endpoint]')?.dataset.endpoint;
+  let seen = true;
+  try { seen = sessionStorage.getItem('visit'); if (ep && !seen) sessionStorage.setItem('visit', '1'); } catch { /* storage blocked: do not count every page */ }
+  if (ep && !seen && !navigator.webdriver) {
+    const look = async (url) => {
+      const r = await fetch(url, { signal: AbortSignal.timeout(4000) }), d = await r.json();
+      if (!r.ok || !d.country) throw new Error('no location');
+      return { country: d.country, city: d.city || '' };
+    };
+    (async () => {
+      // ipwho.is allows 1,000 lookups a day per website; GeoJS covers the rest
+      const at = await look('https://ipwho.is/?fields=success,country,city').catch(() => look('https://get.geojs.io/v1/ip/geo.json')).catch(() => ({}));
+      const from = new URLSearchParams(location.search).get('utm_source') || (document.referrer && new URL(document.referrer).host !== location.host ? new URL(document.referrer).host : '');
+      await fetch(ep, { method: 'POST', keepalive: true, body: JSON.stringify({ kind: 'visit', ...at, page: location.pathname, from, device: matchMedia('(pointer:coarse)').matches ? (Math.min(screen.width, screen.height) < 600 ? 'Phone' : 'Tablet') : 'Computer', language: navigator.language }) });
+    })().catch(() => {});
+  }
+}

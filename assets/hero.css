@@ -42,6 +42,7 @@
 .th li.bye{opacity:0;transform:scale(.7)}
 .eq-m{font-size:.9375rem;font-weight:500;color:#b3261e}
 .eq .eq-m:not(:empty){padding:0 16px 12px}
+.eq-l{margin-top:12px;font-size:.9375rem;color:var(--t3)}
 .hx-c{display:flex;align-items:center;gap:9px;margin-top:16px;font-size:.9375rem;color:var(--t3)}
 .hx-c svg{width:17px;height:17px;flex:none}
 /* Picture: original composition, always whole */
@@ -159,6 +160,7 @@ html.dlg{overflow:hidden}
 .hx h1 .ln{padding-right:0}
 .hx-d{font-size:1.0625rem;margin-top:16px;margin-inline:auto;text-wrap:balance}
 .eq{margin-top:24px;text-align:left}
+.eq-l{text-align:center;text-wrap:balance}
 .hx-c{justify-content:center}
 .hx-v{width:min(100%,560px);min-width:0;margin:18px auto 14px}
 .cu{margin-inline:20px;grid-template-columns:1fr}

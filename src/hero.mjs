@@ -25,7 +25,7 @@ const dialog = `
       <fieldset class="qs"><legend class="vh">Product requirements</legend>
         ${field('qd-p', 'What do you need?', '<textarea id="qd-p" name="product" rows="3" placeholder="Material, size, colour, anything that matters"></textarea>', 'fu')}
         ${field('qd-u', `Product link ${opt}`, '<input id="qd-u" name="product_url" type="text" inputmode="url" autocomplete="off" placeholder="Alibaba, 1688, Amazon or any page">', 'fu')}
-        <div class="fu"><span class="lb" id="qd-il">Product images ${opt}</span><div class="dz" id="qd-dz" role="group" aria-labelledby="qd-il"><button type="button" id="qd-add">Add images</button><small>Or drop them here. JPG, PNG or WebP, up to 10 MB each.</small><ul class="th" id="qd-th"></ul></div><p class="er" id="qd-m" aria-live="polite"></p></div>
+        <div class="fu"><span class="lb" id="qd-il">Product images ${opt}</span><div class="dz" id="qd-dz" role="group" aria-labelledby="qd-il"><button type="button" id="qd-add" aria-describedby="qd-l">Add images</button><small id="qd-l">Or drop them here. Up to 8 images, 10 MB each. JPG, PNG or WebP.</small><ul class="th" id="qd-th"></ul></div><p class="er" id="qd-m" aria-live="polite"></p></div>
         ${field('qd-q', 'Quantity', '<input id="qd-q" name="quantity" autocomplete="off" placeholder="500 units, or one 40ft container" required>')}
         ${field('qd-tp', `Target price ${opt}`, '<input id="qd-tp" name="target_price" autocomplete="off" placeholder="US$4 per unit">')}
         ${field('qd-br', 'Custom branding', '<select id="qd-br" name="branding"><option>No branding needed</option><option>My logo on the product</option><option>Custom packaging</option><option>Logo and custom packaging</option><option>My own design or mould</option><option>Not sure yet</option></select>', 'fu')}
@@ -61,7 +61,7 @@ export const hero = `<section class="hx" aria-labelledby="h1">
       <p class="hx-d">We find factories, negotiate prices and inspect your goods before combining them into one shipment.</p>
       <form class="eq" id="eq" action="quote.html" method="get" aria-label="Start a sourcing enquiry">
         <div class="eq-r">
-          <button class="eq-a" id="eq-a" type="button" aria-label="Attach product images"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m20 11.5-8.2 8.2a5.3 5.3 0 0 1-7.5-7.5l8.6-8.6a3.5 3.5 0 0 1 5 5l-8.6 8.6a1.8 1.8 0 0 1-2.5-2.5l7.9-7.9" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <button class="eq-a" id="eq-a" type="button" aria-label="Attach product images" aria-describedby="eq-l"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m20 11.5-8.2 8.2a5.3 5.3 0 0 1-7.5-7.5l8.6-8.6a3.5 3.5 0 0 1 5 5l-8.6 8.6a1.8 1.8 0 0 1-2.5-2.5l7.9-7.9" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
           <div class="eq-i"><label class="vh" for="eq-p">Describe a product or paste a product link</label><input id="eq-p" name="product" type="text" autocomplete="off" enterkeyhint="go" placeholder="Describe a product or paste a link"><div class="eq-ph" id="eq-ph" aria-hidden="true" hidden><span>Describe a product or paste a link</span></div></div>
           <button class="ob" type="submit">Start sourcing ${arrow}</button>
         </div>
@@ -69,6 +69,7 @@ export const hero = `<section class="hx" aria-labelledby="h1">
         <ul class="th" id="eq-th" aria-label="Attached images"></ul>
         <p class="eq-m" id="eq-m" aria-live="polite"></p>
       </form>
+      <p class="eq-l" id="eq-l">Attach up to 8 images, 10 MB each. JPG, PNG or WebP.</p>
       <p class="hx-c"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="10" cy="10" r="7.6"/><path d="M10 5.8V10l2.8 1.8"/></svg>Free enquiry · Reply within one working day</p>
     </div>
     <div class="hx-v" role="img" aria-label="Chinese flag above three factories whose goods travel to one warehouse, where a forklift loads them into a single orange container"><div class="hx-p"><div class="hx-z">

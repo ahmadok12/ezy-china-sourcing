@@ -14,6 +14,6 @@ The built site is served straight from the repository root (works with GitHub Pa
 ## Before launch
 
 - Replace the placeholder domain and phone in `src/lib.mjs`, and add the office address.
-- Wire the quote forms: set `QUOTE_ENDPOINT` in `src/lib.mjs` to the Google Apps Script web app link (it ends in `/exec`) and rebuild. The forms post JSON (`id`, `trap`, `fields`, `images` as base64, `page`) as plain text and count a request as sent only when the script answers `{"ok":true}`. Until the link is set, every form shows a preview notice and sends nothing.
+- Wire the quote forms: set `QUOTE_ENDPOINT` in `src/lib.mjs` to the Google Apps Script web app link (it ends in `/exec`) and rebuild. The forms post JSON (`id`, `trap`, `fields`, `images` as base64, `page`) as plain text and count a request as sent only when the script answers `{"ok":true}`. Until the link is set, every form shows a preview notice and sends nothing, and visits are not recorded. With the link set, each visit also posts `kind: "visit"` with a country and city looked up at ipwho.is (GeoJS as the backup).
 - Add `assets/og-<page>.jpg` share images. The logo is `assets/logo.png` (`logo-light.png` on dark pages) and the icons are `assets/icon-*.png`.
 - Hero video prompts are in `docs/hero-video-prompt.md`.
