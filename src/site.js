@@ -19,13 +19,41 @@ const sendEnquiry = async (form, files = []) => {
 };
 {
   document.documentElement.classList.add('js');
-  // Industries menu
-  const mb = document.querySelector('.menu-btn'), mp = document.getElementById('menu-panel');
-  if (mb && mp) {
-    const set = (o) => { mb.setAttribute('aria-expanded', o); mp.hidden = !o; };
-    mb.addEventListener('click', (e) => { e.stopPropagation(); set(mp.hidden); });
-    document.addEventListener('click', (e) => { if (!mp.contains(e.target)) set(false); });
-    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !mp.hidden) { set(false); mb.focus(); } });
+  // Main menu. Wide screens: panels open on hover or click. Narrow screens: one list, panels open in place.
+  const hd = document.querySelector('.hd'), list = document.getElementById('nav-list'), nm = hd?.querySelector('.nm');
+  if (list) {
+    const wide = matchMedia('(min-width:1240px)'), mouse = matchMedia('(hover:hover) and (pointer:fine)');
+    const items = [...list.querySelectorAll('button.nb')].map((b) => ({ b, li: b.parentElement, p: document.getElementById(b.getAttribute('aria-controls')) }));
+    let timer = 0, cur = null, hovered = 0;
+    const show = (it) => {
+      clearTimeout(timer);
+      if (it === cur) return;
+      // Going straight from one panel to the next: swap without the entrance movement
+      hd.classList.toggle('sw', !!(cur && it && wide.matches));
+      for (const x of items) { x.p.hidden = x !== it; x.b.setAttribute('aria-expanded', x === it); }
+      cur = it;
+    };
+    const drawer = (o) => { list.classList.toggle('open', o); nm.setAttribute('aria-expanded', o); document.documentElement.classList.toggle('nav-open', o); if (!o) show(null); };
+    const close = () => { show(null); if (nm.getAttribute('aria-expanded') === 'true') drawer(false); };
+    for (const it of items) {
+      it.b.addEventListener('click', () => {
+        // A click right after the panel opened on hover must not close it again
+        if (it === cur && performance.now() - hovered < 500) return;
+        show(it === cur ? null : it);
+        if (cur && !wide.matches) it.b.scrollIntoView({ block: 'nearest' });
+      });
+      it.li.addEventListener('pointerenter', (e) => { if (!wide.matches || !mouse.matches || e.pointerType !== 'mouse') return; clearTimeout(timer); if (it !== cur) timer = setTimeout(() => { hovered = performance.now(); show(it); }, cur ? 60 : 110); });
+      it.li.addEventListener('pointerleave', (e) => { if (!wide.matches || e.pointerType !== 'mouse') return; clearTimeout(timer); timer = setTimeout(() => { if (!it.p.contains(document.activeElement)) show(null); }, 260); });
+    }
+    nm.addEventListener('click', () => drawer(nm.getAttribute('aria-expanded') !== 'true'));
+    document.addEventListener('click', (e) => { if (!hd.contains(e.target)) close(); });
+    list.addEventListener('click', (e) => { if (e.target.closest('a')) close(); });
+    hd.addEventListener('focusout', (e) => { if (e.relatedTarget && !hd.contains(e.relatedTarget)) close(); else if (wide.matches && cur && e.relatedTarget && !cur.li.contains(e.relatedTarget)) show(null); });
+    document.addEventListener('keydown', (e) => {
+      if (e.key !== 'Escape') return;
+      if (cur) { const b = cur.b; show(null); b.focus(); } else if (nm.getAttribute('aria-expanded') === 'true') { drawer(false); nm.focus(); }
+    });
+    wide.addEventListener('change', close);
   }
   // Reveal on scroll, once
   const els = document.querySelectorAll('.rv,.mask');
@@ -73,10 +101,8 @@ const sendEnquiry = async (form, files = []) => {
       t.textContent = open ? 'Show fewer categories' : `Show ${b.dataset.n} more categories`; });
   }
   // Open the right group when arriving from an "All categories" link
-  const hg = location.hash.match(/^#g-(\w+)/); if (hg) document.querySelector(`[aria-controls="more-${hg[1]}"]`)?.click();
-  // Header gains a slight blur once the page moves under it
-  const hd = document.querySelector('.hd');
-  if (hd) { const st = () => hd.classList.toggle('stuck', scrollY > 8); addEventListener('scroll', st, { passive: true }); st(); }
+  const group = () => { const m = location.hash.match(/^#g-(\w+)/), b = m && document.querySelector(`[aria-controls="more-${m[1]}"]`); if (b?.getAttribute('aria-expanded') === 'false') b.click(); };
+  group(); addEventListener('hashchange', group);
   // Ship route in the shipping section
   const sb = document.querySelector('.sb');
   if (sb) {

@@ -9,6 +9,7 @@ The built site is served straight from the repository root (works with GitHub Pa
 - Pages live in `src/pages/*.mjs`. Shared header, footer, JSON-LD and the quote form are in `src/build.mjs` and `src/lib.mjs`. The three buyer groups and their categories are `GROUPS` in `src/lib.mjs`.
 - Run `npm run build` (Node 20+). It writes the `.html` pages, `assets/base.css`, `assets/site.js`, `sitemap.xml`, `robots.txt` and `llms.txt` to the root. Don't edit those generated files by hand.
 - The home hero (enquiry bar, quote dialog, customer shortcuts) is `src/hero.mjs`, `src/hero.css` and `src/hero.js`, loaded on the home page only.
+- The main menu is in `src/nav.mjs`. Its small pictures are in `assets/img/menu/`: when you replace a category photo, replace its small copy there too (WebP, 144x144, or 640x400 for the feature pictures).
 - Photos go in `assets/img/`. Add the file's width and height to `src/images.json` and rebuild; until then the slot shows a drawn placeholder. Prompts for the images still to make are in `docs/image-prompts.md`.
 
 ## Before launch

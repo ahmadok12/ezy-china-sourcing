@@ -287,7 +287,7 @@ ${GROUPS.map((g, gi) => `<section class="grp grp-${g.id}" id="g-${g.id}" aria-la
 
 
 <div class="wrap pics"><figure class="pp slot rv" data-img="assets/img/home-market.jpg" data-alt="Corridor of a wholesale goods market lined with sample shops"><svg viewBox="0 0 4 3" aria-hidden="true"><rect width="4" height="3" fill="#ccc"/></svg></figure><figure class="pp slot rv" style="--i:1" data-img="assets/img/home-loading.jpg" data-alt="Cartons stacked inside a shipping container ready for loading"><svg viewBox="0 0 4 3" aria-hidden="true"><rect width="4" height="3" fill="#ccc"/></svg></figure></div>
-<section class="brd" aria-label="Shipping">
+<section class="brd" id="shipping" aria-label="Shipping">
   ${shipRoute}
   <div class="board">${board}</div>
 </section>
