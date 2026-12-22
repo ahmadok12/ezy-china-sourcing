@@ -3,7 +3,7 @@ export const BRAND = 'EzyChinaSourcing';
 export const EMAIL = 'ezychinasourcing@gmail.com';
 export const PHONE = '+86 000 0000 0000'; // placeholder
 // The Google Apps Script web app link (ends in /exec) that emails quote requests. Empty = preview mode: forms say so and send nothing.
-export const QUOTE_ENDPOINT = '';
+export const QUOTE_ENDPOINT = 'https://script.google.com/macros/s/AKfycbxeJM597oEy_Pr4WbBpWHnt1Iph0AurDu8zzFuk7iDkp1WqUTN40GaSHawjQ2Nqo04ejQ/exec';
 export const PAGES = [
   { slug: 'electronics', name: 'Electronics and components', sub: 'Gadgets, chargers, PCBs, parts', group: 'p' },
   { slug: 'kitchen-home', name: 'Kitchen and home', sub: 'Kitchenware, decor, commercial kitchens', group: 'p' },
