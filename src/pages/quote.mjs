@@ -51,7 +51,7 @@ aside .tips li::before{content:"";position:absolute;left:0;top:.6em;width:8px;he
       <li><b>When you are ready</b><span>Samples, then a written fee and order plan before you commit.</span></li>
     </ol>
     <div class="tips"><h3>Helpful to include</h3><ul><li>Links or photos of the product</li><li>Size, material, colour or a spec sheet</li><li>Your target price per unit</li><li>Any certificates your market needs</li></ul></div>
-    <div class="ct"><a href="mailto:${EMAIL}">${EMAIL}</a><a href="tel:${PHONE.replace(/\s/g, '')}">${PHONE}</a><small>Placeholder contact details, to be replaced before launch.</small></div>
+    <div class="ct"><a href="mailto:${EMAIL}">${EMAIL}</a><a href="tel:${PHONE.replace(/\s/g, '')}">${PHONE}</a><small>Placeholder phone number, to be replaced before launch.</small></div>
   </aside>
 </div>`,
 };

@@ -42,6 +42,7 @@ const dialog = `
         ${field('qd-e', 'Email', '<input id="qd-e" name="email" type="email" autocomplete="email" required>')}
         ${field('qd-w', `WhatsApp ${opt}`, '<input id="qd-w" name="phone" type="tel" autocomplete="tel" placeholder="With country code">')}
         ${field('qd-no', `Additional notes ${opt}`, '<textarea id="qd-no" name="notes" rows="3"></textarea>', 'fu')}
+        <div class="vh" aria-hidden="true"><label>Leave this empty<input name="trap" tabindex="-1" autocomplete="off"></label></div>
         <p class="er fu" id="qd-err" role="alert"></p>
       </fieldset>
     </div>

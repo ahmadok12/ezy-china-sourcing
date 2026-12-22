@@ -135,9 +135,7 @@
     const sp = document.createElement('i'); sp.className = 'spin'; next.append(sp);
     let ok = false;
     try {
-      const body = new FormData(form);
-      for (const f of files) body.append('images', f.file, f.file.name);
-      ok = (await fetch(form.dataset.endpoint, { method: 'POST', body, headers: { Accept: 'application/json' } })).ok;
+      await sendEnquiry(form, files.map((f) => f.file)); ok = true;
     } catch { ok = false; }
     sp.remove(); next.disabled = back.disabled = false; label.textContent = 'Submit request';
     if (!ok) { $('qd-err').textContent = PLAIN; return; }

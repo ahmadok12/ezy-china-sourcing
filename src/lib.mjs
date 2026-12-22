@@ -1,8 +1,8 @@
 export const SITE = 'https://www.ezychinasourcing.com'; // placeholder domain
 export const BRAND = 'EzyChinaSourcing';
-export const EMAIL = 'hello@ezychinasourcing.com'; // placeholder
+export const EMAIL = 'ezychinasourcing@gmail.com';
 export const PHONE = '+86 000 0000 0000'; // placeholder
-// Where quote requests are posted (e.g. a Formspree or Basin URL). Empty = preview mode: forms say so and send nothing.
+// The Google Apps Script web app link (ends in /exec) that emails quote requests. Empty = preview mode: forms say so and send nothing.
 export const QUOTE_ENDPOINT = '';
 export const PAGES = [
   { slug: 'electronics', name: 'Electronics and components', sub: 'Gadgets, chargers, PCBs, parts', group: 'p' },
@@ -58,6 +58,7 @@ export const rfq = ({ id = 'rfq', extra = '', product = '', placeholder = 'Produ
   <div class="fld full"><label for="${id}-prod">What do you want to source?</label><textarea id="${id}-prod" name="product" placeholder="${esc(placeholder)}" required>${esc(product)}</textarea><p class="err" id="${id}-prod-err" aria-live="polite"></p></div>
   <div class="fld"><label for="${id}-qty">Quantity <span class="hint">(rough is fine)</span></label><input id="${id}-qty" name="quantity" placeholder="${esc(qty)}"></div>
   <div class="fld"><label for="${id}-wa">WhatsApp or phone <span class="hint">(optional)</span></label><input id="${id}-wa" name="phone" type="tel" autocomplete="tel"></div>
+  <div class="vh" aria-hidden="true"><label>Leave this empty<input name="trap" tabindex="-1" autocomplete="off"></label></div>
   <div class="rfq-foot"><button class="btn" type="submit" data-label="Send my request">Send my request</button><small>Free to ask. We reply within one working day with questions or a first plan, and we never share your product details.</small></div>
   <p class="rfq-done" role="status" tabindex="-1" hidden></p>
 </form>`;
