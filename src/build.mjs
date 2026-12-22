@@ -30,10 +30,10 @@ const ld = (p) => {
   const url = p.slug === 'index' ? SITE + '/' : `${SITE}/${p.slug}.html`;
   const graph = [org];
   if (p.slug === 'index') graph.push({ '@type': 'WebSite', '@id': `${SITE}/#site`, url: SITE + '/', name: BRAND, publisher: { '@id': `${SITE}/#org` } });
-  if (p.service) graph.push({ '@type': 'Service', name: p.service.name, serviceType: p.service.type, description: p.desc, provider: { '@id': `${SITE}/#org` }, areaServed: 'Worldwide', url,
+  if (p.service) graph.push({ '@type': 'Service', name: p.service.name, serviceType: p.service.type, description: p.desc, provider: { '@id': `${SITE}/#org` }, areaServed: 'Worldwide', url, ...(p.og ? { image: `${SITE}/assets/${p.og}` } : {}),
     ...(p.service.offers ? { hasOfferCatalog: { '@type': 'OfferCatalog', name: p.service.name, itemListElement: p.service.offers.map((o) => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', name: o } })) } } : {}) });
   if (p.faq?.length) graph.push({ '@type': 'FAQPage', mainEntity: p.faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a.replace(/<[^>]+>/g, '') } })) });
-  if (p.slug !== 'index') graph.push({ '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Home', item: SITE + '/' }, { '@type': 'ListItem', position: 2, name: p.crumb || p.h1, item: url }] });
+  if (p.slug !== 'index') graph.push({ '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Home', item: SITE + '/' }, ...(p.parent ? [{ '@type': 'ListItem', position: 2, name: p.parent.name, item: `${SITE}/${p.parent.href}` }] : []), { '@type': 'ListItem', position: p.parent ? 3 : 2, name: p.crumb || p.h1, item: url }] });
   return JSON.stringify({ '@context': 'https://schema.org', '@graph': graph });
 };
 const page = (p) => {
@@ -54,7 +54,7 @@ const page = (p) => {
 <meta property="og:title" content="${esc(p.ogTitle || p.title)}">
 <meta property="og:description" content="${esc(p.desc)}">
 <meta property="og:url" content="${url}">
-<meta property="og:image" content="${SITE}/assets/og-${p.slug}.jpg">
+<meta property="og:image" content="${SITE}/assets/${p.og || `og-${p.slug}.jpg`}">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" sizes="32x32" href="assets/icon-32.png">
 <link rel="apple-touch-icon" href="assets/icon-180.png">
@@ -93,7 +93,7 @@ for (const f of files) {
     urls.push([p.slug === 'index' ? SITE + '/' : `${SITE}/${p.slug}.html`, p.slug === 'index' ? '1.0' : '0.8']);
   }
 }
-for (const f of ['base.css', 'site.js', 'hero.css', 'hero.js']) copyFileSync(join(here, f), join(out, 'assets', f));
+for (const f of ['base.css', 'site.js', 'hero.css', 'hero.js', 'cat.css', 'cat.js']) copyFileSync(join(here, f), join(out, 'assets', f));
 const today = new Date().toISOString().slice(0, 10);
 writeFileSync(join(out, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map(([u, pr]) => `  <url><loc>${u}</loc><lastmod>${today}</lastmod><priority>${pr}</priority></url>`).join('\n')}\n</urlset>\n`);
 writeFileSync(join(out, 'robots.txt'), `User-agent: *\nAllow: /\n\n# AI search crawlers are welcome to read and cite this site\nUser-agent: GPTBot\nAllow: /\nUser-agent: OAI-SearchBot\nAllow: /\nUser-agent: PerplexityBot\nAllow: /\nUser-agent: ClaudeBot\nAllow: /\nUser-agent: Google-Extended\nAllow: /\n\nSitemap: ${SITE}/sitemap.xml\n`);
