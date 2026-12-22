@@ -2,6 +2,8 @@ export const SITE = 'https://www.ezychinasourcing.com'; // placeholder domain
 export const BRAND = 'EzyChinaSourcing';
 export const EMAIL = 'hello@ezychinasourcing.com'; // placeholder
 export const PHONE = '+86 000 0000 0000'; // placeholder
+// Where quote requests are posted (e.g. a Formspree or Basin URL). Empty = preview mode: forms say so and send nothing.
+export const QUOTE_ENDPOINT = '';
 export const PAGES = [
   { slug: 'electronics', name: 'Electronics and components', sub: 'Gadgets, chargers, PCBs, parts', group: 'p' },
   { slug: 'kitchen-home', name: 'Kitchen and home', sub: 'Kitchenware, decor, commercial kitchens', group: 'p' },
@@ -48,7 +50,7 @@ export const arrow = '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10
 export const chop = (fill = '#c8102e', ink = '#fff') => `<svg class="chop" viewBox="0 0 40 40" aria-hidden="true"><path d="M3 4.5 36.2 3 37 36.4 3.6 37.2Z" fill="${fill}"/><path d="M6.5 7.4 33.4 6.6 33.8 33.2 7 33.9Z" fill="none" stroke="${ink}" stroke-width="1.4"/><text x="20.3" y="29" text-anchor="middle" font-family="'Ma Shan Zheng','STKaiti','KaiTi',serif" font-size="23" fill="${ink}">易</text></svg>`;
 
 export const rfq = ({ id = 'rfq', extra = '', product = '', placeholder = 'Product, specs, links to listings or photos you like', qty = 'e.g. 2,000 units, or one 40ft container' } = {}) => `
-<form class="rfq" id="${id}" novalidate data-endpoint="">
+<form class="rfq" id="${id}" novalidate data-endpoint="${QUOTE_ENDPOINT}">
   <div class="fld"><label for="${id}-name">Your name</label><input id="${id}-name" name="name" autocomplete="name" required><p class="err" id="${id}-name-err" aria-live="polite"></p></div>
   <div class="fld"><label for="${id}-email">Work email</label><input id="${id}-email" name="email" type="email" autocomplete="email" required><p class="err" id="${id}-email-err" aria-live="polite"></p></div>
   <div class="fld"><label for="${id}-co">Company <span class="hint">(optional)</span></label><input id="${id}-co" name="company" autocomplete="organization"></div>
@@ -62,3 +64,7 @@ export const rfq = ({ id = 'rfq', extra = '', product = '', placeholder = 'Produ
 
 export const faqHTML = (faq, cls = 'faq-row') => faq.map(([q, a]) => `<div class="${cls}"><h3>${q}</h3><p>${a}</p></div>`).join('');
 
+
+
+// The ship that sails from Shanghai to the buyer's port. Sits in the home page shipping section and moves as it is scrolled past.
+export const shipRoute = `<div class="sb" aria-hidden="true"><div class="sb-sea"></div><div class="sb-wake"></div><div class="sb-route"><span class="sb-p" style="--x:0" data-x="0"><i></i><em>Shanghai</em></span><span class="sb-p" style="--x:0.3" data-x="0.3"><i></i><em>Singapore</em></span><span class="sb-p" style="--x:0.52" data-x="0.52"><i></i><em>Jebel Ali</em></span><span class="sb-p" style="--x:0.74" data-x="0.74"><i></i><em>Rotterdam</em></span><span class="sb-p" style="--x:1" data-x="1"><i></i><em>Your port</em></span></div><svg class="sb-ship" viewBox="0 0 64 30"><g class="sb-bob"><path d="M2 18h60l-7 10H9Z" fill="#dc1928"/><path d="M2 18h60v3H2z" fill="#952625"/><rect x="10" y="10" width="9" height="8" fill="#e0a912"/><rect x="20" y="10" width="9" height="8" fill="#4a6f84"/><rect x="30" y="10" width="9" height="8" fill="#f2efe8"/><rect x="20" y="3" width="9" height="7" fill="#e0a912"/><rect x="10" y="3" width="9" height="7" fill="#f2efe8"/><rect x="45" y="5" width="10" height="13" fill="#f2efe8"/><rect x="47" y="7" width="6" height="3" fill="#10314f"/><rect x="49" y="0" width="3" height="5" fill="#10314f"/></g></svg></div>`;

@@ -1,4 +1,5 @@
-import { rfq, arrow, faqHTML, GROUPS, TOP } from '../lib.mjs';
+import { rfq, arrow, faqHTML, GROUPS, TOP, shipRoute } from '../lib.mjs';
+import { hero, heroHead } from '../hero.mjs';
 const C = { bg: '#e2dccf', sf: '#d7d0c1', ink: '#2a1110', soft: '#5e4640', red: '#dc1928', mar: '#952625', mus: '#e0a912', sl: '#4a6f84' };
 
 // Drawn tiles for the masthead: one object per category, cropped large
@@ -58,7 +59,7 @@ const faq = [
 ];
 
 export default {
-  slug: 'index', crumb: 'Home', h1: 'Your buying office in China', theme: C.red, chopFill: C.red, chopInk: '#fff',
+  slug: 'index', crumb: 'Home', h1: 'Your sourcing team in China', head: heroHead, assets: ['hero'], theme: C.red, chopFill: C.red, chopInk: '#fff',
   title: 'China Sourcing Agent for Importers Worldwide | EzyChinaSourcing',
   desc: 'China sourcing agent for wholesalers, Amazon sellers and turnkey projects. We find verified factories, inspect every order and ship door to door worldwide.',
   search: 'Landing page for EzyChinaSourcing, a China sourcing agent for business buyers. Visitors see how the service works, plan an order timeline to their port, browse product categories and send a quote request. Editorial print look in red, mustard and slate on bone.',
@@ -67,25 +68,7 @@ export default {
   faq,
   css: `
 body{--bg:${C.bg};--sf:${C.sf};--ink:${C.ink};--soft:${C.soft};--accent:${C.sl};--accent-ink:#fff;--f-display:'Inter Tight',system-ui,sans-serif;--f-text:'Inter Tight',system-ui,sans-serif;--track-display:-.04em;--w-display:600;--radius:0;--ax:42%;--ft-bg:${C.red};--ft-ink:#fff;--sel-bg:${C.mus};--sel-ink:${C.ink}}
-.hero{position:relative;padding:0;aspect-ratio:16/9;display:flex;align-items:center;background:#e3ddd1;overflow:hidden}
-.h3d{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:70% 50%}
-.hvid{display:none}
-@media (prefers-reduced-motion:no-preference){.hvid{display:block}.hstill{display:none}}
-@media (min-width:901px){.hero{background:#0d1b26;color:#f4f1ea}.hero::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(90deg,rgba(8,16,24,.82) 0%,rgba(8,16,24,.6) 32%,rgba(8,16,24,.18) 62%,rgba(8,16,24,0) 80%)}.hero .h-in{z-index:2}.hero .stand{color:#e9e4da}.hero .tlink{color:#f4f1ea}.hero{--btn-hover:#f4f1ea;--btn-hover-ink:#2a1110}}
-.h-in{position:relative;width:100%;padding-block:clamp(48px,7vh,96px)}
-.hero h1{font-size:clamp(3rem,6.4vw,7rem);line-height:.92;letter-spacing:-.05em}
-.stand{font-size:var(--step-lead,1.375rem);line-height:1.38;max-width:34ch;margin-top:24px;letter-spacing:-.01em}
-.acts{display:flex;flex-wrap:wrap;align-items:center;gap:14px 28px;margin-top:30px}
 section{padding-block:clamp(72px,8.5vw,120px)}
-.gsw{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;padding-block:20px 0}
-.gs{display:grid;grid-template-columns:96px 1fr 22px;gap:16px;align-items:center;background:${C.sf};padding:12px 18px 12px 12px;text-decoration:none;transition:background-color 200ms ease,transform 160ms var(--ease-out)}
-.gs-i{display:block;aspect-ratio:4/3;overflow:hidden}
-.gs-t b{display:block;font-size:clamp(1.0625rem,1.4vw,1.3125rem);line-height:1.15;letter-spacing:-.02em}
-.gs-t span{display:block;margin-top:4px;font-size:.9375rem;color:var(--soft)}
-.gs>svg{width:22px;height:22px;transition:transform 200ms var(--ease-out)}
-.gs:active{transform:scale(.98)}
-@media (hover:hover){.gs:hover{background:${C.mus}}.gs:hover>svg{transform:translateY(4px) rotate(90deg)}}
-.grp{scroll-margin-top:40px}
 .grp-h{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,4vw,64px);align-items:end}
 .grp-i{display:block;aspect-ratio:16/10;overflow:hidden}
 .grp-i .slot-img,.ct .slot-img{transition:transform 700ms var(--ease-out)}
@@ -192,8 +175,7 @@ section{padding-block:clamp(72px,8.5vw,120px)}
 .close .rfq-done{background:${C.mus};color:${C.ink}}
 .ft{--ft-accent:#fff}
 @media (max-width:900px){
-  .h-body,.f-low,.proc-top,.plan-g,.close-g{grid-template-columns:1fr}
-  .hero{display:block;aspect-ratio:auto}.h3d{position:relative;height:auto;aspect-ratio:16/9}.h-in{padding-block:36px 56px}
+  .f-low,.proc-top,.plan-g,.close-g{grid-template-columns:1fr}
   .pics{grid-template-columns:1fr}
   .intro>p.big{grid-column:1/-1;text-indent:0}
   .intro .ph{grid-column:5/13;grid-row:2;margin-top:0;aspect-ratio:4/5}
@@ -205,14 +187,12 @@ section{padding-block:clamp(72px,8.5vw,120px)}
   .proc-top p{margin-top:20px}
   .plan .lede{margin-bottom:36px}
   .grp-h,.grp-ecom .grp-h{grid-template-columns:1fr}.grp-ecom .grp-i{order:0}
-  .gsw{gap:8px}.gs{grid-template-columns:1fr;padding:8px 8px 14px}.gs-i{aspect-ratio:16/9}.gs>svg{display:none}
   .cg{grid-template-columns:repeat(3,minmax(0,1fr))}.grp-equip .cg{grid-template-columns:repeat(2,minmax(0,1fr))}.grp-ecom .cg{grid-template-columns:1fr}
   .faq-row,.faq-head{grid-template-columns:1fr}
   .faq-row h3,.faq-head h2,.faq-row p{grid-column:1}.faq-row p{margin-top:12px}
   .close-g>p{margin-bottom:32px}
 }
 @media (max-width:640px){
-  .hero h1{font-size:15vw}
   .ctl{grid-template-columns:1fr}
   .gr{grid-template-columns:1fr;gap:4px}
   .board{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
@@ -230,21 +210,9 @@ section{padding-block:clamp(72px,8.5vw,120px)}
 .grp-ecom .more-b,.grp-equip .more-b{background:#fff;color:${C.ink}}
 @media (prefers-reduced-motion:no-preference){.cg-more.open li{animation:pop 420ms var(--ease-out) both;animation-delay:calc(var(--i,0)*45ms)}@keyframes pop{from{opacity:0;transform:translateY(14px)}}}
   .grp-ecom .cg a{grid-template-columns:96px 1fr 20px;gap:14px}.grp-ecom .cg h3{font-size:1.0625rem}
-  .gsw{grid-template-columns:1fr}.gs{grid-template-columns:80px 1fr 20px;padding:10px 16px 10px 10px}.gs-i{aspect-ratio:4/3}.gs>svg{display:block}
 }`,
   body: `
-<section class="hero" aria-labelledby="h1">
-  <video class="h3d hvid" autoplay muted loop playsinline preload="metadata" poster="assets/img/home-hero-poster.jpg" aria-hidden="true"><source src="assets/video/home-hero.mp4" type="video/mp4"></video>
-  <img class="h3d hstill" src="assets/img/home-hero-poster.jpg" alt="" width="1920" height="1080" fetchpriority="high">
-  <div class="wrap h-in">
-    <h1 id="h1"><span class="mask"><span>Your buying</span></span><span class="mask" style="--i:1"><span>office in China</span></span></h1>
-    <p class="stand rv" style="--i:2">We find the right factory, check every batch before it ships and deliver it to your door. For wholesalers, online sellers and full fit-out projects, in any country.</p>
-    <div class="acts rv" style="--i:3"><a class="btn" href="quote.html">Request a free quote ${arrow}</a><a class="tlink" href="#planner">See when your order could land</a></div>
-  </div>
-</section>
-<nav class="gsw wrap" aria-label="Who are you buying for?">
-  ${GROUPS.map((g, i) => `<a class="gs rv" style="--i:${i}" href="#g-${g.id}"><span class="gs-i slot" data-img="assets/img/${g.img}" data-alt="">${thumb(i, 0)}</span><span class="gs-t"><b>${g.name}</b><span>${g.cats.length} categories</span></span>${arrow}</a>`).join('')}
-</nav>
+${hero}
 
 ${GROUPS.map((g, gi) => `<section class="grp grp-${g.id}" id="g-${g.id}" aria-labelledby="g-${g.id}-h">
   <div class="wrap">
@@ -320,6 +288,7 @@ ${GROUPS.map((g, gi) => `<section class="grp grp-${g.id}" id="g-${g.id}" aria-la
 
 <div class="wrap pics"><figure class="pp slot rv" data-img="assets/img/home-market.jpg" data-alt="Corridor of a wholesale goods market lined with sample shops"><svg viewBox="0 0 4 3" aria-hidden="true"><rect width="4" height="3" fill="#ccc"/></svg></figure><figure class="pp slot rv" style="--i:1" data-img="assets/img/home-loading.jpg" data-alt="Cartons stacked inside a shipping container ready for loading"><svg viewBox="0 0 4 3" aria-hidden="true"><rect width="4" height="3" fill="#ccc"/></svg></figure></div>
 <section class="brd" aria-label="Shipping">
+  ${shipRoute}
   <div class="board">${board}</div>
 </section>
 

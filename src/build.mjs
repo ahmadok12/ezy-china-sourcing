@@ -9,17 +9,16 @@ const header = (p) => {
   const cur = (h) => (h === p.slug + '.html' ? ' aria-current="page"' : '');
   const col = (g) => `<div class="menu-col"><a class="mg" href="${g.hub}"${cur(g.hub)}>${g.name}<span>${g.sub}</span></a>${g.cats.slice(0, TOP).map(([n, h]) => `<a href="${h.replace(/&/g, '&amp;')}">${n}</a>`).join('')}<a class="mm" href="index.html#g-${g.id}">All ${g.cats.length} categories</a></div>`;
   return `<a class="skip" href="#main">Skip to content</a>
-<div class="sb" aria-hidden="true"><div class="sb-sea"></div><div class="sb-wake"></div><div class="sb-route"><span class="sb-p" style="--x:0" data-x="0"><i></i><em>Shanghai</em></span><span class="sb-p" style="--x:0.3" data-x="0.3"><i></i><em>Singapore</em></span><span class="sb-p" style="--x:0.52" data-x="0.52"><i></i><em>Jebel Ali</em></span><span class="sb-p" style="--x:0.74" data-x="0.74"><i></i><em>Rotterdam</em></span><span class="sb-p" style="--x:1" data-x="1"><i></i><em>Your port</em></span></div><svg class="sb-ship" viewBox="0 0 64 30"><g class="sb-bob"><path d="M2 18h60l-7 10H9Z" fill="#dc1928"/><path d="M2 18h60v3H2z" fill="#952625"/><rect x="10" y="10" width="9" height="8" fill="#e0a912"/><rect x="20" y="10" width="9" height="8" fill="#4a6f84"/><rect x="30" y="10" width="9" height="8" fill="#f2efe8"/><rect x="20" y="3" width="9" height="7" fill="#e0a912"/><rect x="10" y="3" width="9" height="7" fill="#f2efe8"/><rect x="45" y="5" width="10" height="13" fill="#f2efe8"/><rect x="47" y="7" width="6" height="3" fill="#10314f"/><rect x="49" y="0" width="3" height="5" fill="#10314f"/></g></svg></div>
-<header class="hd wrap">
-  <a class="brand" href="index.html"><img class="logo" src="assets/${p.darkHeader ? 'logo-light' : 'logo'}.png" alt="${BRAND} home" width="900" height="207"></a>
+<header class="hd"><div class="hd-in">
+  <a class="brand" href="index.html"><img class="logo" src="assets/logo-light.png" alt="${BRAND} home" width="900" height="207"></a>
   <nav aria-label="Main">
     <div class="menu"><button class="menu-btn" aria-expanded="false" aria-controls="menu-panel"><span class="mb-t">What we source</span><svg class="mb-i" viewBox="0 0 20 20" aria-hidden="true"><path d="M2 5h16M2 10h16M2 15h16" stroke="currentColor" stroke-width="2"/></svg><span class="vh mb-v">Menu</span> <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4.5 6 8.5 10 4.5" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></button>
-      <div class="menu-panel" id="menu-panel" hidden>${GROUPS.map(col).join('')}</div></div>
-    <a href="index.html#process">How it works</a>
-    <a href="index.html#faq">FAQ</a>
-    <a class="btn" href="quote.html">Get a quote</a>
+      <div class="menu-panel" id="menu-panel" hidden><div class="menu-sm"><a href="index.html#process">How it works</a><a href="index.html#faq">FAQ</a></div>${GROUPS.map(col).join('')}</div></div>
+    <a class="nl" href="index.html#process">How it works</a>
+    <a class="nl" href="index.html#faq">FAQ</a>
+    <a class="nq" href="quote.html">Get a quote <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5.5 14.5 14.5 5.5M7 5.5h7.5V13" fill="none" stroke="currentColor" stroke-width="2"/></svg></a>
   </nav>
-</header>`;
+</div></header>`;
 };
 
 const footer = (p) => `
@@ -65,7 +64,7 @@ const page = (p) => {
 <meta name="description" content="${esc(p.desc)}">
 <link rel="canonical" href="${url}">
 <meta name="robots" content="index,follow,max-image-preview:large">
-<meta name="theme-color" content="${p.theme}">
+<meta name="theme-color" content="#030e21">${p.head || ''}
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="${BRAND}">
 <meta property="og:title" content="${esc(p.ogTitle || p.title)}">
@@ -77,9 +76,10 @@ const page = (p) => {
 <link rel="apple-touch-icon" href="assets/icon-180.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?${p.fonts}&family=Ma+Shan+Zheng&text=%E6%98%93&display=swap">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?${p.fonts}&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?${p.fonts}&family=Manrope:wght@400..800&display=swap">
 <script>document.documentElement.classList.add("js")</script>
-<link rel="stylesheet" href="assets/base.css">
+<link rel="stylesheet" href="assets/base.css">${(p.assets || []).map((a) => `
+<link rel="stylesheet" href="assets/${a}.css">`).join('')}
 <style>${p.css}</style>
 <script type="application/ld+json">${ld(p)}</script>
 </head>
@@ -89,7 +89,8 @@ ${header(p)}
 ${p.body}
 </main>
 ${footer(p)}
-<script src="assets/site.js"></script>
+<script src="assets/site.js"></script>${(p.assets || []).map((a) => `
+<script src="assets/${a}.js"></script>`).join('')}
 ${p.script ? `<script>{${p.script}}</script>` : ''}
 </body>
 </html>`;
@@ -108,8 +109,7 @@ for (const f of files) {
     urls.push([p.slug === 'index' ? SITE + '/' : `${SITE}/${p.slug}.html`, p.slug === 'index' ? '1.0' : '0.8']);
   }
 }
-copyFileSync(join(here, 'base.css'), join(out, 'assets', 'base.css'));
-copyFileSync(join(here, 'site.js'), join(out, 'assets', 'site.js'));
+for (const f of ['base.css', 'site.js', 'hero.css', 'hero.js']) copyFileSync(join(here, f), join(out, 'assets', f));
 const today = new Date().toISOString().slice(0, 10);
 writeFileSync(join(out, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map(([u, pr]) => `  <url><loc>${u}</loc><lastmod>${today}</lastmod><priority>${pr}</priority></url>`).join('\n')}\n</urlset>\n`);
 writeFileSync(join(out, 'robots.txt'), `User-agent: *\nAllow: /\n\n# AI search crawlers are welcome to read and cite this site\nUser-agent: GPTBot\nAllow: /\nUser-agent: OAI-SearchBot\nAllow: /\nUser-agent: PerplexityBot\nAllow: /\nUser-agent: ClaudeBot\nAllow: /\nUser-agent: Google-Extended\nAllow: /\n\nSitemap: ${SITE}/sitemap.xml\n`);

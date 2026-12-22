@@ -20,7 +20,7 @@ body{--bg:${C.bg};--ink:${C.ink};--soft:${C.soft};--accent:${C.red};--accent-ink
 .q h1{font-size:clamp(2.75rem,6vw,6rem);line-height:.92;max-width:10ch}
 .q .lead{font-size:clamp(1.125rem,1.4vw,1.375rem);max-width:44ch;margin:22px 0 40px}
 .q .rfq-done{background:${C.sf}}
-aside{background:${C.ink};color:${C.bg};padding:clamp(24px,3vw,44px);align-self:start;position:sticky;top:24px}
+aside{background:${C.ink};color:${C.bg};padding:clamp(24px,3vw,44px);align-self:start;position:sticky;top:108px}
 aside h2{font-size:clamp(1.75rem,2.4vw,2.25rem);color:#fff}
 aside ol{margin-top:20px;display:grid;gap:18px}
 aside li b{display:block;color:#fff;font-size:1.125rem}
