@@ -1,3 +1,22 @@
+// Sends a quote form, with optional photos, to the Google Apps Script in data-endpoint.
+// Resolves only when the script answers that it has the request; anything else throws.
+const sendEnquiry = async (form, files = []) => {
+  // Photos are shrunk to 1600 px JPEGs first, which also drops location data
+  const shrink = async (file) => {
+    const bmp = await createImageBitmap(file), k = Math.min(1, 1600 / Math.max(bmp.width, bmp.height)), c = document.createElement('canvas');
+    c.width = Math.max(1, Math.round(bmp.width * k)); c.height = Math.max(1, Math.round(bmp.height * k));
+    const g = c.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, c.width, c.height); g.drawImage(bmp, 0, 0, c.width, c.height); bmp.close();
+    return { data: c.toDataURL('image/jpeg', .84).split(',')[1] };
+  };
+  const { trap = '', ...fields } = Object.fromEntries(new FormData(form)), images = [];
+  for (const f of files) images.push(await shrink(f));
+  // The same id goes with every retry of the same request, so it is never recorded twice
+  const same = JSON.stringify([fields, files.map((f) => f.name + f.size)]);
+  if (form.sentKey !== same) { form.sentKey = same; form.sentId = Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 12); }
+  // A plain text body keeps this a simple request: Apps Script cannot answer a CORS preflight
+  const r = await fetch(form.dataset.endpoint, { method: 'POST', body: JSON.stringify({ id: form.sentId, trap, fields, images, page: location.origin + location.pathname }), signal: AbortSignal.timeout(90000) });
+  if (!r.ok || (await r.json()).ok !== true) throw new Error('not accepted');
+};
 {
   document.documentElement.classList.add('js');
   // Industries menu
@@ -31,7 +50,7 @@
       const ep = f.dataset.endpoint;
       btn.disabled = true; btn.textContent = 'Sending…';
       try {
-        if (ep) { const r = await fetch(ep, { method: 'POST', body: new FormData(f), headers: { Accept: 'application/json' } }); if (!r.ok) throw 0;
+        if (ep) { await sendEnquiry(f);
           done.textContent = 'Thanks. Your request is with our sourcing team and you will hear back by email within one working day.'; }
         else done.textContent = 'Preview only: this form is not connected yet, so nothing was sent. Once it is wired to your inbox, requests will arrive there.';
         done.hidden = false; done.focus();
@@ -79,5 +98,25 @@
     const im = new Image();
     im.onload = () => { im.alt = s.dataset.alt || ''; im.className = 'slot-img'; s.classList.add('has-img'); s.replaceChildren(im); };
     im.src = s.dataset.img;
+  }
+}
+{
+  // One row per visit in the Google Sheet: country, city, landing page, source and device.
+  // The IP address goes to the location service only and is not recorded. No cookies.
+  const ep = document.querySelector('form[data-endpoint]')?.dataset.endpoint;
+  let seen = true;
+  try { seen = sessionStorage.getItem('visit'); if (ep && !seen) sessionStorage.setItem('visit', '1'); } catch { /* storage blocked: do not count every page */ }
+  if (ep && !seen && !navigator.webdriver) {
+    const look = async (url) => {
+      const r = await fetch(url, { signal: AbortSignal.timeout(4000) }), d = await r.json();
+      if (!r.ok || !d.country) throw new Error('no location');
+      return { country: d.country, city: d.city || '' };
+    };
+    (async () => {
+      // ipwho.is allows 1,000 lookups a day per website; GeoJS covers the rest
+      const at = await look('https://ipwho.is/?fields=success,country,city').catch(() => look('https://get.geojs.io/v1/ip/geo.json')).catch(() => ({}));
+      const from = new URLSearchParams(location.search).get('utm_source') || (document.referrer && new URL(document.referrer).host !== location.host ? new URL(document.referrer).host : '');
+      await fetch(ep, { method: 'POST', keepalive: true, body: JSON.stringify({ kind: 'visit', ...at, page: location.pathname, from, device: matchMedia('(pointer:coarse)').matches ? (Math.min(screen.width, screen.height) < 600 ? 'Phone' : 'Tablet') : 'Computer', language: navigator.language }) });
+    })().catch(() => {});
   }
 }
