@@ -10,6 +10,8 @@ const sendEnquiry = async (form, files = []) => {
     return { data: c.toDataURL('image/jpeg', .84).split(',')[1] };
   };
   const { trap = '', ...fields } = Object.fromEntries(new FormData(form)), images = [];
+  // The script needs an email, so a WhatsApp only request carries your own labelled address
+  if (!fields.email.trim()) fields.email = window.SITE.noEmail;
   for (const f of files) images.push(await shrink(f));
   // The same id goes with every retry of the same request, so it is never recorded twice
   const same = JSON.stringify([fields, files.map((f) => f.name + f.size)]);
@@ -106,7 +108,8 @@ const sendEnquiry = async (form, files = []) => {
       err($('qd-ci'), val('qd-ci') ? '' : 'Enter the destination city.'),
       err($('qd-da'), !$('qd-da').validity.badInput && (!val('qd-da') || val('qd-da') >= $('qd-da').min) ? '' : 'Choose a date from today onwards.')],
     () => [err($('qd-n'), val('qd-n') ? '' : 'Enter your name.'),
-      err($('qd-e'), /^\S+@\S+\.\S+$/.test(val('qd-e')) ? '' : 'Enter an email we can reply to, like name@company.com')],
+      err($('qd-w'), !val('qd-w') || val('qd-w').replace(/\D/g, '').length >= 8 ? '' : 'Enter the full number with country code.'),
+      err($('qd-e'), val('qd-e') ? (/^\S+@\S+\.\S+$/.test(val('qd-e')) ? '' : 'Enter an email we can reply to, like name@company.com') : val('qd-w') ? '' : 'Enter an email or a WhatsApp number.')],
   ];
   const valid = (n) => { if (checks[n]().every(Boolean)) return true; steps[n].querySelector('[aria-invalid=true]').focus(); return false; };
   form.addEventListener('input', (e) => { if (e.target.getAttribute('aria-invalid') === 'true') err(e.target, ''); });
@@ -138,7 +141,7 @@ const sendEnquiry = async (form, files = []) => {
   back.addEventListener('click', () => { show(at - 1, -1); title.focus(); });
 
   const PLAIN = 'Something went wrong and your request was not sent. Your details are still here, so please try again.';
-  const summary = () => [['Product', val('qd-p')], ['Link', val('qd-u')], ['Images', files.length ? String(files.length) : ''], ['Quantity', val('qd-q')], ['Ship to', val('qd-ci') + ', ' + val('qd-co')], ['Reply to', val('qd-e')]].filter(([, v]) => v);
+  const summary = () => [['Product', val('qd-p')], ['Link', val('qd-u')], ['Images', files.length ? String(files.length) : ''], ['Quantity', val('qd-q')], ['Ship to', val('qd-ci') + ', ' + val('qd-co')], ['Reply to', [val('qd-e'), val('qd-w')].filter(Boolean).join(', ')]].filter(([, v]) => v);
   const result = (h, p, keep) => {
     $('qd-dh').textContent = h; $('qd-dp').textContent = p;
     $('qd-dl').replaceChildren(...summary().flatMap(([k, v]) => { const a = document.createElement('dt'), b = document.createElement('dd'); a.textContent = k; b.textContent = v; return [a, b]; }));
@@ -165,7 +168,7 @@ const sendEnquiry = async (form, files = []) => {
       w.href = 'https://wa.me/' + window.SITE.whatsapp + '?text=' + encodeURIComponent(text); w.target = '_blank'; w.rel = 'noopener'; w.textContent = 'send it on WhatsApp';
       $('qd-err').replaceChildren(PLAIN + ' You can also ', w, '.'); return;
     }
-    result('Request sent', 'Our sourcing team has your request and will reply by email within one working day.', false);
+    result('Request sent', 'Our sourcing team has your request and will reply within one working day.', false);
     form.reset(); input.value = ''; open.last = ''; at = 0;
     files.splice(0).forEach((f) => { f.els.forEach((x) => x.remove()); URL.revokeObjectURL(f.url); });
   });

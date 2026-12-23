@@ -53,7 +53,7 @@ $$('form.q').forEach(f=>f.addEventListener('submit',async e=>{
   let done=false;
   if(S.endpoint){const b=$('.btn',f);b.disabled=true;b.textContent='Sending';try{
     /* Plain text body: Apps Script cannot answer a CORS preflight. The same id goes with a retry, so it is recorded once. */
-    const mail=/@/.test(c),fields={name:data.name,email:mail?c:'',company:'',destination:data.destination,product:`[${data.topic}] ${data.need}`,quantity:data.volume,phone:mail?'':c},same=JSON.stringify(fields);
+    const mail=/@/.test(c),fields={name:data.name,email:mail?c:(S.noEmail||''),company:'',destination:data.destination,product:`[${data.topic}] ${data.need}`,quantity:data.volume,phone:mail?'':c},same=JSON.stringify(fields);
     if(f.sk!==same){f.sk=same;f.si=Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,12)}
     const r=await fetch(S.endpoint,{method:'POST',body:JSON.stringify({id:f.si,trap:'',fields,images:[],page:location.origin+location.pathname}),signal:AbortSignal.timeout(30000)});done=r.ok&&(await r.json()).ok===true}catch{}b.disabled=false;b.textContent=b.dataset.t}
   h.textContent=done?'Request sent':'Your request is ready';
