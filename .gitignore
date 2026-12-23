@@ -1,4 +1,3 @@
 .DS_Store
 Thumbs.db
-node_modules/
-.taste-skill/
+__pycache__/

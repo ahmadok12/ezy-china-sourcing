@@ -1,15 +1,47 @@
-# EzyChinaSourcing
+# Ezy China Sourcing
 
-> China sourcing agent for business buyers worldwide: supplier search and verification, price negotiation, samples, production follow-up, quality inspection and shipping door to door.
+> China sourcing agent for business importers worldwide: supplier checks, samples, production follow up, inspection and shipping.
+
+WhatsApp: +92 303 9447337
+Email: ezychinasourcing@gmail.com
+
+## Offices
+- Guangzhou office: Room 101, No. 288 Hedong Road, Liwan District, Guangzhou
+- Yiwu office: Yijia Shandong Street, Choucheng Street, Yiwu City, Jinhua City, Zhejiang Province
+- Lahore office: Office No. LG 08, Big City Plaza, Main Boulevard Gulberg III, Lahore
 
 ## Pages
-- [Home](https://www.ezychinasourcing.com/): how the service works, order timeline planner, FAQ
-- [Electronics and components](https://www.ezychinasourcing.com/electronics.html): Gadgets, chargers, PCBs, parts
-- [Kitchen and home](https://www.ezychinasourcing.com/kitchen-home.html): Kitchenware, decor, commercial kitchens
-- [Medical supplies](https://www.ezychinasourcing.com/medical-supplies.html): Consumables, devices, clinic fit-outs
-- [Complete gym fit-outs](https://www.ezychinasourcing.com/gym-equipment.html): Strength, cardio, flooring, shipped as one
-- [Prefab container homes](https://www.ezychinasourcing.com/container-homes.html): Modules, interiors, site kits
-- [Amazon and online sellers](https://www.ezychinasourcing.com/ecommerce-sellers.html): Private label, toys, accessories, FBA prep
-- [Wholesalers and distributors](https://www.ezychinasourcing.com/wholesalers.html): Mixed containers, repeat orders
-- [Complete equipment sourcing](https://www.ezychinasourcing.com/complete-equipment.html): Whole fit-outs, shipped as one project
-- [Request a quote](https://www.ezychinasourcing.com/quote.html)
+- [All wholesale categories](https://ahmadok12.github.io/ezy-china-sourcing/wholesalers.html)
+- [Household goods](https://ahmadok12.github.io/ezy-china-sourcing/wholesale-household-goods.html)
+- [Bags and luggage](https://ahmadok12.github.io/ezy-china-sourcing/wholesale-bags-luggage.html)
+- [Stationery](https://ahmadok12.github.io/ezy-china-sourcing/wholesale-stationery.html)
+- [Fashion jewelry](https://ahmadok12.github.io/ezy-china-sourcing/wholesale-fashion-jewelry.html)
+- [LED lighting](https://ahmadok12.github.io/ezy-china-sourcing/wholesale-led-lighting.html)
+- [Hardware and tools](https://ahmadok12.github.io/ezy-china-sourcing/wholesale-hardware-tools.html)
+- [Clothing and textiles](https://ahmadok12.github.io/ezy-china-sourcing/wholesale-clothing-textiles.html)
+- [Seasonal decor](https://ahmadok12.github.io/ezy-china-sourcing/wholesale-seasonal-decor.html)
+- [All ecommerce categories](https://ahmadok12.github.io/ezy-china-sourcing/ecommerce-sellers.html)
+- [Smart gadgets](https://ahmadok12.github.io/ezy-china-sourcing/ecommerce-smart-gadgets.html)
+- [Beauty products](https://ahmadok12.github.io/ezy-china-sourcing/ecommerce-beauty-products.html)
+- [Drinkware](https://ahmadok12.github.io/ezy-china-sourcing/ecommerce-drinkware.html)
+- [Fitness and wellness](https://ahmadok12.github.io/ezy-china-sourcing/ecommerce-fitness-wellness.html)
+- [Home and living](https://ahmadok12.github.io/ezy-china-sourcing/ecommerce-home-living.html)
+- [Pet supplies](https://ahmadok12.github.io/ezy-china-sourcing/ecommerce-pet-supplies.html)
+- [Baby products](https://ahmadok12.github.io/ezy-china-sourcing/ecommerce-baby-products.html)
+- [Outdoor and camping](https://ahmadok12.github.io/ezy-china-sourcing/ecommerce-outdoor-camping.html)
+- [Complete gym equipment](https://ahmadok12.github.io/ezy-china-sourcing/gym-equipment.html)
+- [Complete kitchen equipment](https://ahmadok12.github.io/ezy-china-sourcing/commercial-kitchen-equipment.html)
+- [Complete medical supplies](https://ahmadok12.github.io/ezy-china-sourcing/medical-supplies.html)
+- [Hotels and guest rooms](https://ahmadok12.github.io/ezy-china-sourcing/hotel-furniture-supplies.html)
+- [Coffee shops and bakeries](https://ahmadok12.github.io/ezy-china-sourcing/cafe-bakery-equipment.html)
+- [Supermarkets and retail stores](https://ahmadok12.github.io/ezy-china-sourcing/supermarket-retail-fixtures.html)
+- [Salons and spas](https://ahmadok12.github.io/ezy-china-sourcing/salon-spa-equipment.html)
+- [Offices and workspaces](https://ahmadok12.github.io/ezy-china-sourcing/office-furniture.html)
+- [Indoor playgrounds](https://ahmadok12.github.io/ezy-china-sourcing/indoor-playground-equipment.html)
+- [Prefab container homes](https://ahmadok12.github.io/ezy-china-sourcing/prefab-container-homes.html)
+- [Consumer electronics](https://ahmadok12.github.io/ezy-china-sourcing/electronics.html)
+- [Mobile accessories](https://ahmadok12.github.io/ezy-china-sourcing/mobile-accessories.html)
+- [Electronic components](https://ahmadok12.github.io/ezy-china-sourcing/electronic-components.html)
+- [Kitchenware](https://ahmadok12.github.io/ezy-china-sourcing/kitchenware.html)
+- [Home decor](https://ahmadok12.github.io/ezy-china-sourcing/home-decor.html)
+- [Toys](https://ahmadok12.github.io/ezy-china-sourcing/toys.html)

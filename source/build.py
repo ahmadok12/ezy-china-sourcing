@@ -1,0 +1,175 @@
+#!/usr/bin/env python3
+"""Builds dist/ from src/. Run: python3 build.py   (no dependencies)"""
+import json,re,html,shutil,pathlib,datetime
+BRAND="Ezy China Sourcing"; SHORT="Ezy China"          # working name: change here
+DOMAIN="https://ahmadok12.github.io/ezy-china-sourcing"    # change this if you move to your own domain, then rebuild
+PHONE="+92 303 9447337"; WA="923039447337"; EMAIL="ezychinasourcing@gmail.com"
+OFFICES=[("CN","Guangzhou office","Room 101, No. 288 Hedong Road, Liwan District, Guangzhou","Guangzhou","Guangdong"),
+("CN","Yiwu office","Yijia Shandong Street, Choucheng Street, Yiwu City, Jinhua City, Zhejiang Province","Yiwu","Zhejiang"),
+("PK","Lahore office","Office No. LG 08, Big City Plaza, Main Boulevard Gulberg III, Lahore","Lahore","Punjab")]
+ROOT=pathlib.Path(__file__).parent; SRC=ROOT/'src'; D=ROOT.parent if ROOT.name=='source' else ROOT/'dist'; D.mkdir(exist_ok=True)   # in the repo the site is written to the root
+NAV=[("For wholesalers",[("wholesalers","All wholesale categories"),("wholesale-household-goods","Household goods"),("wholesale-bags-luggage","Bags and luggage"),("wholesale-stationery","Stationery"),("wholesale-fashion-jewelry","Fashion jewelry"),("wholesale-led-lighting","LED lighting"),("wholesale-hardware-tools","Hardware and tools"),("wholesale-clothing-textiles","Clothing and textiles"),("wholesale-seasonal-decor","Seasonal decor")]),
+("For ecommerce sellers",[("ecommerce-sellers","All ecommerce categories"),("ecommerce-smart-gadgets","Smart gadgets"),("ecommerce-beauty-products","Beauty products"),("ecommerce-drinkware","Drinkware"),("ecommerce-fitness-wellness","Fitness and wellness"),("ecommerce-home-living","Home and living"),("ecommerce-pet-supplies","Pet supplies"),("ecommerce-baby-products","Baby products"),("ecommerce-outdoor-camping","Outdoor and camping")]),
+("Complete projects",[("gym-equipment","Complete gym equipment"),("commercial-kitchen-equipment","Complete kitchen equipment"),("medical-supplies","Complete medical supplies"),("hotel-furniture-supplies","Hotels and guest rooms"),("cafe-bakery-equipment","Coffee shops and bakeries"),("supermarket-retail-fixtures","Supermarkets and retail stores"),("salon-spa-equipment","Salons and spas"),("office-furniture","Offices and workspaces"),("indoor-playground-equipment","Indoor playgrounds"),("prefab-container-homes","Prefab container homes")]),
+("By product",[("electronics","Consumer electronics"),("mobile-accessories","Mobile accessories"),("electronic-components","Electronic components"),("kitchenware","Kitchenware"),("home-decor","Home decor"),("toys","Toys")])]
+e=html.escape
+LOGO='<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="1" y="1" width="22" height="22" rx="7" fill="#F47B20"/><path d="M16.5 7H8v10h8.5M8 12h7" stroke="#1B0C02" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+def links(items,cur): return ''.join(f'<a href="{s}.html"{" aria-current=page" if s==cur else ""}>{t}</a>' for s,t in items)
+def nav(cur,m={}):
+    h='' if cur=='index' else 'index.html'
+    return f'''<a class="skip" href="#main">Skip to content</a>
+<nav class="nav" aria-label="Main"><a class="brand{" sub" if m.get('niche') else ""}" href="index.html" aria-label="{BRAND} home">{LOGO}<span>{SHORT}</span>{f"<em>{e(m['niche'])}</em>" if m.get('niche') else ""}</a>
+<button class="mm" data-mega aria-expanded="false" aria-controls="mega">{"All categories" if m.get('niche') else "What we source"} <i></i></button>{"".join(f'<a href="{u}">{t}</a>' for u,t in (m.get('nav') or [(h+"#process","Process"),(h+"#compare","Why an agent")]))}
+<a class="btn" href="{'#quote' if cur not in('privacy','404') else 'request-a-quote.html'}">Get a quote</a><button class="burger" data-mega aria-expanded="false" aria-controls="mega" aria-label="Menu"></button></nav>
+<div class="mega" id="mega">{''.join(f'<div><p class="lab">{t}</p>{links(i,cur)}</div>' for t,i in NAV)}<div class="only"><p class="lab">Company</p><a href="{h}#process">Process</a><a href="{h}#compare">Why an agent</a><a href="request-a-quote.html">Request a quote</a></div></div>'''
+import urllib.parse
+def gmap(a): return 'https://www.google.com/maps/search/?api=1&query='+urllib.parse.quote(a)
+def offices(_=None): return '<ul class="ofl">'+''.join(f'<li><i class="ofcc {c.lower()}" aria-hidden="true">{c}</i><div><h3>{n}</h3><p>{e(a)}</p><a href="{e(gmap(a))}" target="_blank" rel="noopener">View on Google Maps<span class="vh">, {n}</span></a></div></li>' for c,n,a,_,_ in OFFICES)+'</ul>'
+def reach(_=None): return f'<div class="rch"><a href="https://wa.me/{WA}" target="_blank" rel="noopener"><b>WhatsApp</b>{PHONE}</a><a href="tel:+{WA}"><b>Call</b>{PHONE}</a><a href="mailto:{EMAIL}"><b>Email</b>{EMAIL}</a></div>'
+def foot(cur):
+    return f'''<footer class="foot"><div class="wrap"><div class="g"><div><a class="brand" href="index.html" style="display:flex">{LOGO}{BRAND}</a><p style="margin-top:14px;max-width:34ch">China sourcing agent for wholesalers, ecommerce sellers and complete equipment projects.</p></div>{''.join(f'<div><p class="lab">{t}</p>{links(i,cur)}</div>' for t,i in NAV)}</div><div class="fo"><div><p class="lab">Contact</p><a href="https://wa.me/{WA}" target="_blank" rel="noopener">WhatsApp {PHONE}</a><a href="mailto:{EMAIL}">{EMAIL}</a></div>{''.join(f'<div><p class="lab">{n}</p><a href="{e(gmap(a))}" target="_blank" rel="noopener">{e(a)}</a></div>' for _,n,a,_,_ in OFFICES)}</div><div class="b"><span>© {datetime.date.today().year} {BRAND}</span><span><a href="request-a-quote.html">Request a quote</a> &nbsp; <a href="privacy.html">Privacy</a></span></div></div></footer>'''
+def form(topic,ph,btn='Get my quote'):
+    return f'''<form class="q" data-topic="{e(topic)}" novalidate><label>What do you want to source?<textarea id="need" name="need" placeholder="{e(ph)}" required></textarea></label>
+<label class="hf">Name<input id="name" name="name" autocomplete="name" required></label><label class="hf">Email or WhatsApp<input id="contact" name="contact" autocomplete="email" required></label>
+<label class="hf">Destination country<input id="dest" name="dest" autocomplete="country-name" required></label><label class="hf">Quantity or budget (optional)<input id="vol" name="vol"></label>
+<button class="btn" data-t="{e(btn)}">{e(btn)}</button><p class="fine">Links, photos and target prices all help. Your details are only used to answer this request.</p></form>'''
+def faq(f): return '<div class="faq">'+''.join(f'<details{" open" if i==0 else ""}><summary>{e(q)}</summary><p>{e(a)}</p></details>' for i,(q,a) in enumerate(f))+'</div>'
+# Text for the orange pointer lines: x%, y% of the line end, side (""=left end, R=right end, C=centred), label
+LABELS={'hero-home':[(60.8,16.5,'','Seal checked'),(59.5,54,'','Cartons counted'),(90.5,83.3,'R','Loaded to plan')],
+'hero-wholesale':[(65,10.6,'','Racked stock'),(59.4,47.5,'','Stretch wrapped'),(57.8,75.6,'','Export pallet')],
+'hero-ecommerce':[(48.4,59.5,'C','Your product'),(66.5,68,'C','Your box'),(92,62.5,'C','Your label')],
+'hero-household':[(52,6.3,'R','Lid clip checked'),(62,64,'R','Spinner tested')],
+'hero-bags':[(64,21,'R','Handle load tested'),(38.2,87.5,'','Wheels rolled'),(90.8,73,'R','Zips cycled')],
+'hero-jewelry':[(97.5,10.4,'R','Secure post'),(93,56,'R','Clasp tested')],
+'hero-tools':[(80,16.2,'R','Chuck grip'),(52.3,41.5,'S','Socket hardness'),(73.8,59.8,'C','Forged head')],
+'hero-clothing':[(98,14,'R','Seam strength'),(95,66,'R','Cuff rib'),(74,70,'R','Woven label')],
+'cloth-left':[(41,36.5,'C','Folded to spec')],
+'hero-gadgets':[(61.5,35.7,'R','Firmware checked'),(71,85,'R','Real capacity')],
+'hero-drinkware':[(62,32.8,'','Lid seal'),(65.5,53,'','Engraved logo'),(65.5,82,'','Steel base')],
+'hero-fitness':[(40,40,'R','Noise measured'),(53,70,'R','Grip tested wet')],
+'hero-pet':[(19.5,33.5,'','Leash ring'),(19.7,47.4,'','Soft lining'),(51.5,59,'R','Buckle pull tested')],
+'hero-outdoor':[(69,39,'R','Rated output'),(82.5,70.5,'R','Two way zip')],
+'hero-gym':[(94,22,'R','Numbered uprights'),(98.8,40.3,'R','Barbell sleeve'),(91,66,'R','Safety arms')],
+'hero-kitchen':[(47.5,13,'','Extraction'),(57.5,48,'','Gas type confirmed'),(46,79,'','Oven door')],
+'hero-medical':[(77.5,43,'C','Rail lock'),(75,86,'R','Brake tested')],
+'hero-prefab':[(57.7,22,'','Glazing'),(91.8,27,'R','Cladding'),(42.5,53,'','Corner post'),(70,79,'C','Unit length'),(93,50,'C','Unit height')],
+'hero-electronics':[(92,34.5,'R','Hinge cycled'),(50.7,65,'','Cushion foam')],
+'hero-components':[(51.5,19,'','Date code read'),(68.5,57,'','Pin alignment'),(80,72,'','Plating checked')],
+'hero-kitchenware':[(55,53,'R','Lid fit'),(50,68.7,'R','Enamel thickness')],
+'hero-toys':[(40,36,'R','Rounded post'),(56,87,'R','Smooth edges')]}
+# Pointer lines drawn in code: anchor x,y then bend x,y then end x,y, side, label
+LINES={
+'site-gym':[(49,30,51.5,15.5,60,15.5,'R','Cable station'),(76.5,35,74,24,66,24,'','Cardio row'),(81.5,54,79,63,70.5,63,'','Power rack')],
+'site-kitchen':[(61,23.6,63,14,73,14,'R','Extraction hood'),(88,34,85.5,24,77,24,'','Deck ovens'),(77.5,47,75,57,67,57,'','Rack oven'),(50,37.5,47.5,27,39,27,'','Combi oven'),(65.6,64,68,74,76,74,'R','Prep table')],
+'site-medical':[(64,19,61.5,12,51.5,12,'','Operating light'),(68.5,42,66,52,56.5,52,'','Ultrasound'),(83,44,85.5,34,93,34,'R','Crash cart'),(25.8,33,28,20,38.5,20,'R','Patient monitor'),(40.6,58,43,68,52,68,'R','Hospital bed')],
+'site-hotel':[(58,22,55.5,13,47.5,13,'','Wardrobe'),(64,43,66.5,33,73.5,33,'R','Minibar'),(86.7,44.5,84,55,71.5,55,'','Housekeeping cart'),(51.5,51.5,49,62,41,62,'','King bed'),(81,75,78.5,68,67.5,68,'','Desk and chair')],
+'site-cafe':[(80.5,41.7,83,30,95,30,'R','Espresso machine'),(47,52.8,49.5,42,60,42,'R','Pastry display'),(45.3,37.5,47.8,26,55.5,26,'R','Deck oven'),(85.5,67,83,76,74,76,'','Ice machine')],
+'site-salon':[(38,30.5,40.5,20,51,20,'R','Backlit mirrors'),(64,39,66.5,28,75,28,'R','Wash units'),(77.3,36,79.8,50,90,50,'R','Treatment bed'),(43.7,66.7,46.2,56,55.5,56,'R','Styling chair'),(90,33,87.5,20,77,20,'','Pedicure chair')],
+'site-retail':[(36,41.6,38.5,30,50,30,'R','Gondola shelving'),(75,36,72.5,24,61,24,'','Multideck chiller'),(62.5,44,60,57,49.5,57,'','Produce stand'),(90.6,39,88,28,77.5,28,'','Glass door freezer'),(87.5,62.5,85,52,73.5,52,'','Checkout counter')],
+'site-office':[(61,40,58.5,29,50,29,'','Phone pods'),(53,64,50.5,54,42,54,'','Mesh chairs'),(77.3,39,79.8,27,86.5,27,'R','Lockers'),(73.4,72,76,84,85.5,84,'R','Standing desk')],
+'site-playground':[(40,26,37.5,16,29,16,'','Tube slide'),(78,41.7,80.5,29,89,29,'R','Wave slide'),(80,58,82.5,68,90,68,'R','Ball pit'),(45,61,42.5,72,32.5,72,'','Trampolines')]}
+# A whole room photo replaces the single product photo as soon as it is in photos/
+SWAP={'hero-gym':'site-gym','hero-kitchen':'site-kitchen','hero-medical':'site-medical'}
+PX={'hero-household':.12,'hero-toys':.05,'hero-kitchenware':.05,'hero-fitness':.1,'hero-pet':.12,'hero-beauty':.1,'hero-stationery':.3,'hero-jewelry':1,'hero-clothing':1,'cloth-left':.7}
+SLOTS={}; CUR=['']
+def photo(slot,alt,brand='',ar='1',cls='',eager=False,labels=True):
+    """Photo slot. Uses photos/<slot>.jpg|png|webp when it exists, otherwise a labelled placeholder."""
+    if any((ROOT/'photos').glob(SWAP.get(slot,'-')+'.*')): slot=SWAP[slot]
+    SLOTS.setdefault(slot,dict(alt=alt,brand=brand,ar=ar,pages=[])); SLOTS[slot]['pages'].append(CUR[0]) if CUR[0] not in SLOTS[slot]['pages'] else None
+    src=next((x for x in (ROOT/'photos').glob(slot+'.*') if x.suffix.lower() in('.jpg','.jpeg','.png','.webp')),None)
+    if src:
+        out=D/'img'; out.mkdir(exist_ok=True); w=h=None; name=f'{slot}.webp'
+        try:
+            from PIL import Image,ImageOps
+            im=ImageOps.exif_transpose(Image.open(src)).convert('RGB'); im.thumbnail((1800,1800)); w,h=im.size; im.save(out/name,quality=84); ss=f' width="{w}" height="{h}"'
+            if w>900: im.thumbnail((800,800)); im.save(out/f'{slot}-s.webp',quality=80); ss=f' srcset="img/{slot}-s.webp 800w, img/{name} {w}w" sizes="(max-width:900px) 100vw, 50vw"'+ss
+        except ImportError: name=slot+src.suffix.lower(); shutil.copy(src,out/name); ss=''
+        inner=f'<img src="img/{name}"{ss} alt="{e(alt)}" {"fetchpriority=high" if eager else "loading=lazy"}>'
+        LB=[(q[4],q[5],q[6],q[7]) for q in LINES.get(slot,[])] or LABELS.get(slot)
+        if labels and LB:
+            sa=(w/h) if w else 1.777
+            inner=f'<div class="stage" style="--sa:{sa:.4f};--px:{PX.get(slot,.85)}">{inner}'+''.join(f'<span class="lb glass {d}" style="--x:{x}%;--y:{y}%">{e(t)}</span>' for x,y,d,t in LB)+''.join(f'<svg class="ln" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M{q[0]} {q[1]}L{q[2]} {q[3]}L{q[4]} {q[5]}"/></svg><i class="an" style="left:{q[0]}%;top:{q[1]}%"></i>' for q in LINES.get(slot,[]))+'</div>'; cls+=' hs'
+    else: inner=f'<span class="wm" aria-hidden="true">{e(brand)}</span><figcaption><b>Photo</b> {e(alt)}</figcaption>'
+    return f'<figure class="ph {cls}{"" if src else " empty"}" style="--ar:{ar}" data-slot="{slot}">{inner}</figure>'
+def ph(m):
+    a=(m.group(1).split('|')+['']*6)[:6]; return photo(a[0],a[1],a[2],a[3] or '1',a[4],a[5]=='eager')
+def items(m,slug):
+    out=''
+    for i,x in enumerate(m['items'],1):
+        n,b,t=x[:3]; vol=x[3] if len(x)>3 else ''
+        out+=f'<li>{photo(f"{slug}-{i}",n,b)}<div class="tx"><span class="bd">{e(b)}</span><h3>{e(n)}</h3><p>{e(t)}</p>{f"<span class=vol>{e(vol)}</span>" if vol else ""}</div></li>'
+    return f'<ol class="items">{out}</ol><p class="fine demo">Brand names are demo labels that show where your own brand would go.</p>'
+def ogimg(slug,m):
+    h=m.get('heroslot') or (m.get('hero') or {}).get('slot'); h=SWAP[h] if h in SWAP and (D/'img'/f'{SWAP[h]}.webp').exists() else h; return f'<meta property="og:image" content="{DOMAIN}/img/{h}.webp">' if h and (D/'img'/f'{h}.webp').exists() else ''
+def CR(m): return '<a href="index.html">Home</a> / '+(f"""<a href="{m['parent']}.html">{TITLES2[m['parent']]}</a> / """ if m.get('parent') else '')+e(m.get('crumb',''))
+TITLES2={'wholesalers':'Wholesalers','ecommerce-sellers':'Ecommerce sellers'}
+def srcs(slot):
+    f=next((x for x in (ROOT/'photos').glob(slot+'.*')),None); return bool(f)
+def stage(slot,alt,brand,tags,cls,eager=True): return photo(slot,alt,brand,'1.78',cls,eager).replace('50vw','100vw')
+def panel(p,row=False): return f'<ul class="pn glass{" rw" if row else ""}">'+''.join(f'<li><b>{e(b)}</b><span>{e(t)}</span></li>' for b,t in p)+'</ul>' if p else ''
+def hero(h,crumb):
+    """h: slot, alt, brand, layout (side strip low card frame), mod, kw, h1, lead, cta, cta2, panel, tags, extra"""
+    L=h.get('layout','side'); h1=f'<h1><span class="kw">{e(h["kw"])}</span>{e(h["h1"])}</h1>' if h.get('kw') else f'<h1>{e(h["h1"])}</h1>'
+    ct=''.join(f'<a class="btn{" ghost" if i else ""}" href="{u}">{e(t)}</a>' for i,(u,t) in enumerate(h.get('cta',[]))); ct=f'<div class="row">{ct}</div>' if ct else ''
+    lead=f'<p class="lead">{e(h["lead"])}</p>'; tags=h.get('tags',[]); ex=h.get('extra','')
+    if L=='frame': return f'<section class="frame {h.get("mod","")}"><div class="wrap"><div class="hd2"><div>{crumb}{h1}</div><div>{lead}{ct}</div></div><div class="bx">{stage(h["slot"],h["alt"],h["brand"],tags,"")}{panel(h.get("panel"),True)}</div></div></section>'
+    ph=stage(h['slot'],h['alt'],h['brand'],tags,'full'); mo=f' style="--mo:{h["mo"]}"' if h.get('mo') else ''
+    row=L in('strip','low'); pn=panel(h.get('panel'),row)
+    return f'<section class="hero {L} {h.get("mod","")}"{mo}>{ph}<div class="wrap" style="{"margin-block:auto" if L=="strip" else ""}"><div class="col{" glass" if L=="card" else ""}">{crumb}{h1}{lead}{ex}{ct}{"" if row else pn}</div></div>{f"<div class=wrap>{pn}</div>" if row else ""}</section>'
+CATS={'p':[("hotel-furniture-supplies","site-hotel","Beds, casegoods, linen, bath","80%"),("cafe-bakery-equipment","site-cafe","Espresso, ovens, displays","80%"),("supermarket-retail-fixtures","site-retail","Shelving, chillers, checkouts","80%"),("salon-spa-equipment","site-salon","Chairs, wash units, beds","80%"),("office-furniture","site-office","Desks, chairs, pods","80%"),("indoor-playground-equipment","site-playground","Soft play, slides, trampolines","80%")],'w':[("wholesale-household-goods","hero-household","Storage, cleaning, bathroom","22%"),("wholesale-bags-luggage","hero-bags","Suitcases, backpacks, totes","72%"),("wholesale-stationery","hero-stationery","Notebooks, pens, art sets","42%"),("wholesale-fashion-jewelry","hero-jewelry","Earrings, chains, hair clips","88%"),("wholesale-led-lighting","hero-led","Strips, bulbs, panels, solar","92%"),("wholesale-hardware-tools","hero-tools","Tool sets, drills, locks","72%"),("wholesale-clothing-textiles","hero-clothing","Blanks, socks, scarves","60%"),("wholesale-seasonal-decor","hero-seasonal","Christmas, Halloween, Ramadan","60%")],
+'e':[("ecommerce-smart-gadgets","hero-gadgets","Smartwatches, power banks","56%"),("ecommerce-beauty-products","hero-beauty","Press on nails, hair oil","20%"),("ecommerce-drinkware","hero-drinkware","Tumblers, bottles, blenders","88%"),("ecommerce-fitness-wellness","hero-fitness","Massage guns, yoga, recovery","24%"),("ecommerce-home-living","hero-homeliving","Candles, plants, lighting","90%"),("ecommerce-pet-supplies","hero-pet","Harnesses, beds, toys","30%"),("ecommerce-baby-products","hero-baby","Carriers, monitors, swings","96%"),("ecommerce-outdoor-camping","hero-outdoor","Sleeping bags, power stations","92%")]}
+def bars(b):
+    mx=max([v for _,v in b] or [1]); return '<div class="bars">'+''.join(f'<div>{e(n)}<span><i style="--w:{v/mx*100:.0f}%"></i>{v:,}</span></div>' for n,v in b)+'</div><p class="fine" style="margin-top:16px">Estimated monthly Google searches, from the 2026 trending products list published by Hostinger. Check demand in your own country before you order.</p>'
+def thumb(slot,alt):
+    # photos/cards/<slot>-card.webp: thumbnail copies without the orange lines
+    f=ROOT/'photos'/'cards'/f'{slot}-card.webp'
+    if not f.exists(): return photo(slot,alt,'',labels=False)
+    (D/'img').mkdir(exist_ok=True); shutil.copy(f,D/'img'/f.name)
+    return f'<figure class="ph"><img src="img/{f.name}" width="660" height="804" alt="{e(alt)}" loading="lazy"></figure>'
+def cards(m): return '<div class="dir">'+''.join(f'<a href="{s}.html" style="--op:{op}">{thumb(h,TITLES[s])}<span class="glass"><b>{TITLES[s]}</b><small>{t}</small></span></a>' for s,h,t,op in CATS[m.group(1)])+'</div>'
+TITLES={s:t for _,g in NAV for s,t in g}
+def related(m): return '<nav class="rel" aria-label="Related categories">'+''.join(f'<a href="{s}.html">{TITLES[s]}</a>' for s in m.get('related',[]))+'</nav>'
+pages=[]
+for p in sorted((SRC/'pages').glob('*.html')):
+    slug=p.stem; raw=p.read_text().replace("Northquay Sourcing",BRAND); fm,body=raw.split('\n---\n',1); m=json.loads(fm); url=f"{DOMAIN}/{'' if slug=='index' else slug+'.html'}"
+    CUR[0]=slug; body=re.sub(r'\{\{photo:(.+?)\}\}',ph,body); body=body.replace('{{items}}',items(m,slug) if m.get('items') else '').replace('{{related}}',related(m)); crumb=f'<nav class="crumb" aria-label="Breadcrumb">{CR(m)}</nav>'; body=body.replace('{{hero}}',hero(m['hero'],'' if slug=='index' else crumb) if m.get('hero') else ''); body=re.sub(r'\{\{cards:(.)\}\}',cards,body); body=body.replace('{{bars}}',bars(m.get('bars',[]))); body=body.replace('{{faq}}',faq(m.get('faq',[])))
+    body=re.sub(r'\{\{form:(.+?)\}\}',lambda x:form(*x.group(1).split('|')),body)
+    body=body.replace('{{crumb}}',f'<nav class="crumb" aria-label="Breadcrumb"><a href="index.html">Home</a> / {f"""<a href="{m['parent']}.html">{TITLES2[m['parent']]}</a> / """ if m.get("parent") else ""}{e(m.get("crumb",""))}</nav>').replace('{{BRAND}}',BRAND).replace('{{offices}}',offices()).replace('{{reach}}',reach()).replace('{{EMAIL}}',EMAIL)
+    org={"@type":"ProfessionalService","@id":DOMAIN+"/#org","name":BRAND,"url":DOMAIN+"/","description":"China sourcing agent for business importers worldwide.","areaServed":"Worldwide","telephone":"+"+WA,"email":EMAIL,"address":[{"@type":"PostalAddress","streetAddress":a,"addressLocality":l,"addressRegion":rg,"addressCountry":c} for c,_,a,l,rg in OFFICES],"contactPoint":{"@type":"ContactPoint","contactType":"sales","telephone":"+"+WA,"email":EMAIL}}
+    g=[org]
+    if slug=='index': g.append({"@type":"WebSite","name":BRAND,"url":DOMAIN+"/"})
+    elif m.get('crumb'): g.append({"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":i,"name":n,"item":u} for i,(n,u) in enumerate([("Home",DOMAIN+"/")]+([(TITLES2[m['parent']],f"{DOMAIN}/{m['parent']}.html")] if m.get('parent') else [])+[(m['crumb'],url)],1)]})
+    if m.get('service'): g.append({"@type":"Service","name":m['service'],"serviceType":"China product sourcing","description":m['desc'],"provider":{"@id":DOMAIN+"/#org"},"areaServed":"Worldwide","url":url})
+    if m.get('items'): g.append({"@type":"ItemList","name":"Popular products: "+m.get('crumb',''),"itemListElement":[{"@type":"ListItem","position":i,"name":x[0]} for i,x in enumerate(m['items'],1)]})
+    if m.get('faq'): g.append({"@type":"FAQPage","mainEntity":[{"@type":"Question","name":q,"acceptedAnswer":{"@type":"Answer","text":a}} for q,a in m['faq']]})
+    ld=json.dumps({"@context":"https://schema.org","@graph":g},ensure_ascii=False).replace('</','<\\/')
+    noidx=m.get('noindex')
+    head=f'''<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">{chr(60)+'base href='+chr(34)+urllib.parse.urlparse(DOMAIN).path+'/'+chr(34)+chr(62) if slug=='404' else ''}<title>{e(m['title'])}</title>
+{'<meta name="claude:search" content="Multi-page marketing website for a China sourcing agent serving business importers. Visitors browse by business type, complete equipment project or product, use planning tools such as a container calculator and prepare a quote request. ">' if slug=='index' else ''}
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="{e(m['desc'])}">
+{'<meta name="robots" content="noindex">' if noidx else f'<link rel="canonical" href="{url}">'}
+<meta property="og:type" content="website"><meta property="og:site_name" content="{e(BRAND)}"><meta property="og:title" content="{e(m['title'])}"><meta property="og:description" content="{e(m['desc'])}"><meta property="og:url" content="{url}">{ogimg(slug,m)}<meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="{m.get('theme','#000000')}">
+<link rel="icon" href="data:image/svg+xml,{e(LOGO.replace('<svg ','<svg xmlns=%27http://www.w3.org/2000/svg%27 ').replace('#','%23').replace(chr(34),chr(39)))}">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300..700&display=swap">
+<link rel="stylesheet" href="site.css"><script>document.documentElement.classList.add('js')</script>
+{'' if noidx else f'<script type="application/ld+json">{ld}</script>'}</head>
+<body class="{m.get('cls','')}">
+{nav(slug,m)}
+<main id="main">
+'''
+    scripts=''.join(re.findall(r'<script data-page>.*?</script>',body,re.S)); body=re.sub(r'<script data-page>.*?</script>','',body,flags=re.S)
+    (D/f'{slug}.html').write_text(head+body+f'\n</main>\n{foot(slug)}\n<script src="config.js"></script><script src="site.js"></script>\n{scripts.replace(" data-page","")}\n</body></html>\n')
+    if not noidx: pages.append(url)
+rows=''.join(f"""<tr><td>{k}.jpg</td><td>{e(v['alt'])}</td><td>{e(v['brand'])}</td><td>{'Landscape, 2000 px wide' if v['ar']!='1' else 'Square, 1200 px'}</td><td>{', '.join(f'<a href="{x}.html">{x}</a>' for x in v['pages'])}</td></tr>""" for k,v in sorted(SLOTS.items(),key=lambda x:(x[1]['ar']=='1',x[0])))
+big=sum(v['ar']!='1' for v in SLOTS.values())
+PL=(f"""<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Photo list</title><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><link rel="stylesheet" href="site.css"></head><body><main class="wrap" style="padding:56px 0"><p><a class="tl" href="index.html">Back to the site</a></p><h1 style="font-size:3rem;margin:18px 0">Photo list</h1><p>{len(SLOTS)} photos. Start with the {big} large ones at the top, since they carry each page. Save each file under the name shown, put it in the photos folder and run python3 build.py.</p><table class="stack" style="margin-top:32px"><thead><tr><th>File name</th><th>Subject</th><th>Demo brand</th><th>Size</th><th>Used on</th></tr></thead><tbody>{rows}</tbody></table></main><script src="config.js"></script></body></html>""")
+(D/'photo-list.html').write_text(PL) if D!=ROOT.parent else (ROOT/'photo-list.html').write_text(PL.replace('href="','href="../'))
+print(len(SLOTS),'photo slots,',big,'large')
+for f in('site.css','site.js','config.js'): shutil.copy(SRC/f,D/f)
+t=datetime.date.today().isoformat()
+(D/'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+''.join(f'<url><loc>{u}</loc><lastmod>{t}</lastmod></url>\n' for u in pages)+'</urlset>\n')
+(D/'robots.txt').write_text(f'User-agent: *\nAllow: /\nSitemap: {DOMAIN}/sitemap.xml\n')
+print(len(pages),'indexable pages')
+(D/'.nojekyll').write_text('')
+(D/'llms.txt').write_text(f"# {BRAND}\n\n> China sourcing agent for business importers worldwide: supplier checks, samples, production follow up, inspection and shipping.\n\nWhatsApp: {PHONE}\nEmail: {EMAIL}\n\n## Offices\n"+''.join(f"- {n}: {a}\n" for _,n,a,_,_ in OFFICES)+"\n## Pages\n"+''.join(f"- [{t}]({DOMAIN}/{x}.html)\n" for x,t in TITLES.items()))
