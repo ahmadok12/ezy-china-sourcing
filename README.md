@@ -18,7 +18,6 @@ python3 source/build.py
 - `source/photos/`: original photos. Replace a file under the same name, then rebuild. `source/photo-list.html` lists every name.
 
 - `source/photos/menu/`: small pictures for the main menu.
-- `source/photos/step-brief`, `step-shortlist`, `step-sample`, `step-production`, `step-inspection`, `step-shipping`: homepage stage photos. A stage shows its picture as soon as the file exists.
 - `source/src/enquiry.js`, `enquiry.css`: homepage enquiry bar and three step dialog.
 
 ## Quote forms
