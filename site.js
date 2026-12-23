@@ -1,11 +1,20 @@
 document.documentElement.classList.add('js');
 {
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
-const mega=$('.mega'),tg=$$('[data-mega]');
-const set=on=>{mega.classList.toggle('on',on);tg.forEach(b=>b.setAttribute('aria-expanded',on))};
-tg.forEach(b=>b.addEventListener('click',e=>{e.stopPropagation();set(!mega.classList.contains('on'))}));
-document.addEventListener('click',e=>{if(!mega.contains(e.target)||e.target.closest('a'))set(false)});
-document.addEventListener('keydown',e=>{if(e.key==='Escape')set(false)});
+/* Main menu. Wide screens: panels open on hover or click. Narrow screens: one list, panels open in place. */
+const bar=$('#mbar'),bg=$('.burger'),mb=$$('.mm'),wide=matchMedia('(min-width:1121px)'),fine=matchMedia('(hover:hover) and (pointer:fine)');let tm=0;
+const pics=()=>$$('.nav img[data-src]').forEach(i=>{i.src=i.dataset.src;i.removeAttribute('data-src')});
+const pan=b=>document.getElementById(b.getAttribute('aria-controls')),show=b=>{clearTimeout(tm);if(b)pics();mb.forEach(x=>{const on=x===b;x.setAttribute('aria-expanded',on);pan(x).classList.toggle('on',on)})};
+const list=on=>{bar.classList.toggle('on',on);bg.setAttribute('aria-expanded',on);if(!on)show()};
+const isOn=b=>b.getAttribute('aria-expanded')==='true';
+mb.forEach(b=>{let at=0;b.addEventListener('click',()=>{if(isOn(b)&&Date.now()-at<350)return;const on=isOn(b);show(on?null:b);if(!on&&!wide.matches)setTimeout(()=>b.scrollIntoView({block:'nearest'}),30)});
+  const li=b.parentElement;li.addEventListener('pointerenter',e=>{if(e.pointerType!=='mouse'||!wide.matches||!fine.matches)return;clearTimeout(tm);const any=mb.some(isOn);if(!isOn(b))tm=setTimeout(()=>{at=Date.now();show(b)},any?60:130)});
+  li.addEventListener('pointerleave',e=>{if(e.pointerType!=='mouse'||!wide.matches||!fine.matches)return;clearTimeout(tm);tm=setTimeout(()=>show(),240)})});
+bg.addEventListener('click',()=>{const on=!bar.classList.contains('on');list(on);if(on)pics()});
+document.addEventListener('click',e=>{if(!e.target.closest('.nav')||e.target.closest('.nav a'))list(false)});
+document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;const b=mb.find(isOn);if(b){show();b.focus()}else if(bar.classList.contains('on')){list(false);bg.focus()}});
+$('.nav').addEventListener('focusout',e=>{if(wide.matches&&e.relatedTarget&&!e.relatedTarget.closest('.nav'))show()});
+wide.addEventListener('change',()=>list(false));
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});
 $$('.rv').forEach(e=>io.observe(e));
 $$('.stack').forEach(t=>{const h=$$('thead th',t).map(x=>x.textContent);$$('tbody tr',t).forEach(r=>[...r.cells].forEach((c,i)=>{if(i&&h[i])c.dataset.l=h[i]}))});
