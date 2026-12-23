@@ -111,3 +111,5 @@ html.dlg{overflow:hidden}
 .hero .col>.eq{margin-bottom:0}
 @media(max-width:640px){.qd-x{border-radius:28px 28px 0 0}}
 @media(max-width:380px){.eq-r .eq-a span{display:none}}
+/* Between phone and wide desktop the text sits over the worker, so shade the left side */
+@media(min-width:901px) and (max-width:1340px){.hero.enq .stage::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(90deg,rgba(9,10,10,.9),rgba(9,10,10,.8) 30%,rgba(9,10,10,.45) 48%,transparent 66%)}}
