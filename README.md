@@ -19,7 +19,7 @@ python3 source/build.py
 - `source/arabic.py`, `source/arabic_products.py`: text of the Arabic pages. Keep its rates in step with `markets.py`.
 - `source/google-apps-script/Code.gs`: Google script for the visitor log, quote requests and email alerts. Set up steps are at the top of the file.
 - `source/src/track.js`: sends each visit to that script. Set `trackVisitors: false` in config.js to turn it off.
-- `source/static/`: fonts, favicon and logo, copied as they are.
+- `source/static/`: fonts, favicon and logo, copied as they are. `logo-on-dark.svg` is in the header and footer, `logo.svg` is for light backgrounds, `logo-512.png` is for Google.
 - `source/photos/`: original photos. Replace a file under the same name, then rebuild. `source/photo-list.html` lists every name.
 
 - `source/photos/menu/`: small pictures for the main menu.

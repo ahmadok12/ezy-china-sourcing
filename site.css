@@ -139,8 +139,10 @@ main{overflow-x:clip}
 @media(max-width:620px){.mg{grid-template-columns:1fr}.nav .brand{gap:8px;font-size:15px}.nav .btn{padding:0 14px;font-size:13px}}@media(max-width:360px){.nav .brand span{white-space:normal;line-height:1.1}}
 
 /* country pages, import guide, about */
-@font-face{font-family:Inter;font-style:normal;font-display:swap;font-weight:100 900;src:url(fonts/inter-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
-@font-face{font-family:Inter;font-style:normal;font-display:swap;font-weight:100 900;src:url(fonts/inter-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:Inter;font-style:normal;font-display:swap;font-weight:100 499;src:url(fonts/inter-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:Inter;font-style:normal;font-display:swap;font-weight:500 900;src:url(fonts/inter-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:Inter;font-style:normal;font-display:swap;font-weight:100 499;src:url(fonts/inter-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:Inter;font-style:normal;font-display:swap;font-weight:500 900;src:url(fonts/inter-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 .mk-top{background:#0C0D0E;color:#fff;--mut:#D4D4D8;--ink:#fff;padding:150px 0 clamp(56px,7vw,96px)}.mk-top+.lite{padding-top:clamp(56px,7vw,96px)!important}.mk-top h1{margin:18px 0 22px;max-width:16ch;font-size:clamp(2.4rem,5.4vw,4.6rem)}.mk-top .lead{max-width:64ch}.mk-top .fine{margin-top:18px}
 .mk-two{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.4fr);gap:36px 72px;align-items:start}.mk-two>h2,.mk-two>div>h2{font-size:clamp(1.8rem,3.2vw,2.7rem)}
 .mk-a{font-size:1.15rem;line-height:1.65;color:var(--ink);margin-bottom:26px}.mk-n{margin-top:24px;padding:20px 22px;border-radius:20px;background:rgba(244,123,32,.14);color:var(--ink)}
@@ -152,9 +154,9 @@ main{overflow-x:clip}
 .foot .fm{margin-top:36px;padding-top:28px;border-top:1px solid var(--line)}.foot .fm>div{display:flex;flex-wrap:wrap;gap:2px 22px}.foot .fm a{font-size:14px}
 @media(max-width:900px){.mk-two,.mk-calc .g{grid-template-columns:1fr}.mk-top{padding-top:120px}}@media(max-width:600px){.mk-ph{grid-template-columns:1fr 1fr}.mk-ph>:first-child{grid-column:1/-1}.mk-list{grid-template-columns:1fr 1fr;gap:8px}.mk-list a{padding:14px}.mk-steps li{padding-left:54px}}
 
-/* Arabic: same font name, so Arabic letters load only where they appear */
-@font-face{font-family:Inter;font-display:swap;font-weight:100 499;src:url(fonts/plex-arabic-400.woff2) format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFC}
-@font-face{font-family:Inter;font-display:swap;font-weight:500 900;src:url(fonts/plex-arabic-600.woff2) format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFC}
+/* Arabic: same font name, so Arabic letters load only where they appear. The weight ranges must match the Latin ones above, or browsers drop Inter for bold text. */
+@font-face{font-family:Inter;font-style:normal;font-display:swap;font-weight:100 499;src:url(fonts/plex-arabic-400.woff2) format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFC}
+@font-face{font-family:Inter;font-style:normal;font-display:swap;font-weight:500 900;src:url(fonts/plex-arabic-600.woff2) format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFC}
 .arl{font-family:system-ui,"Segoe UI",Tahoma,sans-serif!important}.mbar .arl{display:inline-flex;align-items:center;min-height:44px;padding:0 12px;color:#D4D4D8;text-decoration:none;font-size:15px;font-weight:500}.mbar .arl:hover{color:#fff}@media(min-width:1121px) and (max-width:1270px){.mbar .lg{display:none}}
 [lang=ar]{letter-spacing:0!important}[lang=ar] :is(*,*::before,*::after){letter-spacing:0!important}[lang=ar] body{line-height:1.8}[lang=ar] :is(h1,h2){line-height:1.35}[lang=ar] h3{line-height:1.5}[lang=ar] .hero h1{font-size:clamp(2.1rem,3.9vw,3.5rem)}[lang=ar] .mk-calc .t dd{line-height:1.3}
 .al{display:inline-flex;align-items:center;min-height:44px;padding:0 13px;color:#D4D4D8;text-decoration:none;font-weight:500;font-size:15px;border-radius:99px}.al:hover,.al[aria-current]{color:#fff;background:rgba(255,255,255,.08)}
@@ -167,3 +169,4 @@ main{overflow-x:clip}
 @media(max-width:600px){[dir=rtl] .nav{padding-right:16px}[dir=rtl] .mk-steps li{padding-right:54px}[dir=rtl] .stack td{padding:3px 0}}
 [dir=rtl] .skip{left:auto;right:-999px}[dir=rtl] .skip:focus{right:12px}
 .foot .f5{grid-template-columns:1.2fr repeat(4,1fr)}@media(max-width:900px){.foot .f5{grid-template-columns:1fr 1fr}}@media(max-width:520px){.foot .f5{grid-template-columns:1fr}}
+.brand img{height:42px;width:auto}.nav .brand{min-height:46px}.nav{padding-left:18px}[dir=rtl] .nav{padding-right:18px}.foot .brand img{height:52px}@media(max-width:620px){.brand img{height:38px}}
