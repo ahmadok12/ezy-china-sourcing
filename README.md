@@ -1,6 +1,6 @@
 # Ezy China Sourcing website
 
-Static site with 49 indexable pages, served by GitHub Pages from the root of this repository.
+Static site with 49 indexable pages, live at https://www.ezychinasourcing.online, served by Vercel from the root of this repository.
 
 The `.html`, `site.css`, `site.js`, `config.js`, `img/`, `sitemap.xml`, `robots.txt` and `llms.txt` files in the root are generated. Edit the files in `source/` and rebuild.
 
@@ -27,5 +27,5 @@ python3 source/build.py
 ## Quote forms
 The forms post to the Apps Script and show "Request sent" only when it answers `{"ok":true}`. Otherwise the visitor gets WhatsApp, email and copy buttons with the request filled in.
 
-## Moving to your own domain
-Change DOMAIN in `source/build.py`, rebuild, and set the custom domain under Settings > Pages.
+## Web address
+DOMAIN in `source/build.py` sets every canonical, sitemap and share address. If the site moves, change it, rebuild and push to `main`.

@@ -1,3 +1,3 @@
 User-agent: *
 Allow: /
-Sitemap: https://ahmadok12.github.io/ezy-china-sourcing/sitemap.xml
+Sitemap: https://www.ezychinasourcing.online/sitemap.xml

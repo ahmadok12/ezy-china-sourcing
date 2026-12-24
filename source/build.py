@@ -3,7 +3,7 @@
 import json,re,html,shutil,pathlib,datetime,hashlib,sys
 sys.path.insert(0,str(pathlib.Path(__file__).parent)); from markets import MARKETS,CHECKED,HUB
 BRAND="Ezy China Sourcing"; SHORT="Ezy China"          # working name: change here
-DOMAIN="https://ahmadok12.github.io/ezy-china-sourcing"    # change this if you move to your own domain, then rebuild
+DOMAIN="https://www.ezychinasourcing.online"    # the address visitors end on (the bare domain forwards to www). Change it here if the site moves, then rebuild
 PHONE="+92 303 9447337"; WA="923039447337"; EMAIL="ezychinasourcing@gmail.com"
 OFFICES=[("CN","Guangzhou office","Room 101, No. 288 Hedong Road, Liwan District, Guangzhou","Guangzhou","Guangdong"),
 ("CN","Yiwu office","Yijia Shandong Street, Choucheng Street, Yiwu City, Jinhua City, Zhejiang Province","Yiwu","Zhejiang"),
