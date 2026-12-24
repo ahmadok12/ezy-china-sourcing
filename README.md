@@ -1,12 +1,12 @@
 # Ezy China Sourcing website
 
-Static site with 36 indexable pages, served by GitHub Pages from the root of this repository.
+Static site with 49 indexable pages, served by GitHub Pages from the root of this repository.
 
 The `.html`, `site.css`, `site.js`, `config.js`, `img/`, `sitemap.xml`, `robots.txt` and `llms.txt` files in the root are generated. Edit the files in `source/` and rebuild.
 
 ## Rebuild
 ```
-pip install pillow
+pip install pillow   # needs Python 3.12 or newer
 python3 source/build.py
 ```
 
@@ -15,6 +15,10 @@ python3 source/build.py
 - `source/src/config.js`: WhatsApp, email and the Google Apps Script link that records quote requests.
 - `source/src/pages/*.html`: one file per page. The first line holds the title, description, top section, products and FAQ.
 - `source/src/site.css`, `source/src/site.js`: shared styles and scripts.
+- `source/markets.py`: the 10 country pages (duty, tax, documents, sailing times). Re-check the official links and change CHECKED when rates move.
+- `source/google-apps-script/Code.gs`: Google script for the visitor log, quote requests and email alerts. Set up steps are at the top of the file.
+- `source/src/track.js`: sends each visit to that script. Set `trackVisitors: false` in config.js to turn it off.
+- `source/static/`: fonts, favicon and logo, copied as they are.
 - `source/photos/`: original photos. Replace a file under the same name, then rebuild. `source/photo-list.html` lists every name.
 
 - `source/photos/menu/`: small pictures for the main menu.

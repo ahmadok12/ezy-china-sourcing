@@ -17,7 +17,7 @@ const sendEnquiry = async (form, files = []) => {
   const same = JSON.stringify([fields, files.map((f) => f.name + f.size)]);
   if (form.sentKey !== same) { form.sentKey = same; form.sentId = Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 12); }
   // A plain text body keeps this a simple request: Apps Script cannot answer a CORS preflight
-  const r = await fetch(window.SITE.endpoint, { method: 'POST', body: JSON.stringify({ id: form.sentId, trap, fields, images, page: location.origin + location.pathname }), signal: AbortSignal.timeout(90000) });
+  const r = await fetch(window.SITE.endpoint, { method: 'POST', body: JSON.stringify({ id: form.sentId, trap, fields, images, page: location.origin + location.pathname, visit: window.visitInfo?.() }), signal: AbortSignal.timeout(90000) });
   if (!r.ok || (await r.json()).ok !== true) throw new Error('not accepted');
 };
 // Home hero: enquiry bar, attachments, quote dialog and picture motion. No dependencies.

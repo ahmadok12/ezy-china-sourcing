@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Builds dist/ from src/. Run: python3 build.py   (no dependencies)"""
-import json,re,html,shutil,pathlib,datetime
+import json,re,html,shutil,pathlib,datetime,hashlib,sys
+sys.path.insert(0,str(pathlib.Path(__file__).parent)); from markets import MARKETS,CHECKED,HUB
 BRAND="Ezy China Sourcing"; SHORT="Ezy China"          # working name: change here
 DOMAIN="https://ahmadok12.github.io/ezy-china-sourcing"    # change this if you move to your own domain, then rebuild
 PHONE="+92 303 9447337"; WA="923039447337"; EMAIL="ezychinasourcing@gmail.com"
@@ -18,6 +19,7 @@ def links(items,cur): return ''.join(f'<a href="{s}.html"{" aria-current=page" i
 CATS={'p':[("hotel-furniture-supplies","site-hotel","Beds, casegoods, linen, bath","80%"),("cafe-bakery-equipment","site-cafe","Espresso, ovens, displays","80%"),("supermarket-retail-fixtures","site-retail","Shelving, chillers, checkouts","80%"),("salon-spa-equipment","site-salon","Chairs, wash units, beds","80%"),("office-furniture","site-office","Desks, chairs, pods","80%"),("indoor-playground-equipment","site-playground","Soft play, slides, trampolines","80%")],'w':[("wholesale-household-goods","hero-household","Storage, cleaning, bathroom","22%"),("wholesale-bags-luggage","hero-bags","Suitcases, backpacks, totes","72%"),("wholesale-stationery","hero-stationery","Notebooks, pens, art sets","42%"),("wholesale-fashion-jewelry","hero-jewelry","Earrings, chains, hair clips","88%"),("wholesale-led-lighting","hero-led","Strips, bulbs, panels, solar","92%"),("wholesale-hardware-tools","hero-tools","Tool sets, drills, locks","72%"),("wholesale-clothing-textiles","hero-clothing","Blanks, socks, scarves","60%"),("wholesale-seasonal-decor","hero-seasonal","Christmas, Halloween, Ramadan","60%")],
 'e':[("ecommerce-smart-gadgets","hero-gadgets","Smartwatches, power banks","56%"),("ecommerce-beauty-products","hero-beauty","Press on nails, hair oil","20%"),("ecommerce-drinkware","hero-drinkware","Tumblers, bottles, blenders","88%"),("ecommerce-fitness-wellness","hero-fitness","Massage guns, yoga, recovery","24%"),("ecommerce-home-living","hero-homeliving","Candles, plants, lighting","90%"),("ecommerce-pet-supplies","hero-pet","Harnesses, beds, toys","30%"),("ecommerce-baby-products","hero-baby","Carriers, monitors, swings","96%"),("ecommerce-outdoor-camping","hero-outdoor","Sleeping bags, power stations","92%")]}
 TITLES={s:t for _,g in NAV for s,t in g}
+MK=lambda k: f'china-sourcing-agent-{k}'
 MENU_IMG={**{s:h for k in 'wep' for s,h,_,_ in CATS[k]},'gym-equipment':'site-gym','commercial-kitchen-equipment':'site-kitchen','medical-supplies':'site-medical','prefab-container-homes':'hero-prefab','electronics':'hero-electronics','mobile-accessories':'hero-accessories','electronic-components':'hero-components','kitchenware':'hero-kitchenware','home-decor':'hero-decor','toys':'hero-toys'}
 MENU_TXT={**{s:t for k in 'wep' for s,_,t,_ in CATS[k]},'gym-equipment':'Racks, cardio, dumbbells, flooring','commercial-kitchen-equipment':'Cooking line, ovens, cold storage','medical-supplies':'Beds, monitors, disposables','prefab-container-homes':'Cabins, resorts, site offices','electronics':'Audio, wearables, smart home','mobile-accessories':'Cases, chargers, cables, stands','electronic-components':'Chips, connectors, PCB assembly','kitchenware':'Cookware, knives, tableware','home-decor':'Vases, mirrors, lamps, stools','toys':'Wooden, plush, building, RC'}
 def pic(n,w=144,h=144):
@@ -27,7 +29,7 @@ def feat(n,h,t,u,b): return f'<a class="mf" href="{u}">{pic("f-"+n,600,480)}<spa
 def mi(s,cur): return f'<a class="mt" href="{s}.html"{" aria-current=page" if s==cur else ""}>{pic(MENU_IMG[s])}<span><b>{MENU_LABEL.get(s,TITLES[s])}</b><small>{MENU_TXT[s]}</small></span></a>'
 MENU_LABEL={'gym-equipment':'Gyms','commercial-kitchen-equipment':'Commercial kitchens','medical-supplies':'Clinics and hospitals'}
 STAGES=[('Brief','You send a link, photo or list'),('Shortlist','Factories compared and checked'),('Sample','Reviewed, then sent to you'),('Production','Contract, deposit, progress photos'),('Inspection','Checked before you pay the balance'),('Shipping','Combined and sent with documents')]
-TOOLS=[('index.html#planner','Order date planner','Find your latest start date'),('wholesalers.html#load','Container calculator','See how full it gets'),('gym-equipment.html#plan','Gym planner','Equipment from floor size'),('supermarket-retail-fixtures.html#aisles','Store aisle planner','Shelving from floor size'),('office-furniture.html#people','Office planner','Desks and rooms by headcount'),('medical-supplies.html#docs','Medical document check','Papers your market asks for')]
+TOOLS=[('index.html#planner','Order date planner','Find your latest start date'),('wholesalers.html#load','Container calculator','See how full it gets'),('gym-equipment.html#plan','Gym planner','Equipment from floor size'),('supermarket-retail-fixtures.html#aisles','Store aisle planner','Shelving from floor size'),('office-furniture.html#people','Office planner','Desks and rooms by headcount'),('medical-supplies.html#docs','Medical document check','Papers your market asks for'),(HUB+'.html','Duty and rules by country','Tax, approval and sailing time'),('how-to-import-from-china.html','Import guide','Nine steps from idea to delivery')]
 def nav(cur,m={}):
     h='' if cur=='index' else 'index.html'; q='#quote' if cur not in('privacy','404') else 'request-a-quote.html'
     def grid(i,all_): return '<div class="mg">'+''.join(mi(s,cur) for s,_ in NAV[i][1] if s!=all_)+'</div>'
@@ -45,7 +47,7 @@ def gmap(a): return 'https://www.google.com/maps/search/?api=1&query='+urllib.pa
 def offices(_=None): return '<ul class="ofl">'+''.join(f'<li><i class="ofcc {c.lower()}" aria-hidden="true">{c}</i><div><h3>{n}</h3><p>{e(a)}</p><a href="{e(gmap(a))}" target="_blank" rel="noopener">View on Google Maps<span class="vh">, {n}</span></a></div></li>' for c,n,a,_,_ in OFFICES)+'</ul>'
 def reach(_=None): return f'<div class="rch"><a href="https://wa.me/{WA}" target="_blank" rel="noopener"><b>WhatsApp</b>{PHONE}</a><a href="tel:+{WA}"><b>Call</b>{PHONE}</a><a href="mailto:{EMAIL}"><b>Email</b>{EMAIL}</a></div>'
 def foot(cur):
-    return f'''<footer class="foot"><div class="wrap"><div class="g"><div><a class="brand" href="index.html" style="display:flex">{LOGO}{BRAND}</a><p style="margin-top:14px;max-width:34ch">China sourcing agent for wholesalers, ecommerce sellers and complete equipment projects.</p></div>{''.join(f'<div><p class="lab">{t}</p>{links(i,cur)}</div>' for t,i in NAV)}</div><div class="fo"><div><p class="lab">Contact</p><a href="https://wa.me/{WA}" target="_blank" rel="noopener">WhatsApp {PHONE}</a><a href="mailto:{EMAIL}">{EMAIL}</a></div>{''.join(f'<div><p class="lab">{n}</p><a href="{e(gmap(a))}" target="_blank" rel="noopener">{e(a)}</a></div>' for _,n,a,_,_ in OFFICES)}</div><div class="b"><span>© {datetime.date.today().year} {BRAND}</span><span><a href="request-a-quote.html">Request a quote</a> &nbsp; <a href="privacy.html">Privacy</a></span></div></div></footer>'''
+    return f'''<footer class="foot"><div class="wrap"><div class="g"><div><a class="brand" href="index.html" style="display:flex">{LOGO}{BRAND}</a><p style="margin-top:14px;max-width:34ch">China sourcing agent for wholesalers, ecommerce sellers and complete equipment projects.</p></div>{''.join(f'<div><p class="lab">{t}</p>{links(i,cur)}</div>' for t,i in NAV)}</div><div class="fo"><div><p class="lab">Contact</p><a href="https://wa.me/{WA}" target="_blank" rel="noopener">WhatsApp {PHONE}</a><a href="mailto:{EMAIL}">{EMAIL}</a></div>{''.join(f'<div><p class="lab">{n}</p><a href="{e(gmap(a))}" target="_blank" rel="noopener">{e(a)}</a></div>' for _,n,a,_,_ in OFFICES)}</div><div class="fm"><p class="lab">Import guides by country</p><div>{''.join(f'<a href="{MK(k)}.html"{" aria-current=page" if MK(k)==cur else ""}>China to {v["short"]}</a>' for k,v in MARKETS.items())}<a href="{HUB}.html">All countries</a></div></div><div class="b"><span>© {datetime.date.today().year} {BRAND}</span><span><a href="about.html">About us</a> &nbsp; <a href="how-to-import-from-china.html">How to import from China</a> &nbsp; <a href="request-a-quote.html">Request a quote</a> &nbsp; <a href="privacy.html">Privacy</a></span></div></div></footer>'''
 def form(topic,ph,btn='Get my quote'):
     return f'''<form class="q" data-topic="{e(topic)}" novalidate><label>What do you want to source?<textarea id="need" name="need" placeholder="{e(ph)}" required></textarea></label>
 <label class="hf">Name<input id="name" name="name" autocomplete="name" required></label><label class="hf">Email or WhatsApp<input id="contact" name="contact" autocomplete="email" required></label>
@@ -117,10 +119,18 @@ def items(m,slug):
         n,b,t=x[:3]; vol=x[3] if len(x)>3 else ''
         out+=f'<li>{photo(f"{slug}-{i}",n,b)}<div class="tx"><span class="bd">{e(b)}</span><h3>{e(n)}</h3><p>{e(t)}</p>{f"<span class=vol>{e(vol)}</span>" if vol else ""}</div></li>'
     return f'<ol class="items">{out}</ol><p class="fine demo">Brand names are demo labels that show where your own brand would go.</p>'
+OGD={}
 def ogimg(slug,m):
-    h=m.get('heroslot') or (m.get('hero') or {}).get('slot'); h=SWAP[h] if h in SWAP and (D/'img'/f'{SWAP[h]}.webp').exists() else h; return f'<meta property="og:image" content="{DOMAIN}/img/{h}.webp">' if h and (D/'img'/f'{h}.webp').exists() else ''
+    """Share picture: a 1200 x 630 JPG cut from the page's top photo. WhatsApp and LinkedIn read JPG more reliably than WebP."""
+    h=m.get('heroslot') or (m.get('hero') or {}).get('slot') or 'hero-home'; h=SWAP[h] if h in SWAP and srcs(SWAP[h]) else h
+    if h not in OGD:
+        from PIL import Image,ImageOps
+        (D/'img'/'og').mkdir(parents=True,exist_ok=True)
+        ImageOps.fit(ImageOps.exif_transpose(Image.open(next((ROOT/'photos').glob(h+'.*')))).convert('RGB'),(1200,630)).save(D/'img'/'og'/f'{h}.jpg',quality=80,optimize=True,progressive=True); OGD[h]=f'{DOMAIN}/img/og/{h}.jpg'
+    alt=e((m.get('hero') or {}).get('alt') or m['title']); u=OGD[h]
+    return f'<meta property="og:image" content="{u}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="{alt}"><meta name="twitter:image" content="{u}">'
 def CR(m): return '<a href="index.html">Home</a> / '+(f"""<a href="{m['parent']}.html">{TITLES2[m['parent']]}</a> / """ if m.get('parent') else '')+e(m.get('crumb',''))
-TITLES2={'wholesalers':'Wholesalers','ecommerce-sellers':'Ecommerce sellers'}
+TITLES2={'wholesalers':'Wholesalers','ecommerce-sellers':'Ecommerce sellers',HUB:'Countries we ship to'}
 def srcs(slot):
     f=next((x for x in (ROOT/'photos').glob(slot+'.*')),None); return bool(f)
 def stage(slot,alt,brand,tags,cls,eager=True): return photo(slot,alt,brand,'1.78',cls,eager).replace('50vw','100vw')
@@ -147,17 +157,51 @@ def step(m):
     n,alt=m.group(1).split('|')
     return f'<div class="sp">{photo(n,alt,"","1.5")}</div>' if any((ROOT/'photos').glob(n+'.*')) else ''
 def related(m): return '<nav class="rel" aria-label="Related categories">'+''.join(f'<a href="{s}.html">{TITLES[s]}</a>' for s in m.get('related',[]))+'</nav>'
-pages=[]
-for p in sorted((SRC/'pages').glob('*.html')):
-    slug=p.stem; raw=p.read_text().replace("Northquay Sourcing",BRAND); fm,body=raw.split('\n---\n',1); m=json.loads(fm); url=f"{DOMAIN}/{'' if slug=='index' else slug+'.html'}"
-    CUR[0]=slug; body=re.sub(r'\{\{photo:(.+?)\}\}',ph,body); body=re.sub(r'\{\{step:(.+?)\}\}',step,body); body=body.replace('{{items}}',items(m,slug) if m.get('items') else '').replace('{{related}}',related(m)); crumb=f'<nav class="crumb" aria-label="Breadcrumb">{CR(m)}</nav>'; body=body.replace('{{hero}}',hero(m['hero'],m['hero'].get('pre','') if slug=='index' else crumb) if m.get('hero') else ''); body=re.sub(r'\{\{cards:(.)\}\}',cards,body); body=body.replace('{{bars}}',bars(m.get('bars',[]))); body=body.replace('{{faq}}',faq(m.get('faq',[])))
+def markets(_=None): return '<nav class="mk-list" aria-label="Import guides by country">'+''.join(f'<a href="{MK(k)}.html"><b>{e(v["name"])}</b><span>{e(v["row"][1])}</span></a>' for k,v in MARKETS.items() if MK(k)!=CUR[0])+'</nav>'
+def markettable(_=None): return '<table class="stack"><thead><tr><th>Country</th><th>Customs duty</th><th>Import tax</th><th>Product approval</th><th>Trade agreement with China</th><th>Sea freight, port to port</th></tr></thead><tbody>'+''.join(f'<tr><td><a href="{MK(k)}.html">{e(v["name"])}</a></td>'+''.join(f'<td>{e(x)}</td>' for x in v['row'])+f'<td>{e(v["ports"][0][1])}, {e(v["ports"][0][0])}</td></tr>' for k,v in MARKETS.items())+'</tbody></table>'
+def tbl(head,rows): return '<table class="stack"><thead><tr>'+''.join(f'<th>{e(h)}</th>' for h in head)+'</tr></thead><tbody>'+''.join('<tr>'+''.join(f'<td>{e(c)}</td>' for c in r)+'</tr>' for r in rows)+'</tbody></table>'
+def calc(v):
+    c=v['calc']; vat=f'<label>{"Country of import"}<select id="lcv">'+''.join(f'<option value="{r}">{n}, {r}%</option>' for n,r in c['vats'])+'</select></label>' if c.get('vats') else ''
+    us='<label>Section 301 list<select id="lcs"><option value="25">Lists 1 to 3, 25%</option><option value="7.5">List 4A, 7.5%</option><option value="0">Not on a list</option></select></label>' if c.get('us') else ''
+    return f"""<section class="mk-calc pad" id="cost"><div class="wrap"><h2>Work out your landed cost</h2><p class="lead" style="margin-top:16px">A quick estimate for {e(v['the'])}. Put in the duty rate for your own tariff code.</p><div class="g" id="lc" data-c='{json.dumps({k:x for k,x in c.items() if k!='vats'},ensure_ascii=False)}' data-n="{e(v['name'])}"><div class="f"><label>Value of goods, {e(c['cur'].strip())}<input id="lcg" type="number" min="0" inputmode="decimal" value="10000"></label><label>Freight and insurance, {e(c['cur'].strip())}<input id="lcf" type="number" min="0" inputmode="decimal" value="1800"></label><label>{'Normal duty' if us else 'Customs duty'} rate, %<input id="lcr" type="number" min="0" step=".1" inputmode="decimal" value="{c['rate']}"></label>{us}{vat}</div><div class="o" aria-live="polite"><dl id="lcd"></dl><button class="btn" type="button" id="lcb">Get a real quote</button></div></div><p class="fine" style="margin-top:20px">Estimate only. It leaves out broker and port fees, anti-dumping duty and other product specific charges.</p></div></section>"""
+def market(k,v):
+    """Front matter and body of one country page."""
+    like=json.loads((SRC/'pages'/f"{v['like']}.html").read_text().split('\n---\n',1)[0]); h={x:y for x,y in like['hero'].items() if x not in('extra','cta2')}
+    h.update(kw=f"China sourcing agent for {v['short']}"+(' importers' if k in('usa','uk','uae') else '') if k!='pakistan' else 'China sourcing agent in Pakistan',h1=v['h1'],lead=v['lead'],cta=[['#quote','Get a quote'],['#cost','Work out the cost']],panel=v['panel'])
+    m=dict(title=v['title'],desc=v['desc'],crumb=v['name'],parent=HUB,service=f"China product sourcing and shipping to {v['the']}",area=v['name'],hero=h,faq=v['faq'],related=v['related'],cls=like.get('cls',''),theme=like.get('theme','#000000'),market=k)
+    steps=''.join(f'<li><h3>{e(a)}</h3><p>{e(t)}</p></li>' for a,t in v['steps'])
+    body=f"""{{{{hero}}}}
+<section class="lite pad"><div class="wrap mk-two"><div><h2>{e(v['q'])}</h2></div><div><p class="mk-a">{e(v['a'])}</p>{tbl(['Charge','How it works'],v['costs'])}<p class="mk-n">{e(v['note'])}</p></div></div></section>
+{calc(v)}
+<section class="pad" style="background:#fff;--bg:#fff;--ink:#18181B;--mut:#52525B;--line:rgba(24,24,27,.14);color:#18181B"><div class="wrap mk-two"><h2>Before you order for {e(v['the'])}</h2><ol class="mk-steps">{steps}</ol></div></section>
+<section class="lite pad"><div class="wrap"><h2>How long does shipping from China to {e(v['the'])} take?</h2><p class="lead" style="margin:16px 0 28px">Sailing time only. Add production, collection, customs clearance and the last truck.</p>{tbl(['Arriving at','Time','Good to know'],v['ports'])}</div></section>
+<section class="pad" style="background:#fff;--bg:#fff;--ink:#18181B;--mut:#52525B;--line:rgba(24,24,27,.14);color:#18181B"><div class="wrap"><h2 style="margin-bottom:26px">Popular starting points</h2>{{{{related}}}}<p style="margin-top:28px">Or browse everything <a class="tl" href="wholesalers.html">for wholesalers</a>, <a class="tl" href="ecommerce-sellers.html">for ecommerce sellers</a> and <a class="tl" href="index.html#projects">for complete projects</a>.</p></div></section>
+<section class="lite pad" id="quote"><div class="wrap ask"><div><h2>Tell us what should arrive in {e(v['the'])}</h2><div style="margin-top:32px">{{{{faq}}}}</div></div>{{{{form:Shipping to {v['name']}|Product, quantity, delivery city. A link or photo is enough.}}}}</div></section>
+<section class="lite" style="padding:0 0 clamp(56px,7vw,90px)"><div class="wrap"><h2 style="font-size:1.3rem;margin-bottom:12px">Check the rules at the source</h2><ul class="mk-src">{''.join(f'<li><a class="tl" href="{e(u)}" target="_blank" rel="noopener">{e(t)}</a></li>' for t,u in v['links'])}</ul><p class="fine" style="margin-top:14px">Rates and rules on this page were checked on {CHECKED}. They can change without notice. This is general information, so confirm your product with a licensed customs broker.</p><h2 style="font-size:1.3rem;margin:44px 0 16px">Importing somewhere else?</h2>{{{{markets}}}}</div></section>
+<script data-page src="landed.js"></script>"""
+    return MK(k),m,body
+LM=ROOT/'lastmod.json'; MOD=json.loads(LM.read_text()) if LM.exists() else {}; TODAY=datetime.date.today().isoformat()
+def modified(slug,text):
+    """A page's date moves only when its own text changes, so the sitemap dates stay true."""
+    h=hashlib.sha1(text.encode()).hexdigest()[:12]
+    if MOD.get(slug,[''])[0]!=h: MOD[slug]=[h,TODAY]
+    return MOD[slug][1]
+def load():
+    for p in sorted((SRC/'pages').glob('*.html')):
+        fm,body=p.read_text().replace("Northquay Sourcing",BRAND).split('\n---\n',1); yield p.stem,json.loads(fm),body
+    for k,v in MARKETS.items(): yield market(k,v)
+pages=[]; DESC={}
+for slug,m,body in load():
+    mod=modified(slug,json.dumps(m,sort_keys=True)+body); DESC[slug]=(m['title'],m['desc']); url=f"{DOMAIN}/{'' if slug=='index' else slug+'.html'}"
+    CUR[0]=slug; body=body.replace('{{markets}}',markets()).replace('{{markettable}}',markettable()).replace('{{CHECKED}}',CHECKED); body=re.sub(r'\{\{photo:(.+?)\}\}',ph,body); body=re.sub(r'\{\{step:(.+?)\}\}',step,body); body=body.replace('{{items}}',items(m,slug) if m.get('items') else '').replace('{{related}}',related(m)); crumb=f'<nav class="crumb" aria-label="Breadcrumb">{CR(m)}</nav>'; body=body.replace('{{hero}}',hero(m['hero'],m['hero'].get('pre','') if slug=='index' else crumb) if m.get('hero') else ''); body=re.sub(r'\{\{cards:(.)\}\}',cards,body); body=body.replace('{{bars}}',bars(m.get('bars',[]))); body=body.replace('{{faq}}',faq(m.get('faq',[])))
     body=re.sub(r'\{\{form:(.+?)\}\}',lambda x:form(*x.group(1).split('|')),body)
     body=body.replace('{{crumb}}',f'<nav class="crumb" aria-label="Breadcrumb"><a href="index.html">Home</a> / {f"""<a href="{m['parent']}.html">{TITLES2[m['parent']]}</a> / """ if m.get("parent") else ""}{e(m.get("crumb",""))}</nav>').replace('{{BRAND}}',BRAND).replace('{{offices}}',offices()).replace('{{reach}}',reach()).replace('{{EMAIL}}',EMAIL)
-    org={"@type":"ProfessionalService","@id":DOMAIN+"/#org","name":BRAND,"url":DOMAIN+"/","description":"China sourcing agent for business importers worldwide.","areaServed":"Worldwide","telephone":"+"+WA,"email":EMAIL,"address":[{"@type":"PostalAddress","streetAddress":a,"addressLocality":l,"addressRegion":rg,"addressCountry":c} for c,_,a,l,rg in OFFICES],"contactPoint":{"@type":"ContactPoint","contactType":"sales","telephone":"+"+WA,"email":EMAIL}}
-    g=[org]
-    if slug=='index': g.append({"@type":"WebSite","name":BRAND,"url":DOMAIN+"/"})
-    elif m.get('crumb'): g.append({"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":i,"name":n,"item":u} for i,(n,u) in enumerate([("Home",DOMAIN+"/")]+([(TITLES2[m['parent']],f"{DOMAIN}/{m['parent']}.html")] if m.get('parent') else [])+[(m['crumb'],url)],1)]})
-    if m.get('service'): g.append({"@type":"Service","name":m['service'],"serviceType":"China product sourcing","description":m['desc'],"provider":{"@id":DOMAIN+"/#org"},"areaServed":"Worldwide","url":url})
+    org={"@type":["Organization","ProfessionalService"],"@id":DOMAIN+"/#org","name":BRAND,"alternateName":"Ezy China","url":DOMAIN+"/","logo":{"@type":"ImageObject","url":DOMAIN+"/logo-512.png","width":512,"height":512},"image":DOMAIN+"/img/og/hero-home.jpg","description":"China sourcing agent for business importers worldwide: factory checks, samples, production follow up, inspection and shipping.","slogan":"Source from China with one team on the ground","areaServed":[{"@type":"Place","name":"Worldwide"}]+[{"@type":"Place" if k=='europe' else "Country","name":v['name']} for k,v in MARKETS.items()],"knowsAbout":["China product sourcing","Factory audits","Quality inspection","Private label manufacturing","Freight consolidation","Import customs documents"],"telephone":"+"+WA,"email":EMAIL,"address":[{"@type":"PostalAddress","streetAddress":a,"addressLocality":l,"addressRegion":rg,"addressCountry":c} for c,_,a,l,rg in OFFICES],"contactPoint":{"@type":"ContactPoint","contactType":"sales","telephone":"+"+WA,"email":EMAIL,"url":DOMAIN+"/request-a-quote.html"}}
+    page={"@type":["WebPage",m['type']] if m.get('type')=='AboutPage' else "WebPage","@id":url+"#page","url":url,"name":m['title'],"description":m['desc'],"inLanguage":"en","dateModified":mod,"isPartOf":{"@id":DOMAIN+"/#site"},"publisher":{"@id":DOMAIN+"/#org"}}
+    g=[org,{"@type":"WebSite","@id":DOMAIN+"/#site","name":BRAND,"url":DOMAIN+"/","inLanguage":"en","publisher":{"@id":DOMAIN+"/#org"}},page]
+    if slug!='index' and m.get('crumb'): page["breadcrumb"]={"@id":url+"#crumb"}; g.append({"@type":"BreadcrumbList","@id":url+"#crumb","itemListElement":[{"@type":"ListItem","position":i,"name":n,"item":u} for i,(n,u) in enumerate([("Home",DOMAIN+"/")]+([(TITLES2[m['parent']],f"{DOMAIN}/{m['parent']}.html")] if m.get('parent') else [])+[(m['crumb'],url)],1)]})
+    if m.get('service'): page["mainEntity"]={"@id":url+"#service"}; g.append({"@type":"Service","@id":url+"#service","name":m['service'],"serviceType":"China product sourcing","description":m['desc'],"provider":{"@id":DOMAIN+"/#org"},"areaServed":m.get('area','Worldwide'),"url":url})
+    if m.get('type')=='Article': g.append({"@type":"Article","headline":m['title'],"description":m['desc'],"image":DOMAIN+"/img/og/hero-home.jpg","datePublished":m.get('published',mod),"dateModified":mod,"author":{"@id":DOMAIN+"/#org"},"publisher":{"@id":DOMAIN+"/#org"},"mainEntityOfPage":{"@id":url+"#page"},"inLanguage":"en"})
     if m.get('items'): g.append({"@type":"ItemList","name":"Popular products: "+m.get('crumb',''),"itemListElement":[{"@type":"ListItem","position":i,"name":x[0]} for i,x in enumerate(m['items'],1)]})
     if m.get('faq'): g.append({"@type":"FAQPage","mainEntity":[{"@type":"Question","name":q,"acceptedAnswer":{"@type":"Answer","text":a}} for q,a in m['faq']]})
     ld=json.dumps({"@context":"https://schema.org","@graph":g},ensure_ascii=False).replace('</','<\\/')
@@ -166,10 +210,10 @@ for p in sorted((SRC/'pages').glob('*.html')):
 <html lang="en"><head><meta charset="utf-8">{chr(60)+'base href='+chr(34)+urllib.parse.urlparse(DOMAIN).path+'/'+chr(34)+chr(62) if slug=='404' else ''}<title>{e(m['title'])}</title>
 {'<meta name="claude:search" content="Multi-page marketing website for a China sourcing agent serving business importers. Visitors browse by business type, complete equipment project or product, use planning tools such as a container calculator and prepare a quote request. ">' if slug=='index' else ''}
 <meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="{e(m['desc'])}">
-{'<meta name="robots" content="noindex">' if noidx else f'<link rel="canonical" href="{url}">'}
-<meta property="og:type" content="website"><meta property="og:site_name" content="{e(BRAND)}"><meta property="og:title" content="{e(m['title'])}"><meta property="og:description" content="{e(m['desc'])}"><meta property="og:url" content="{url}">{ogimg(slug,m)}<meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="{m.get('theme','#000000')}">
-<link rel="icon" href="data:image/svg+xml,{e(LOGO.replace('<svg ','<svg xmlns=%27http://www.w3.org/2000/svg%27 ').replace('#','%23').replace(chr(34),chr(39)))}">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300..700&display=swap">
+{'<meta name="robots" content="noindex">' if noidx else f'<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1"><link rel="canonical" href="{url}">'}
+<meta property="og:type" content="website"><meta property="og:locale" content="en_GB"><meta property="og:site_name" content="{e(BRAND)}"><meta property="og:title" content="{e(m['title'])}"><meta property="og:description" content="{e(m['desc'])}"><meta property="og:url" content="{url}">{ogimg(slug,m)}<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="{e(m['title'])}"><meta name="twitter:description" content="{e(m['desc'])}"><meta name="theme-color" content="{m.get('theme','#000000')}">
+<link rel="icon" href="favicon.ico" sizes="48x48"><link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preload" href="fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="site.css"><script>document.documentElement.classList.add('js')</script>
 {'' if noidx else f'<script type="application/ld+json">{ld}</script>'}</head>
 <body class="{m.get('cls','')}">
@@ -177,17 +221,18 @@ for p in sorted((SRC/'pages').glob('*.html')):
 <main id="main">
 '''
     scripts=''.join(re.findall(r'<script data-page[^>]*>.*?</script>',body,re.S)); body=re.sub(r'<script data-page[^>]*>.*?</script>','',body,flags=re.S)
-    (D/f'{slug}.html').write_text(head+body+f'\n</main>\n{foot(slug)}\n<script src="config.js"></script><script src="site.js"></script>\n{scripts.replace(" data-page","")}\n</body></html>\n')
-    if not noidx: pages.append(url)
+    (D/f'{slug}.html').write_text(head+body+f'\n</main>\n{foot(slug)}\n<script src="config.js"></script><script src="track.js"></script><script src="site.js"></script>\n{scripts.replace(" data-page","")}\n</body></html>\n')
+    if not noidx: pages.append((url,mod,list(dict.fromkeys(re.findall(r'<img src="(img/[^"]+)"',body)))))
 rows=''.join(f"""<tr><td>{k}.jpg</td><td>{e(v['alt'])}</td><td>{e(v['brand'])}</td><td>{'Landscape, 2000 px wide' if v['ar']!='1' else 'Square, 1200 px'}</td><td>{', '.join(f'<a href="{x}.html">{x}</a>' for x in v['pages'])}</td></tr>""" for k,v in sorted(SLOTS.items(),key=lambda x:(x[1]['ar']=='1',x[0])))
 big=sum(v['ar']!='1' for v in SLOTS.values())
 PL=(f"""<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Photo list</title><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><link rel="stylesheet" href="site.css"></head><body><main class="wrap" style="padding:56px 0"><p><a class="tl" href="index.html">Back to the site</a></p><h1 style="font-size:3rem;margin:18px 0">Photo list</h1><p>{len(SLOTS)} photos. Start with the {big} large ones at the top, since they carry each page. Save each file under the name shown, put it in the photos folder and run python3 build.py.</p><table class="stack" style="margin-top:32px"><thead><tr><th>File name</th><th>Subject</th><th>Demo brand</th><th>Size</th><th>Used on</th></tr></thead><tbody>{rows}</tbody></table></main><script src="config.js"></script></body></html>""")
 (D/'photo-list.html').write_text(PL) if D!=ROOT.parent else (ROOT/'photo-list.html').write_text(PL.replace('href="','href="../'))
 print(len(SLOTS),'photo slots,',big,'large')
-for f in('site.css','site.js','config.js','enquiry.css','enquiry.js'): shutil.copy(SRC/f,D/f)
-t=datetime.date.today().isoformat()
-(D/'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+''.join(f'<url><loc>{u}</loc><lastmod>{t}</lastmod></url>\n' for u in pages)+'</urlset>\n')
+for f in('site.css','site.js','config.js','enquiry.css','enquiry.js','track.js','landed.js'): shutil.copy(SRC/f,D/f)
+shutil.copytree(ROOT/'static',D,dirs_exist_ok=True); LM.write_text(json.dumps(MOD,indent=0,sort_keys=True))
+(D/'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n'+''.join(f'<url><loc>{u}</loc><lastmod>{t}</lastmod>'+''.join(f'<image:image><image:loc>{DOMAIN}/{x}</image:loc></image:image>' for x in im)+'</url>\n' for u,t,im in sorted(pages))+'</urlset>\n')
 (D/'robots.txt').write_text(f'User-agent: *\nAllow: /\nSitemap: {DOMAIN}/sitemap.xml\n')
 print(len(pages),'indexable pages')
 (D/'.nojekyll').write_text('')
-(D/'llms.txt').write_text(f"# {BRAND}\n\n> China sourcing agent for business importers worldwide: supplier checks, samples, production follow up, inspection and shipping.\n\nWhatsApp: {PHONE}\nEmail: {EMAIL}\n\n## Offices\n"+''.join(f"- {n}: {a}\n" for _,n,a,_,_ in OFFICES)+"\n## Pages\n"+''.join(f"- [{t}]({DOMAIN}/{x}.html)\n" for x,t in TITLES.items()))
+def ll(s): return f"- [{DESC[s][0]}]({DOMAIN}/{'' if s=='index' else s+'.html'}): {DESC[s][1]}\n"
+(D/'llms.txt').write_text(f"# {BRAND}\n\n> China sourcing agent for business importers worldwide: supplier checks, samples, production follow up, inspection and shipping. Offices in Guangzhou, Yiwu and Lahore.\n\nWhatsApp: {PHONE}\nEmail: {EMAIL}\nQuote form: {DOMAIN}/request-a-quote.html\n\n## Offices\n"+''.join(f"- {n}: {a}\n" for _,n,a,_,_ in OFFICES)+"\n## Start here\n"+''.join(ll(s) for s in('index','about','how-to-import-from-china',HUB))+f"\n## Import duty, tax and approval by country (checked {CHECKED})\n"+''.join(f"- [China to {v['name']}]({DOMAIN}/{MK(k)}.html): {v['a']}\n" for k,v in MARKETS.items())+''.join(f"\n## {h}\n"+''.join(ll(s) for s,_ in g) for h,g in NAV))
