@@ -1,6 +1,6 @@
 # Ezy China Sourcing website
 
-Static site with 49 indexable pages, live at https://www.ezychinasourcing.online, served by Vercel from the root of this repository.
+Static site with 53 indexable pages (4 in Arabic, in `ar/`), live at https://www.ezychinasourcing.online, served by Vercel from the root of this repository.
 
 The `.html`, `site.css`, `site.js`, `config.js`, `img/`, `sitemap.xml`, `robots.txt` and `llms.txt` files in the root are generated. Edit the files in `source/` and rebuild.
 
@@ -16,6 +16,7 @@ python3 source/build.py
 - `source/src/pages/*.html`: one file per page. The first line holds the title, description, top section, products and FAQ.
 - `source/src/site.css`, `source/src/site.js`: shared styles and scripts.
 - `source/markets.py`: the 10 country pages (duty, tax, documents, sailing times). Re-check the official links and change CHECKED when rates move.
+- `source/arabic.py`: text of the Arabic pages. Keep its rates in step with `markets.py`.
 - `source/google-apps-script/Code.gs`: Google script for the visitor log, quote requests and email alerts. Set up steps are at the top of the file.
 - `source/src/track.js`: sends each visit to that script. Set `trackVisitors: false` in config.js to turn it off.
 - `source/static/`: fonts, favicon and logo, copied as they are.

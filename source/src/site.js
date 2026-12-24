@@ -1,5 +1,7 @@
 document.documentElement.classList.add('js');
 {
+/* Arabic pages share this file: t(english, arabic) */
+const AR=document.documentElement.lang==='ar',t=(en,ar)=>AR?ar:en;
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
 /* Main menu. Wide screens: panels open on hover or click. Narrow screens: one list, panels open in place. */
 const bar=$('#mbar'),bg=$('.burger'),mb=$$('.mm'),wide=matchMedia('(min-width:1121px)'),fine=matchMedia('(hover:hover) and (pointer:fine)');let tm=0;
@@ -17,7 +19,7 @@ $('.nav').addEventListener('focusout',e=>{if(wide.matches&&e.relatedTarget&&!e.r
 wide.addEventListener('change',()=>list(false));
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});
 $$('.rv').forEach(e=>io.observe(e));
-$$('.stack').forEach(t=>{const h=$$('thead th',t).map(x=>x.textContent);$$('tbody tr',t).forEach(r=>[...r.cells].forEach((c,i)=>{if(i&&h[i])c.dataset.l=h[i]}))});
+$$('.stack').forEach(T=>{const h=$$('thead th',T).map(x=>x.textContent);$$('tbody tr',T).forEach(r=>[...r.cells].forEach((c,i)=>{if(i&&h[i])c.dataset.l=h[i]}))});
 
 /* Photo labels: sit at the end of each orange line and move aside for text, panels and edges. */
 const hit=(a,b)=>a[0]<b[2]&&a[2]>b[0]&&a[1]<b[3]&&a[3]>b[1];
@@ -40,31 +42,31 @@ $$('form.q').forEach(f=>f.addEventListener('submit',async e=>{
   e.preventDefault();$$('.err',f).forEach(x=>x.remove());
   let bad=null;const fail=(n,m)=>{const i=f.elements[n],s=document.createElement('span');s.className='err';s.id=n+'-err';s.textContent=m;i.closest('label').append(s);i.setAttribute('aria-invalid','true');i.setAttribute('aria-describedby',s.id);bad=bad||i};
   $$('[aria-invalid]',f).forEach(i=>i.removeAttribute('aria-invalid'));
-  const v=n=>f.elements[n].value.trim();
-  if(!v('need'))fail('need','Tell us what you want to source.');
-  if(!v('name'))fail('name','Add your name.');
-  const c=v('contact');if(!/^\S+@\S+\.\S{2,}$/.test(c)&&c.replace(/\D/g,'').length<8)fail('contact','Add a valid email or a WhatsApp number with country code.');
-  if(!v('dest'))fail('dest','Add the destination country so we can quote freight.');
+  const v=n=>f.elements[n].value.trim().replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d));
+  if(!v('need'))fail('need',t('Tell us what you want to source.','اكتب ما تريد توريده.'));
+  if(!v('name'))fail('name',t('Add your name.','أضف اسمك.'));
+  const c=v('contact');if(!/^\S+@\S+\.\S{2,}$/.test(c)&&c.replace(/\D/g,'').length<8)fail('contact',t('Add a valid email or a WhatsApp number with country code.','أضف بريداً إلكترونياً صحيحاً أو رقم واتساب مع رمز الدولة.'));
+  if(!v('dest'))fail('dest',t('Add the destination country so we can quote freight.','أضف بلد الوصول لنحسب تكلفة الشحن.'));
   if(bad){bad.focus();return}
   const S=window.SITE||{},data={topic:f.dataset.topic,need:v('need'),name:v('name'),contact:c,destination:v('dest'),volume:v('vol')};
-  const msg=`Sourcing request: ${data.topic}\n\n${data.need}\n\nQuantity or budget: ${data.volume||'not stated'}\nDestination: ${data.destination}\nName: ${data.name}\nContact: ${data.contact}`;
+  const msg=t(`Sourcing request: ${data.topic}\n\n${data.need}\n\nQuantity or budget: ${data.volume||'not stated'}\nDestination: ${data.destination}\nName: ${data.name}\nContact: ${data.contact}`,`طلب توريد: ${data.topic}\n\n${data.need}\n\nالكمية أو الميزانية: ${data.volume||'غير محددة'}\nالوجهة: ${data.destination}\nالاسم: ${data.name}\nالتواصل: ${data.contact}`);
   const out=document.createElement('div');out.className='sent';out.tabIndex=-1;out.setAttribute('role','status');
   const h=document.createElement('h3'),p=document.createElement('p'),pre=document.createElement('pre'),row=document.createElement('div');row.className='row';pre.textContent=msg;
   let done=false;
-  if(S.endpoint){const b=$('.btn',f);b.disabled=true;b.textContent='Sending';try{
+  if(S.endpoint){const b=$('.btn',f);b.disabled=true;b.textContent=t('Sending','جارٍ الإرسال');try{
     /* Plain text body: Apps Script cannot answer a CORS preflight. The same id goes with a retry, so it is recorded once. */
     const mail=/@/.test(c),fields={name:data.name,email:mail?c:(S.noEmail||''),company:'',destination:data.destination,product:`[${data.topic}] ${data.need}`,quantity:data.volume,phone:mail?'':c},same=JSON.stringify(fields);
     if(f.sk!==same){f.sk=same;f.si=Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,12)}
     const r=await fetch(S.endpoint,{method:'POST',body:JSON.stringify({id:f.si,trap:'',fields,images:[],page:location.origin+location.pathname,visit:window.visitInfo?.()}),signal:AbortSignal.timeout(30000)});done=r.ok&&(await r.json()).ok===true}catch{}b.disabled=false;b.textContent=b.dataset.t}
-  h.textContent=done?'Request sent':'Your request is ready';
-  p.textContent=done?'We have your details and will reply to the contact you gave.':'Send it with one of the options below. Nothing has been sent yet.';
+  h.textContent=done?t('Request sent','تم إرسال الطلب'):t('Your request is ready','طلبك جاهز');
+  p.textContent=done?t('We have your details and will reply to the contact you gave.','وصلتنا بياناتك وسنرد على وسيلة التواصل التي كتبتها.'):t('Send it with one of the options below. Nothing has been sent yet.','أرسله بإحدى الطرق أدناه. لم يُرسل أي شيء بعد.');
   if(!done){
     const link=(t,u,g)=>{const a=document.createElement('a');a.className='btn'+(g?' ghost':'');a.href=u;a.textContent=t;row.append(a)};
-    if(S.whatsapp)link('Send on WhatsApp',`https://wa.me/${S.whatsapp}?text=${encodeURIComponent(msg)}`);
-    if(S.email)link('Send by email',`mailto:${S.email}?subject=${encodeURIComponent('Sourcing request: '+data.topic)}&body=${encodeURIComponent(msg)}`,1);
-    const cp=document.createElement('button');cp.type='button';cp.className='btn ghost';cp.textContent='Copy request';cp.onclick=()=>navigator.clipboard.writeText(msg).then(()=>cp.textContent='Copied',()=>cp.textContent='Select the text above to copy');row.append(cp);
+    if(S.whatsapp)link(t('Send on WhatsApp','أرسل عبر واتساب'),`https://wa.me/${S.whatsapp}?text=${encodeURIComponent(msg)}`);
+    if(S.email)link(t('Send by email','أرسل بالبريد'),`mailto:${S.email}?subject=${encodeURIComponent('Sourcing request: '+data.topic)}&body=${encodeURIComponent(msg)}`,1);
+    const cp=document.createElement('button');cp.type='button';cp.className='btn ghost';cp.textContent=t('Copy request','انسخ الطلب');cp.onclick=()=>navigator.clipboard.writeText(msg).then(()=>cp.textContent=t('Copied','تم النسخ'),()=>cp.textContent=t('Select the text above to copy','حدد النص أعلاه لنسخه'));row.append(cp);
   }
-  const ed=document.createElement('button');ed.type='button';ed.className='btn ghost';ed.textContent='Edit request';ed.onclick=()=>{out.remove();f.hidden=false;f.style.display=''};row.append(ed);
+  const ed=document.createElement('button');ed.type='button';ed.className='btn ghost';ed.textContent=t('Edit request','عدّل الطلب');ed.onclick=()=>{out.remove();f.hidden=false;f.style.display=''};row.append(ed);
   out.append(h,p,pre,row);f.style.display='none';f.after(out);out.focus();
 }));
 }

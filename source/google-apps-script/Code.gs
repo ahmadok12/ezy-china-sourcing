@@ -99,8 +99,13 @@ function saveEnquiry_(data) {
   var q = {
     id: data.id, city: visit.city || 'Unknown', country: visit.country || 'Unknown', name: f.name, email: email, phone: phone, company: f.company,
     product: product, link: f.product_url, quantity: f.quantity, price: f.target_price, branding: f.branding,
-    toCountry: f.destination_country || f.destination, toCity: f.destination_city, shipping: f.shipping_method, needed: f.needed_by, notes: f.notes, page: data.page
+    toCountry: f.destination_country || f.destination, toCity: f.destination_city, shipping: f.shipping_method, needed: f.needed_by, notes: String(f.notes || ''), page: data.page
   };
+  // Requests written in Arabic script get an English copy in the notes and in the email
+  var text = [q.product, q.notes].filter(String).join('\n');
+  if (/[\u0600-\u06FF]/.test(text)) {
+    try { q.notes = [q.notes, 'In English: ' + LanguageApp.translate(text.slice(0, 4000), '', 'en')].filter(String).join('\n\n'); } catch (err) { console.warn(err.message); }
+  }
   var c = column_(ENQUIRIES);
   var saved = locked_(function () {
     var ss = book_(), sheet = tab_(ss, ENQUIRIES);

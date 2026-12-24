@@ -6,7 +6,7 @@
   window.visitInfo = () => undefined;
   if (off) return;
   const store = { get() { try { return JSON.parse(sessionStorage.getItem(KEY)); } catch { return null; } }, set(v) { try { sessionStorage.setItem(KEY, JSON.stringify(v)); } catch {} } };
-  const has = (re) => re.test(UA), page = location.pathname.split('/').pop().replace(/\.html$/, '') || 'home', q = new URLSearchParams(location.search);
+  const has = (re) => re.test(UA), page = location.pathname.slice(1).replace(/\.html$/, '').replace(/(^|\/)(index)?$/, '$1home'), q = new URLSearchParams(location.search);
   const source = () => {
     let h = ''; try { h = new URL(document.referrer).hostname.replace(/^www\./, ''); } catch {}
     return q.get('utm_source') || (q.has('gclid') ? 'google ads' : q.has('fbclid') ? 'facebook' : h && h !== location.hostname ? h : 'Direct');
