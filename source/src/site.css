@@ -166,3 +166,4 @@ main{overflow-x:clip}
 @media(max-width:900px){[dir=rtl] .pn.rw li{border-right:0}[dir=rtl] .hero.r .col{width:100%}}
 @media(max-width:600px){[dir=rtl] .nav{padding-right:16px}[dir=rtl] .mk-steps li{padding-right:54px}[dir=rtl] .stack td{padding:3px 0}}
 [dir=rtl] .skip{left:auto;right:-999px}[dir=rtl] .skip:focus{right:12px}
+.foot .f5{grid-template-columns:1.2fr repeat(4,1fr)}@media(max-width:900px){.foot .f5{grid-template-columns:1fr 1fr}}@media(max-width:520px){.foot .f5{grid-template-columns:1fr}}

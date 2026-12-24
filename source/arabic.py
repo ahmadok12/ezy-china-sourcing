@@ -1,7 +1,7 @@
 """Arabic pages, written to ar/. When a rate changes in markets.py, change it here too."""
 CHECKED = "24 ديسمبر 2026"
 OFFICES = ["مكتب قوانغتشو", "مكتب ييوو", "مكتب لاهور"]
-NAV = [("./", "الرئيسية"), ("china-sourcing-agent-uae.html", "الإمارات"), ("china-sourcing-agent-saudi-arabia.html", "السعودية"), ("./#process", "كيف نعمل"), ("./#offices", "مكاتبنا")]
+NAV = [("./", "الرئيسية"), ("china-sourcing-agent-uae.html", "الإمارات"), ("china-sourcing-agent-saudi-arabia.html", "السعودية"), ("./#projects", "المشاريع"), ("./#process", "كيف نعمل"), ("./#offices", "مكاتبنا")]
 # Photo labels, in the order of LABELS / LINES in build.py
 LB = {"hero-home": ["فحص الختم", "عدّ الكراتين", "تحميل حسب الخطة"],
       "site-hotel": ["خزانة ملابس", "ثلاجة صغيرة", "عربة تنظيف", "سرير مزدوج", "مكتب وكرسي"],
@@ -10,7 +10,7 @@ CARDS = [("hotel-furniture-supplies", "site-hotel", "الفنادق وغرف ا�
          ("cafe-bakery-equipment", "site-cafe", "المقاهي والمخابز", "ماكينات قهوة وأفران وواجهات عرض"), ("supermarket-retail-fixtures", "site-retail", "السوبرماركت والمتاجر", "أرفف وثلاجات ونقاط دفع"),
          ("salon-spa-equipment", "site-salon", "الصالونات والسبا", "كراسي ووحدات غسيل وأسرّة علاج"), ("gym-equipment", "site-gym", "الصالات الرياضية", "أجهزة وأوزان وأرضيات"),
          ("office-furniture", "site-office", "المكاتب", "مكاتب وكراسي وغرف اجتماعات"), ("medical-supplies", "site-medical", "العيادات والمستشفيات", "أسرّة وأجهزة ومستهلكات")]
-CATS = {"wholesalers": "كل فئات الجملة", "ecommerce-sellers": "كل فئات التجارة الإلكترونية", "electronics": "الإلكترونيات", "mobile-accessories": "إكسسوارات الجوال", "kitchenware": "أدوات المطبخ", "home-decor": "ديكور المنزل", "wholesale-led-lighting": "إضاءة LED", "wholesale-hardware-tools": "العِدد والأدوات", "wholesale-bags-luggage": "الحقائب", "wholesale-clothing-textiles": "الملابس والمنسوجات", "toys": "الألعاب", "ecommerce-beauty-products": "منتجات التجميل", "prefab-container-homes": "بيوت الحاويات الجاهزة", "salon-spa-equipment": "الصالونات والسبا", "hotel-furniture-supplies": "الفنادق", "commercial-kitchen-equipment": "المطابخ التجارية", "supermarket-retail-fixtures": "السوبرماركت والمتاجر", "medical-supplies": "المستلزمات الطبية", "office-furniture": "أثاث المكاتب"}
+CATS = {"wholesalers": "كل فئات الجملة", "ecommerce-sellers": "كل فئات التجارة الإلكترونية", "electronics": "الإلكترونيات", "mobile-accessories": "إكسسوارات الجوال", "kitchenware": "أدوات المطبخ", "home-decor": "ديكور المنزل", "cafe-bakery-equipment": "المقاهي والمخابز", "wholesale-led-lighting": "إضاءة LED", "wholesale-hardware-tools": "العِدد والأدوات", "wholesale-bags-luggage": "الحقائب", "wholesale-clothing-textiles": "الملابس والمنسوجات", "toys": "الألعاب", "ecommerce-beauty-products": "منتجات التجميل", "prefab-container-homes": "بيوت الحاويات الجاهزة", "salon-spa-equipment": "الصالونات والسبا", "hotel-furniture-supplies": "الفنادق", "commercial-kitchen-equipment": "المطابخ التجارية", "supermarket-retail-fixtures": "السوبرماركت والمتاجر", "medical-supplies": "المستلزمات الطبية", "office-furniture": "أثاث المكاتب"}
 
 HOME = dict(
   title="وكيل توريد من الصين للشركات | Ezy China Sourcing",
