@@ -46,14 +46,18 @@
 
 <style>
 .proj{--bg:#0A0B0C}.proj .hd{padding:clamp(72px,10vw,136px) 0 48px;display:flex;justify-content:space-between;align-items:end;gap:32px;flex-wrap:wrap}.proj .hd h2{max-width:14ch}
-.stk{position:sticky;top:88px;margin-bottom:28px;min-height:min(640px,78vh);display:flex;border-radius:40px;overflow:hidden;box-shadow:0 -20px 60px rgba(0,0,0,.4);isolation:isolate}.stk .ph{z-index:-1}.stk .ph img{object-position:80% 50%}.stk>.glass{margin:clamp(16px,2.6vw,36px);padding:clamp(22px,3vw,40px);width:min(430px,100%);align-self:flex-end;border-radius:28px}.stk h3{font-size:clamp(1.9rem,3.3vw,2.9rem);letter-spacing:-.05em;line-height:1.05}.stk p{margin:14px 0 22px;color:#ECECEE}.stk .btn{background:#F47B20;color:#1B0C02}.stk:nth-of-type(2) .glass{align-self:flex-start}
+.stk{position:sticky;top:88px;margin-bottom:28px;min-height:min(640px,78vh);display:flex;border-radius:40px;overflow:hidden;box-shadow:0 -14px 32px rgba(0,0,0,.38);isolation:isolate}.stk .ph{z-index:-1}.stk .ph img{object-position:80% 50%}.stk>.glass{margin:clamp(16px,2.6vw,36px);padding:clamp(22px,3vw,40px);width:min(430px,100%);align-self:flex-end;border-radius:28px}.stk h3{font-size:clamp(1.9rem,3.3vw,2.9rem);letter-spacing:-.05em;line-height:1.05}.stk p{margin:14px 0 22px;color:#ECECEE}.stk .btn{background:#F47B20;color:#1B0C02}.stk:nth-of-type(2) .glass{align-self:flex-start}
+/* Live blur is redrawn on every scroll frame, so this section uses plain tints instead */
+.proj .glass{-webkit-backdrop-filter:none;backdrop-filter:none}.stk>.glass{background:rgba(17,19,20,.74)}.stk .lb.glass{background:rgba(24,26,27,.72)}.proj .dir .glass{background:rgba(20,22,23,.76)}
+.stk .sh{position:absolute;inset:0;z-index:3;background:#050607;opacity:0;pointer-events:none;will-change:opacity}
+@media(min-width:901px){.stk{will-change:transform}.deck>.stk:last-child{margin-bottom:0}}
 @media(max-width:900px){.stk{position:relative;top:0;border-radius:28px;min-height:560px}.stk>.glass{align-self:flex-end!important}}
 </style>
-<section class="proj grain" id="projects"><div class="wrap"><div class="hd"><h2 class="rv">Opening something? Source the whole site</h2><p class="rv" style="max-width:40ch">One equipment list, one inspection and one delivery plan instead of thirty suppliers and thirty invoices.</p></div>
-<article class="stk">{{photo:hero-gym|Commercial power rack|Ironleaf|1.78|full}}<div class="glass"><h3>Complete gym</h3><p>Racks, plates, cardio, benches and flooring matched in one colour and one container plan.</p><a class="btn" href="gym-equipment.html">Plan my gym</a></div></article>
+<section class="proj" id="projects"><div class="wrap"><div class="hd"><h2 class="rv">Opening something? Source the whole site</h2><p class="rv" style="max-width:40ch">One equipment list, one inspection and one delivery plan instead of thirty suppliers and thirty invoices.</p></div>
+<div class="deck" id="deck"><article class="stk">{{photo:hero-gym|Commercial power rack|Ironleaf|1.78|full}}<div class="glass"><h3>Complete gym</h3><p>Racks, plates, cardio, benches and flooring matched in one colour and one container plan.</p><a class="btn" href="gym-equipment.html">Plan my gym</a></div></article>
 <article class="stk">{{photo:hero-kitchen|Commercial range and copper pans|Forge & Flue|1.78|full}}<div class="glass"><h3>Complete commercial kitchen</h3><p>Cooking line, cold storage, extraction and prep, matched to your gas, voltage and local certificates.</p><a class="btn" href="commercial-kitchen-equipment.html">Plan my kitchen</a></div></article>
 <article class="stk">{{photo:hero-medical|Hospital bed in a clinic|Clarimed|1.78|full}}<div class="glass"><h3>Complete medical supplies</h3><p>Clinic furniture, disposables and devices, with the paperwork checked before the price.</p><a class="btn" href="medical-supplies.html">See the documents you need</a></div></article>
-<article class="stk">{{photo:hero-prefab|Container home at dusk|Modura|1.78|full}}<div class="glass"><h3>Prefab container homes</h3><p>Single units, resorts and site camps, engineered for your climate and packed for your port.</p><a class="btn" href="prefab-container-homes.html">Configure a unit</a></div></article>
+<article class="stk">{{photo:hero-prefab|Container home at dusk|Modura|1.78|full}}<div class="glass"><h3>Prefab container homes</h3><p>Single units, resorts and site camps, engineered for your climate and packed for your port.</p><a class="btn" href="prefab-container-homes.html">Configure a unit</a></div></article></div>
 <div style="padding:44px 0 22px"><h3 style="font-size:clamp(1.6rem,3vw,2.3rem);letter-spacing:-.05em">More complete sites</h3></div><div class="d3w">{{cards:p}}</div><div style="height:80px"></div></div></section>
 
 <style>
@@ -103,6 +107,13 @@
 <section class="pad" id="quote" style="overflow:hidden"><div class="wrap ask"><div><h2>Tell us what you want to land</h2><p class="lead">A product link is enough to start. For projects, send the room size or equipment list.</p></div>{{form:General enquiry|Product, quantity, target price, links. Or the project you are opening.}}</div>
 <div class="wrap faqgrid" style="margin-top:clamp(72px,10vw,136px)"><h2 style="font-size:2.2rem">Questions importers ask first</h2>{{faq}}</div></section>
 <script data-page>
+/* Project cards: dark while arriving, full colour on screen, dark again as the next card covers them.
+   The browser does the scrolling itself. This only sets one opacity per card, and only while the cards are near the screen. */
+if(!matchMedia('(prefers-reduced-motion:reduce)').matches){const deck=document.getElementById('deck'),C=[...deck.children],S=C.map(c=>{const s=document.createElement('span');s.className='sh';c.append(s);return s}),MAX=.78,PIN=88,cl=x=>Math.min(1,Math.max(0,x)),ease=x=>x*x*(3-2*x),was=[];let near=false,busy=false;
+const draw=()=>{busy=false;const H=innerHeight,B=C.map(c=>c.getBoundingClientRect()),pinned=getComputedStyle(C[0]).position==='sticky';
+B.forEach((b,i)=>{const inn=cl(((b.top-PIN)/(H-PIN)-.25)/.6),nx=pinned&&B[i+1],out=nx?cl((.8-(nx.top-PIN)/b.height)/.65):cl(((PIN-b.top)/b.height-(pinned?.2:.5))/(pinned?.6:.4)),v=(ease(Math.max(inn,out))*MAX).toFixed(3);if(v!==was[i]){was[i]=v;S[i].style.opacity=v}})};
+const ask=()=>{if(near&&!busy){busy=true;requestAnimationFrame(draw)}};
+new IntersectionObserver(([e])=>{near=e.isIntersecting;ask()},{rootMargin:'30% 0px'}).observe(deck);addEventListener('scroll',ask,{passive:true});addEventListener('resize',ask);draw()}
 {const im=[...document.querySelectorAll('#show .ph')],as=[...document.querySelectorAll('#plist a')],s=document.getElementById('show');
 const on=a=>{as.forEach(x=>x.classList.toggle('on',x===a));im.forEach((x,i)=>x.classList.toggle('on',i==a.dataset.i));s.style.background=a.dataset.c};
 as.forEach(a=>{a.addEventListener('mouseenter',()=>on(a));a.addEventListener('focus',()=>on(a))});

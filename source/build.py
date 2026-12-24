@@ -106,7 +106,7 @@ def photo(slot,alt,brand='',ar='1',cls='',eager=False,labels=True):
             im=ImageOps.exif_transpose(Image.open(src)).convert('RGB'); im.thumbnail((1800,1800)); w,h=im.size; im.save(out/name,quality=84); ss=f' width="{w}" height="{h}"'
             if w>900: im.thumbnail((800,800)); im.save(out/f'{slot}-s.webp',quality=80); ss=f' srcset="img/{slot}-s.webp 800w, img/{name} {w}w" sizes="(max-width:900px) 100vw, 50vw"'+ss
         except ImportError: name=slot+src.suffix.lower(); shutil.copy(src,out/name); ss=''
-        inner=f'<img src="img/{name}"{ss} alt="{e(alt)}" {"fetchpriority=high" if eager else "loading=lazy"}>'
+        inner=f'<img src="img/{name}"{ss} alt="{e(alt)}" {"fetchpriority=high" if eager else "loading=lazy decoding=async"}>'
         LB=[(q[4],q[5],q[6],q[7]) for q in LINES.get(slot,[])] or LABELS.get(slot)
         if labels and LB:
             sa=(w/h) if w else 1.777
