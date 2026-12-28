@@ -30,6 +30,7 @@ python3 source/build.py
 - `source/src/film.js`: the live 3D scene, drawn with three.js. Camera shots and light are lists at the top of the file. Its text is in `source/src/pages/index.html`.
 - `source/static/vendor/`: three.js 0.170.0, served from this site.
 - `source/static/journey.webp`, `journey-phone.webp`: the still picture shown while it loads, or when 3D cannot run. Take new ones if the first scene changes.
+- `source/src/categories.js`: the category row. GSAP and ScrollTrigger 3.13.0 (in `source/static/vendor/`) pin it and move it from right to left on wide screens; phones swipe it.
 - The homepage cost calculator (`homecost` in `source/build.py`) uses the rates in `source/markets.py`, the same as the country pages.
 
 ## Quote forms
