@@ -1,5 +1,5 @@
 /* Homepage hero: one container from Yiwu to Karachi, drawn live with three.js (vendor/). Scrolling moves it.
-   If 3D cannot run, or the visitor saves data, the still picture stays and the section is one screen tall. */
+   journey.js runs the text and the scrolling, shows still pictures first, and loads this file. */
 import * as THREE from 'three';
 import { RoundedBoxGeometry } from './vendor/RoundedBoxGeometry.js';
 import { mergeGeometries } from './vendor/BufferGeometryUtils.js';
@@ -10,7 +10,6 @@ const lerp = (a, b, t) => a + (b - a) * t;
 const range = (v, a, b) => clamp((v - a) / (b - a));
 const smooth = (t) => t * t * (3 - 2 * t);
 const ss = (v, a, b) => smooth(range(v, a, b));
-const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const V = (x, y, z) => new THREE.Vector3(x, y, z);
 const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
 let seed = 7;
@@ -112,7 +111,8 @@ THREE.ShaderChunk.fog_fragment = `#ifdef USE_FOG
 #endif`; // fogNear carries the mist density
 
 /* ---------------------------------------------------------------- the film */
-async function makeFilm(canvas) {
+export async function makeFilm(canvas, where = () => 0) {
+  const pause = () => new Promise((r) => setTimeout(r)); // hand the page back to the visitor between pieces of work
   await Promise.race([Promise.all([document.fonts.load('800 80px Inter'), document.fonts.load('600 40px Inter')]), new Promise((r) => setTimeout(r, 2500))]);
   const gl = new THREE.WebGLRenderer({ canvas, antialias: false, powerPreference: 'high-performance' });
   gl.toneMapping = THREE.NoToneMapping;
@@ -205,6 +205,7 @@ async function makeFilm(canvas) {
     const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2)); g.computeVertexNormals(); return g;
   };
 
+  await pause();
   /* ---- our container */
   const L = 12.19, H = 2.9, W = 2.44, ours = new THREE.Group(); scene.add(ours);
   {
@@ -236,6 +237,7 @@ async function makeFilm(canvas) {
     for (const z of [-.7, 0, .7]) box(pallet, 1.2, .1, .1, wood, 0, .05, z); for (let i = 0; i < 5; i++) box(pallet, .16, .03, 1.7, wood, -.5 + i * .25, .115, 0);
   }
 
+  await pause();
   /* ---- wheels, trailer, tractors */
   const tyre = new THREE.CylinderGeometry(.52, .52, .34, 28), hub = new THREE.CylinderGeometry(.3, .3, .36, 20), nut = new THREE.CylinderGeometry(.11, .16, .42, 10);
   for (const g of [tyre, hub, nut]) g.rotateX(Math.PI / 2);
@@ -287,6 +289,7 @@ async function makeFilm(canvas) {
   }
   const forks = new THREE.Group(); lift.add(forks); for (const z of [-.3, .3]) box(forks, 1.2, .06, .12, steel, .15, 0, z); box(forks, .08, .5, 1, steel, -.42, .2, 0);
 
+  await pause();
   /* ---- cranes */
   const ropes = [], cranes = [[X1, '#38536e'], [X2, '#4d625f']].map(([x, col]) => {
     const g = new THREE.Group(), m = M(col, { roughness: .55, metalness: .2 }), cab = M('#eef0ee'); g.position.x = x; scene.add(g);
@@ -301,6 +304,7 @@ async function makeFilm(canvas) {
     return { g, x, trolley, sp, rp, lamps };
   });
 
+  await pause();
   /* ---- the ship */
   const ship = new THREE.Group(); ship.position.z = Z_SLOT - 1.35 - 11.7; scene.add(ship);
   const STACK = ['#3e5a6d', '#2f5148', '#8b8e90', '#6e3029', '#2b3f63', '#a9a294', '#4d5a60', '#7a4a3a'];
@@ -319,11 +323,13 @@ async function makeFilm(canvas) {
   }
   const SLOT_X = 24; // our bay on deck: x = -46 + 5 * 14
 
+  await pause();
   /* ---- land */
   const land = (x0, x1, z0, z1, y, mat) => { const g = new THREE.PlaneGeometry(x1 - x0, z1 - z0); g.rotateX(-Math.PI / 2); const m = add(scene, g, mat, (x0 + x1) / 2, y, (z0 + z1) / 2, false); return m; };
   const tile = (t, w, d, s) => { const c = t.clone(); c.wrapS = c.wrapT = THREE.RepeatWrapping; c.repeat.set(w / s, d / s); c.needsUpdate = true; return c; };
   const ground = (s, w, d, size, bump = 1) => M('#fff', { map: tile(s.map, w, d, size), roughnessMap: tile(s.rough, w, d, size * 1.7), bumpMap: tile(grit, w, d, size * .45), bumpScale: bump, roughness: 1 });
   const concrete = surface('#a9a59b', ['rgba(60,55,48,.10)', 'rgba(255,250,240,.10)', 'rgba(90,80,70,.07)'], 7, 1), asphalt = surface('#4b4c4f', ['rgba(0,0,0,.18)', 'rgba(255,255,255,.07)', 'rgba(20,20,22,.12)'], 4), field = surface('#7f8f56', ['rgba(60,80,30,.22)', 'rgba(190,190,110,.12)', 'rgba(40,60,25,.18)']), dust = surface('#bda27a', ['rgba(120,90,55,.16)', 'rgba(255,235,195,.14)', 'rgba(90,65,40,.10)']);
+  await pause();
   land(-260, 236, -420, 420, -.06, ground(field, 496, 840, 22, 3));
   land(860, 1500, -420, 420, -.06, ground(dust, 640, 840, 26, 3));
   for (const [a, b] of [[236, 345], [768, 860]]) { land(a, b, -20.5, 260, -.06, ground(concrete, b - a, 280, 18)); box(scene, b - a, 9, 1.4, M('#7e7a72', { bumpMap: tile(grit, 90, 9, 6), bumpScale: 3 }), (a + b) / 2, -4.55, -20.6, false); for (let x = a + 6; x < b; x += 12) box(scene, 1.6, 2, .8, dark, x, -1.6, -21.6, false); for (let x = a + 5; x < b; x += 20) { add(scene, new THREE.CylinderGeometry(.35, .45, .8, 12), M('#d9a520'), x, .4, -19.6); } const e = box(scene, b - a, .3, .5, M('#e2b63a'), (a + b) / 2, .1, -20.2); }
@@ -337,8 +343,9 @@ async function makeFilm(canvas) {
   const hills = (x0, x1, amp, near, col) => { const g = new THREE.PlaneGeometry(x1 - x0, 840, 130, 130); g.rotateX(-Math.PI / 2); const a = g.attributes.position, cx = (x0 + x1) / 2; for (let i = 0; i < a.count; i++) { const x = a.getX(i) + cx, z = a.getZ(i), far = range(Math.abs(z), near, near + 150), edge = ss(x, x0, x0 + 70) * (1 - ss(x, x1 - 70, x1)); a.setY(i, -1.5 + smooth(far) * edge * amp * (1 + .55 * noise(x, z))); } g.computeVertexNormals(); add(scene, g, M(col, { roughness: 1 }), cx, 0, 0, false); };
   hills(-260, 244, 40, 92, '#5f7a4a'); hills(870, 1500, 17, 150, '#a98f6c');
 
+  await pause();
   /* trees, tea rows, lamp posts */
-  const leaf = mergeGeometries([[0, 0, 0, 1.5], [.9, -.5, .4, 1.05], [-.8, -.4, -.5, 1.1], [.1, .9, -.2, 1]].map(([x, y, z, r]) => new THREE.IcosahedronGeometry(r, 3).translate(x, y, z)));
+  const leaf = mergeGeometries([[0, 0, 0, 1.5], [.9, -.5, .4, 1.05], [-.8, -.4, -.5, 1.1], [.1, .9, -.2, 1]].map(([x, y, z, r]) => new THREE.IcosahedronGeometry(r, matchMedia('(max-width:860px)').matches ? 1 : 2).translate(x, y, z)));
   { const a = leaf.attributes.position, q = V(0, 0, 0); for (let i = 0; i < a.count; i++) { q.fromBufferAttribute(a, i); const n = Math.sin(q.x * 7.1 + q.y * 3.3) * Math.sin(q.y * 6.3 + q.z * 4.7) * Math.sin(q.z * 7.7 + q.x * 2.9), k = 1 + n * .16; a.setXYZ(i, q.x * k, q.y * k, q.z * k); } leaf.computeVertexNormals(); } // uneven crowns
   const trunks = [], leaves = [], G = ['#4f6d38', '#5d7a3f', '#6b8646', '#45622f'];
   for (let i = 0; i < 230; i++) { const s = rnd() < .62 ? -1 : 1, x = rnd(-120, 232), z = s < 0 ? -rnd(12, 88) : rnd(40, 90); if (x > -62 && x < 64 && z > -84) continue; const k = rnd(.9, 1.9); trunks.push([x, k * 1.1, z, k, k, k]); leaves.push([x, k * 3.2, z, k, k * rnd(.9, 1.3), k, rnd(6), G[i % 4]]); }
@@ -362,7 +369,7 @@ async function makeFilm(canvas) {
     for (const [a, b] of [[240, 344], [770, 858]]) for (let i = 0; i < 26; i++) clump(tufts, 4, rnd(a, b), -19.2, .22, GR, .7);
     const strew = (n, x0, x1, s) => { for (let i = 0; i < n * lite; i++) { const k = s * rnd(.5, 1.6); stones.push([rnd(x0, x1), -.02, (rnd() < .5 ? 1 : -1) * (5.5 + near() * 4), k, k * rnd(.5, .9), k * rnd(.7, 1.2), rnd(6), ST[Math.floor(rnd(4))]]); } };
     strew(700, -26, 236, .085); strew(260, 240, 344, .06); strew(260, 770, 858, .06); strew(900, 862, 1200, .1);
-    const gm = M('#ffffff', { roughness: .95, side: THREE.DoubleSide }); many(blade, gm, tufts); many(blade, gm, dry); many(new THREE.DodecahedronGeometry(1, 0), M('#ffffff', { roughness: .95, flatShading: true }), stones);
+    const gm = M('#ffffff', { roughness: .95, side: THREE.DoubleSide }); many(blade, gm, tufts); many(blade, gm, dry); many(new THREE.DodecahedronGeometry(1, 0), M('#ffffff', { roughness: .95, flatShading: true }), stones, scene, false);
   });
 
   /* road signs over the lane */
@@ -396,6 +403,7 @@ async function makeFilm(canvas) {
   { const t = add(scene, new THREE.CylinderGeometry(9, 9, 78, 28), M('#e8dcc6', { map: tile(winTex, 5, 3, 1) }), 1250, 39, -96, false); add(scene, new THREE.CylinderGeometry(10, 10, 3, 28), M('#cfc2aa'), 1250, 79, -96, false);
     const w = M('#f4efe4', { roughness: .5 }), g = new THREE.Group(); g.position.set(1136, 0, -52); scene.add(g); box(g, 22, 8, 20, w, 0, 4, 0); add(g, new THREE.SphereGeometry(7, 28, 18, 0, 7, 0, 1.75), M('#3f7f74', { roughness: .4 }), 0, 9, 0); for (const x of [-12, 12]) { add(g, new THREE.CylinderGeometry(1, 1.3, 26, 12), w, x, 13, 11); add(g, new THREE.CylinderGeometry(1.8, 1.8, .6, 12), w, x, 21, 11); add(g, new THREE.ConeGeometry(1.4, 4, 12), M('#3f7f74'), x, 28, 11); } }
 
+  await pause();
   /* ---- sky */
   const skyU = { top: { value: new THREE.Color() }, hor: { value: new THREE.Color() }, sun: { value: new THREE.Color() }, dir: { value: V(0, 1, 0) }, stars: { value: 0 }, uT: T };
   const NOISE = `float h21(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
@@ -435,6 +443,7 @@ async function makeFilm(canvas) {
     }`,
   })); sea.position.y = -3.6; sea.frustumCulled = false; scene.add(sea);
 
+  await pause();
   /* ---- lights */
   const sun = new THREE.DirectionalLight('#fff', 3); sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048); sun.shadow.bias = -.0004; sun.shadow.normalBias = .05; sun.shadow.radius = 5; Object.assign(sun.shadow.camera, { left: -34, right: 34, top: 34, bottom: -34, near: 1, far: 190 }); scene.add(sun, sun.target);
   const rim = new THREE.DirectionalLight('#fff', 1); scene.add(rim, rim.target);
@@ -476,6 +485,24 @@ async function makeFilm(canvas) {
     float sh=1.-smoothstep(0.,.22,l),hi=smoothstep(.25,.9,l);c+=keep*(sh*vec3(-.006,.004,.009)+hi*vec3(.035,.008,-.035)*warm);c=mix(vec3(l),c,1.06);
     c=clamp(c,0.,1.);c=mix(c*12.92,1.055*pow(c,vec3(1./2.4))-.055,step(.0031308,c));c+=(fract(sin(dot(gl_FragCoord.xy,vec2(12.9898,78.233)))*43758.5453)-.5)/255.;gl_FragColor=vec4(c,1.);}` })));
 
+  await pause();
+  /* ---- join parts that never move against each other, and share equal materials: far fewer things to draw each frame */
+  {
+    const live = new Set([lampM, tailM, lampOn, cityM]), loose = new Set([sky, sea, seal, ...cranes.flatMap((c) => c.rp)]), same = new Map();
+    const key = (m) => live.has(m) ? m.uuid : [m.type, m.color.getHex(), m.roughness, m.metalness, m.map?.uuid, m.bumpMap?.uuid, m.bumpScale, m.roughnessMap?.uuid, m.emissive.getHex(), m.emissiveIntensity, m.side, m.transparent, m.flatShading].join();
+    const groups = []; scene.traverse((o) => { if (o.children.length > 1 && !o.isLight) groups.push(o); });
+    for (const g of groups) {
+      const sets = new Map();
+      for (const o of g.children) { if (!o.isMesh || o.isInstancedMesh || loose.has(o) || o.children.length || !o.material.isMeshStandardMaterial) continue; const k = key(o.material); if (!same.has(k)) same.set(k, o.material); const id = k + o.castShadow; sets.has(id) ? sets.get(id).push(o) : sets.set(id, [o]); }
+      for (const list of sets.values()) {
+        const mat = same.get(key(list[0].material)); if (list.length === 1) { list[0].material = mat; continue; }
+        const parts = list.map((o) => { o.updateMatrix(); const q = (o.geometry.index ? o.geometry.toNonIndexed() : o.geometry.clone()).applyMatrix4(o.matrix); for (const n of Object.keys(q.attributes)) if (!['position', 'normal', 'uv'].includes(n)) q.deleteAttribute(n); return q; });
+        const m = new THREE.Mesh(mergeGeometries(parts), mat); m.castShadow = list[0].castShadow; m.receiveShadow = true; g.remove(...list); g.add(m);
+      }
+      if (groups.indexOf(g) % 12 === 0) await pause();
+    }
+  }
+
   /* ---- size */
   let soft_ = true, W_ = 0, H_ = 0, dpr = Math.min(devicePixelRatio || 1, 1.5), fit = 1;
   const resize = () => {
@@ -491,7 +518,7 @@ async function makeFilm(canvas) {
 
   /* ---- one frame */
   const cA = new THREE.Color(), cB = new THREE.Color(), mix = (i, j, t, k, out) => out.copy(cA.set(i[k])).lerp(cB.set(j[k]), t);
-  const render = (p, time) => {
+  const render = (p, time, dry) => { // dry: put everything in place without drawing
     T.value = still ? 4 : time;
     const [x, y, z] = boxAt(p), sail = p > .5 && p < .752, sx = shipX(p), bob = sail && !still ? Math.sin(time * .7) * .22 * ss(p, .5, .56) * (1 - ss(p, .7, .752)) : 0;
     ours.position.set(x, y + bob, z); ship.position.set(sx, bob, ship.position.z); ship.rotation.x = bob * .012;
@@ -528,54 +555,31 @@ async function makeFilm(canvas) {
     const off = track(SHOTS, p, (k) => k[1]), look = track(SHOTS, p, (k) => k[2]), f = lerp(fit, 1, ss(p, .56, .63) * (1 - ss(p, .66, .71)) * .35), br = still ? 0 : 1;
     cam.position.set(x + off[0] * f + Math.sin(time * .31) * .1 * br, Math.max(y + off[1] * (off[1] > 0 ? f : 1) + Math.sin(time * .23) * .06 * br, 1.1), z + off[2] * f);
     cam.lookAt(x + look[0], y + look[1], z + look[2]); cam.fov = track(SHOTS, p, (k) => k[3]); cam.updateProjectionMatrix(); sky.position.copy(cam.position);
-    aim(p); lensU.focus.value = cam.position.distanceTo(ours.position); lensU.amount.value = soft_ ? 5.5 : 0;
+    aim(p); if (dry) return; lensU.focus.value = cam.position.distanceTo(ours.position); lensU.amount.value = soft_ ? 5.5 : 0;
     gl.setRenderTarget(shot); gl.render(scene, cam); gl.setRenderTarget(null); gl.render(lens, lensCam);
   };
   resize(); addEventListener('resize', resize);
-  render(0, 0);
+  /* prepare every material and picture in the background, then draw the first frame. Doing it all in one frame froze the page */
+  await pause(); render(where(), 0, true); await pause();
+  /* one material at a time, with a breath in between. Browsers that can, compile them side by side while we wait */
+  const users = new Map(); scene.traverse((o) => { if (o.material) { const k = o.material.uuid + !!o.isInstancedMesh + !!o.instanceColor + o.receiveShadow; if (!users.has(k)) users.set(k, o); } });
+  const seen = new Set(), programs = [];
+  for (const o of users.values()) {
+    gl.setRenderTarget(shot); gl.compile(o, cam, scene); gl.setRenderTarget(null);
+    const g = gl.properties.get(o.material).currentProgram; if (g && !seen.has(g)) { seen.add(g); programs.push(g); await pause(); }
+  }
+  const side = gl.extensions.has('KHR_parallel_shader_compile'); for (const g of programs) { if (side) for (let n = 0; n < 400 && !g.isReady(); n++) await new Promise((r) => setTimeout(r, 15)); g.getUniforms(); await pause(); }
+  const pics = new Set(); scene.traverse((o) => { const m = o.material; if (m?.isMeshStandardMaterial) for (const k of ['map', 'bumpMap', 'roughnessMap', 'emissiveMap']) if (m[k]) pics.add(m[k]); });
+  for (const t of pics) { gl.initTexture(t); await pause(); }
+  /* warm up in small groups on a tiny picture: every shape and shadow reaches the graphics card, also those further down the route */
+  const bits = []; scene.traverse((o) => { if ((o.isMesh || o.isPoints) && o !== seal) { bits.push([o, o.visible, o.frustumCulled]); o.visible = false; o.frustumCulled = false; } });
+  shot.setSize(8, 8);
+  for (let i = 0; i < bits.length; i += 10) { const set = bits.slice(i, i + 10); for (const [o, v] of set) o.visible = v; render(where(), 0); for (const [o, , c] of set) { o.visible = false; o.frustumCulled = c; } await pause(); }
+  for (const [o, v] of bits) o.visible = v;
+  shot.setSize(Math.round(W_ * dpr), Math.round(H_ * dpr)); render(where(), 0); await pause();
+  /* slow machine: fewer pixels first, then no lens blur. lower() says false when nothing is left to give up */
+  const lower = () => { if (dpr > 1.1) dpr = Math.max(1, dpr * .8); else if (soft_) soft_ = false; else if (dpr > .65) dpr *= .85; else return false; resize(); return true; };
   let slow = 0;
-  const pace = (ms) => { slow = ms > 30 ? slow + 1 : Math.max(0, slow - 1); if (slow > 40) { slow = 0; if (dpr > 1.1) { dpr = Math.max(1, dpr * .8); resize(); } else if (soft_) soft_ = false; else if (dpr > .75) { dpr *= .85; resize(); } } }; // slow machine: fewer pixels first, then no lens blur
-  return { render, pace };
+  const pace = (ms) => { slow = Math.max(0, slow + (ms > 200 ? 14 : ms > 80 ? 5 : ms > 30 ? 1 : -1)); if (slow <= 40) return true; slow = 0; return lower() || ms < 80; }; // false: too slow to be worth showing
+  return { render, pace, lower, stop: () => { removeEventListener('resize', resize); gl.dispose(); } };
 }
-
-/* ---------------------------------------------------------------- the page */
-const film = $('#journey'), copies = $$('.jr-s', film), rail = $$('.jr-r a', film), first = $('.jr-s', film);
-const road = $('#jr-road'), seaPath = $('#jr-sea'), rider = $('#jr-dot'), place = $('#jr-place'), day = $('#jr-day');
-const roadLen = road.getTotalLength(), seaLen = seaPath.getTotalLength();
-const PLACES = [[0, 'East China Sea'], [.13, 'Taiwan Strait'], [.2, 'South China Sea'], [.42, 'Singapore Strait'], [.49, 'Malacca Strait'], [.6, 'Bay of Bengal'], [.71, 'South of Sri Lanka'], [.8, 'Arabian Sea'], [.985, 'Karachi']];
-let chapter = -1, tone = '', shownPlace = '', shownDay = '';
-const text = (p) => {
-  copies.forEach((el, i) => {
-    const [a, b] = CHAPTERS[i], v = Math.min(ss(p, a, a + .018), 1 - ss(p, b - .001, b + .015)), dy = (1 - ss(p, a, a + .024)) * 22 - ss(p, b, b + .02) * 18;
-    el.style.opacity = v; el.style.transform = `translate3d(0,${dy}px,0)`; el.style.visibility = v < .01 ? 'hidden' : 'visible';
-  });
-  const c = CHAPTERS.findIndex(([, b]) => p <= b + .02);
-  if (c !== chapter) { chapter = c; rail.forEach((a, i) => i === c ? a.setAttribute('aria-current', 'step') : a.removeAttribute('aria-current')); }
-  const tn = p > .328 && p < .86 ? 'night' : 'day'; if (tn !== tone) film.dataset.tone = tone = tn;
-  $('.jr-r i', film).style.transform = `scaleX(${p})`;
-  const r = ss(p, .135, .335), s = ss(p, .5, .752); road.style.strokeDashoffset = 1 - r; seaPath.style.strokeDashoffset = 1 - s;
-  const q = s > 0 ? seaPath.getPointAtLength(seaLen * s) : road.getPointAtLength(roadLen * r); rider.setAttribute('transform', `translate(${q.x} ${q.y})`);
-  let n = p < .15 ? 'Yiwu' : p < .33 ? 'Road to Ningbo' : p < .505 ? 'Ningbo port' : 'Karachi'; if (s > 0 && s < 1) for (const [k, l] of PLACES) if (s >= k) n = l;
-  if (n !== shownPlace) place.textContent = shownPlace = n;
-  const d = s > 0 && s < 1 ? `Sea day ${Math.max(1, Math.round(s * 20))} of about 20` : p < .06 ? 'Scroll to follow it' : p < .6 ? 'Before sailing' : 'Arrived'; if (d !== shownDay) day.textContent = shownDay = d;
-};
-const goal = () => { const r = film.getBoundingClientRect(); return { p: clamp(-r.top / Math.max(1, r.height - innerHeight)), on: r.bottom > 0 }; };
-rail.forEach((a, i) => a.addEventListener('click', (e) => { e.preventDefault(); scrollTo({ top: film.offsetTop + [0, .115, .24, .42, .62, .81, 1][i] * (film.offsetHeight - innerHeight), behavior: still ? 'auto' : 'smooth' }); }));
-$('#jr-go')?.addEventListener('click', () => window.openEnquiry());
-
-const start = (scenes) => {
-  /* the browser scrolls the page itself; only the picture follows a little behind, which hides wheel steps */
-  let at = goal().p, last = 0, drawn = -1;
-  film.classList.add('live'); at = goal().p; text(at); scenes.render(at, 0);
-  const loop = (time) => {
-    requestAnimationFrame(loop);
-    const { p, on } = goal(), dt = last ? Math.min(100, time - last) : 16;
-    if (!on || document.hidden || document.documentElement.classList.contains('dlg')) { if (!on) at = p; last = 0; return; } // rest while off screen or under the quote dialog
-    at = still || Math.abs(p - at) < .00004 ? p : at + (p - at) * (1 - Math.exp(-dt / 130));
-    if (at !== drawn) text(at);
-    if (!still || at !== drawn) scenes.render(at, time / 1000);
-    drawn = at; if (last) scenes.pace(time - last); last = time;
-  };
-  requestAnimationFrame(loop);
-};
-if (!navigator.connection?.saveData) makeFilm($('canvas', film)).then(start).catch((e) => console.warn('3D scene not available, showing the picture', e));
