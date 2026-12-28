@@ -26,7 +26,8 @@ python3 source/build.py
 - `source/src/enquiry.js`, `enquiry.css`: homepage enquiry bar and three step dialog.
 
 ## Homepage scroll journey
-- `source/src/film.js`: the 3D container journey in the top section, drawn with three.js. Stops, camera shots and light are lists at the top of the file. Its text is in `source/src/pages/index.html`.
+- `source/src/journey.js`: text, route bar and scrolling. It works at once with the still pictures in `source/static/journey/`, then loads `film.js`.
+- `source/src/film.js`: the live 3D scene, drawn with three.js. Camera shots and light are lists at the top of the file. Its text is in `source/src/pages/index.html`.
 - `source/static/vendor/`: three.js 0.170.0, served from this site.
 - `source/static/journey.webp`, `journey-phone.webp`: the still picture shown while it loads, or when 3D cannot run. Take new ones if the first scene changes.
 - The homepage cost calculator (`homecost` in `source/build.py`) uses the rates in `source/markets.py`, the same as the country pages.
