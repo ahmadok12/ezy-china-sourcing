@@ -25,6 +25,12 @@ python3 source/build.py
 - `source/photos/menu/`: small pictures for the main menu.
 - `source/src/enquiry.js`, `enquiry.css`: homepage enquiry bar and three step dialog.
 
+## Homepage scroll journey
+- `source/src/film.js`: the 3D container journey in the top section, drawn with three.js. Stops, camera shots and light are lists at the top of the file. Its text is in `source/src/pages/index.html`.
+- `source/static/vendor/`: three.js 0.170.0, served from this site.
+- `source/static/journey.webp`, `journey-phone.webp`: the still picture shown while it loads, or when 3D cannot run. Take new ones if the first scene changes.
+- The homepage cost calculator (`homecost` in `source/build.py`) uses the rates in `source/markets.py`, the same as the country pages.
+
 ## Quote forms
 The forms post to the Apps Script and show "Request sent" only when it answers `{"ok":true}`. Otherwise the visitor gets WhatsApp, email and copy buttons with the request filled in.
 
