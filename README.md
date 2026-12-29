@@ -30,7 +30,7 @@ python3 source/build.py
 - `source/src/film.js`: the live 3D scene, drawn with three.js. Camera shots and light are lists at the top of the file. Its text is in `source/src/pages/index.html`.
 - `source/static/vendor/`: three.js 0.170.0, served from this site.
 - `source/static/journey.webp`, `journey-phone.webp`: the still picture shown while it loads, or when 3D cannot run. Take new ones if the first scene changes.
-- `source/src/categories.js`: the homepage rows that move by themselves: "What are you importing?" (slow drift) and the two category sections with a dock (one card at a time). `DRIFT` and `REST` at the top set the speeds. Dock icons are 3D models: `source/dock3d/models.py` describes them, `spin.py` renders them with Blender, and the pictures go in `source/static/dock/`. Short names are `DOCKNAME` in `source/build.py`.
+- `source/src/categories.js`: the homepage rows that move by themselves: "What are you importing?" (slow drift) and the two category sections with a dock (one card at a time). `DRIFT` and `REST` at the top set the speeds. Dock icons are 3D models: `source/dock3d/models.py` describes them, `spin.py` renders them with Blender, and the pictures go in `source/static/dock/`. They use PBR materials and are lit by `studio.exr`, a photographed studio from Poly Haven (CC0). Short names are `DOCKNAME` in `source/build.py`.
 - The homepage cost calculator (`homecost` in `source/build.py`) uses the rates in `source/markets.py`, the same as the country pages.
 
 ## Quote forms
@@ -39,3 +39,4 @@ The forms post to the Apps Script and show "Request sent" only when it answers `
 ## Web address
 DOMAIN in `source/build.py` sets every canonical, sitemap and share address. If the site moves, change it, rebuild and push to `main`.
 - Arabic homepage: `arhome()` in `source/build.py`, words in `source/arabic.py`. It takes styles, map and rows from the English homepage. Its hero pictures are in `source/static/journey-ar/`.
+- Arabic category pages: `source/arabic_categories.py` and `source/arabic_categories2.py`. Ramadan dates in the seasonal page are estimates; extend `RM` after 2031. `source/photos/ar/` holds copies of top photos whose printed names still read correctly after mirroring.

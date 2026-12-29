@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Builds dist/ from src/. Run: python3 build.py   (no dependencies)"""
 import json,re,html,shutil,pathlib,datetime,hashlib,sys
-sys.path.insert(0,str(pathlib.Path(__file__).parent)); from markets import MARKETS,CHECKED,HUB; import arabic as AR; from arabic_products import PRODUCTS as ARPR
+sys.path.insert(0,str(pathlib.Path(__file__).parent)); from markets import MARKETS,CHECKED,HUB; import arabic as AR; from arabic_products import PRODUCTS as ARPROJ; from arabic_categories import CATEGORIES as ARCAT; from arabic_categories2 import MORE; ARCAT={**ARCAT,**MORE}; ARPR={**ARPROJ,**ARCAT}
 BRAND="Ezy China Sourcing"; SHORT="Ezy China"          # working name: change here
 DOMAIN="https://www.ezychinasourcing.online"    # the address visitors end on (the bare domain forwards to www). Change it here if the site moves, then rebuild
 PHONE="+92 303 9447337"; WA="923039447337"; EMAIL="ezychinasourcing@gmail.com"
@@ -146,8 +146,9 @@ def hero(h,crumb):
     ph=stage(h['slot'],h['alt'],h['brand'],tags,'full'); mo=f' style="--mo:{h["mo"]}"' if h.get('mo') else ''
     row=L in('strip','low'); pn=panel(h.get('panel'),row)
     return f'<section class="hero {L} {h.get("mod","")}"{mo}>{ph}<div class="wrap" style="{"margin-block:auto" if L=="strip" else ""}"><div class="col{" glass" if L=="card" else ""}">{crumb}{h1}{lead}{ex}{ct}{"" if row else pn}</div></div>{f"<div class=wrap>{pn}</div>" if row else ""}</section>'
+BARNOTE='Estimated monthly Google searches, from the 2026 trending products list published by Hostinger. Check demand in your own country before you order.'
 def bars(b):
-    mx=max([v for _,v in b] or [1]); return '<div class="bars">'+''.join(f'<div>{e(n)}<span><i style="--w:{v/mx*100:.0f}%"></i>{v:,}</span></div>' for n,v in b)+'</div><p class="fine" style="margin-top:16px">Estimated monthly Google searches, from the 2026 trending products list published by Hostinger. Check demand in your own country before you order.</p>'
+    mx=max([v for _,v in b] or [1]); return '<div class="bars">'+''.join(f'<div>{e(n)}<span><i style="--w:{v/mx*100:.0f}%"></i>{v:,}</span></div>' for n,v in b)+'</div><p class="fine" style="margin-top:16px">'+BARNOTE+'</p>'
 def thumb(slot,alt):
     # photos/cards/<slot>-card.webp: thumbnail copies without the orange lines
     f=ROOT/'photos'/'cards'/f'{slot}-card.webp'
@@ -156,7 +157,7 @@ def thumb(slot,alt):
     return f'<figure class="ph"><img src="img/{f.name}" width="660" height="804" alt="{e(alt)}" loading="lazy"></figure>'
 def cards(m): return '<div class="dir">'+''.join(f'<a href="{s}.html" style="--op:{op}">{thumb(h,TITLES[s])}<span class="glass"><b>{TITLES[s]}</b><small>{t}</small></span></a>' for s,h,t,op in CATS[m.group(1)])+'</div>'
 DOCKNAME={'ecommerce-smart-gadgets':'Gadgets','ecommerce-beauty-products':'Beauty','ecommerce-fitness-wellness':'Fitness','ecommerce-home-living':'Home','ecommerce-pet-supplies':'Pets','ecommerce-baby-products':'Baby','ecommerce-outdoor-camping':'Outdoor','wholesale-household-goods':'Household','wholesale-bags-luggage':'Bags','wholesale-fashion-jewelry':'Jewelry','wholesale-hardware-tools':'Tools','wholesale-clothing-textiles':'Clothing','wholesale-seasonal-decor':'Seasonal'}   # shorter names under the icons
-def model(s,up=''): return f'<i><img src="{up}dock/{s}.webp" width="192" height="192" alt="" loading="lazy" draggable="false"></i>'   # 3D product, rendered by source/dock3d
+def model(s,up=''): return f'<i><img src="{up}dock/{s}.webp" width="224" height="224" alt="" loading="lazy" draggable="false"></i>'   # 3D product, rendered by source/dock3d
 def catcard(s,h,name,t): return f'<a class="cz-c" href="{s}.html" draggable="false">{thumb(h,name)}<span><b>{name}</b><small>{t}</small></span></a>'
 def catrow(m): return ''.join(catcard(s,h,TITLES[s],t) for s,h,t,op in CATS[m.group(1)])   # homepage: pictures of one group
 def catdock(m): return ''.join(f'<li><a href="{s}.html">{model(s)}<b>{DOCKNAME.get(s,TITLES[s])}</b></a></li>' for s,*_ in CATS[m.group(1)])   # and the dock below them
@@ -242,14 +243,17 @@ for slug,m,body in load():
 
 # ---------- Arabic pages, right to left, in ar/ ----------
 (D/'ar').mkdir(exist_ok=True)
-def arphoto(slot,alt,lb=None):
+def arphoto(slot,alt,lb=None,flip=True):
     """Top photo mirrored so its calm side sits under right to left text. Labels and pointer lines are mirrored with it."""
     from PIL import Image
-    w,h=Image.open(next((ROOT/'photos').glob(slot+'.*'))).size; T=iter(lb or AR.LB[slot]); L=LINES.get(slot,[]); sw=lambda d:{'':'R','R':''}.get(d,d); f=lambda x:round(100-x,2); out=''
-    for x,y,d in [(q[4],q[5],q[6]) for q in L] or [q[:3] for q in LABELS[slot]]: out+=f'<span class="lb glass {sw(d)}" style="--x:{f(x)}%;--y:{y}%">{next(T)}</span>'
+    w,h=Image.open(next((ROOT/'photos').glob(slot+'.*'))).size; T=iter(lb or AR.LB.get(slot,[])); L=LINES.get(slot,[]); sw=(lambda d:{'':'R','R':''}.get(d,d)) if flip else (lambda d:d); f=(lambda x:round(100-x,2)) if flip else (lambda x:x); out=''
+    for x,y,d in [(q[4],q[5],q[6]) for q in L] or [q[:3] for q in LABELS.get(slot,[])]: out+=f'<span class="lb glass {sw(d)}" style="--x:{f(x)}%;--y:{y}%">{next(T)}</span>'
     for q in L: out+=f'<svg class="ln" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M{f(q[0])} {q[1]}L{f(q[2])} {q[3]}L{f(q[4])} {q[5]}"/></svg><i class="an" style="left:{f(q[0])}%;top:{q[1]}%"></i>'
-    return f'<figure class="ph full hs" style="--ar:1.78"><div class="stage" style="--sa:{w/h:.4f};--px:.15"><img class="fl" src="../img/{slot}.webp" srcset="../img/{slot}-s.webp 800w, ../img/{slot}.webp {w}w" sizes="100vw" width="{w}" height="{h}" alt="{e(alt)}" fetchpriority="high">{out}</div></figure>'
-def arhero(slot,alt,v,crumb,cta): return f'<section class="hero strip r sc sd nw">{arphoto(slot,alt,v.get('lb'))}<div class="wrap" style="margin-block:auto"><div class="col">{crumb}<h1><span class="kw">{v["kw"]}</span>{v["h1"]}</h1><p class="lead">{v["lead"]}</p><div class="row">'+''.join(f'<a class="btn{" ghost" if i else ""}" href="{u}">{t}</a>' for i,(u,t) in enumerate(cta))+f'</div></div></div><div class="wrap">{panel(v["panel"],True)}</div></section>'
+    own=ROOT/'photos'/'ar'/f'{slot}.webp'; name=slot   # photos/ar: copies whose printed names still read correctly after mirroring
+    if own.exists():
+        name=slot+'-ar'; m=Image.open(own); shutil.copy(own,D/'img'/f'{name}.webp'); m.thumbnail((800,800)); m.save(D/'img'/f'{name}-s.webp',quality=80)
+    return f'<figure class="ph full hs" style="--ar:1.78"><div class="stage" style="--sa:{w/h:.4f};--px:.15"><img{' class="fl"' if flip else ""} src="../img/{name}.webp" srcset="../img/{name}-s.webp 800w, ../img/{name}.webp {w}w" sizes="100vw" width="{w}" height="{h}" alt="{e(alt)}" fetchpriority="high">{out}</div></figure>'
+def arhero(slot,alt,v,crumb,cta): return f'<section class="hero strip r sc sd nw">{arphoto(slot,alt,v.get('lb'),v.get('flip',True))}<div class="wrap" style="margin-block:auto"><div class="col">{crumb}<h1><span class="kw">{v["kw"]}</span>{v["h1"]}</h1><p class="lead">{v["lead"]}</p><div class="row">'+''.join(f'<a class="btn{" ghost" if i else ""}" href="{u}">{t}</a>' for i,(u,t) in enumerate(cta))+f'</div></div></div><div class="wrap">{panel(v["panel"],True)}</div></section>'
 def arform(topic,ph,btn='أرسل الطلب'): return f"""<form class="q" data-topic="{topic}" novalidate><label>ماذا تريد أن تورّد؟<textarea id="need" name="need" placeholder="{ph}" required></textarea></label>
 <label class="hf">الاسم<input id="name" name="name" autocomplete="name" required></label><label class="hf">البريد الإلكتروني أو واتساب<input id="contact" name="contact" autocomplete="email" dir="auto" required></label>
 <label class="hf">بلد الوصول<input id="dest" name="dest" autocomplete="country-name" required></label><label class="hf">الكمية أو الميزانية (اختياري)<input id="vol" name="vol"></label>
@@ -263,7 +267,7 @@ def arnav(slug):
 <nav class="nav" aria-label="القائمة الرئيسية"><a class="brand" href="./" aria-label="{BRAND}">{logo("../")}</a><ul class="mbar" id="mbar">{li}<li><a class="al" lang="en" hreflang="en" href="{en}">English</a></li></ul><a class="btn" href="{'#quote' if slug!='request-a-quote' else '#need'}">اطلب عرض سعر</a><button class="burger" type="button" aria-expanded="false" aria-controls="mbar" aria-label="القائمة"></button></nav>"""
 def aroff(): return '<ul class="ofl">'+''.join(f'<li><i class="ofcc {c.lower()}" aria-hidden="true">{c}</i><div><h3>{n}</h3><p dir="ltr" lang="en">{e(a)}</p><a href="{e(gmap(a))}" target="_blank" rel="noopener">عرض على خرائط Google</a></div></li>' for (c,_,a,_,_),n in zip(OFFICES,AR.OFFICES))+'</ul>'
 def arreach(): return f'<div class="rch"><a href="https://wa.me/{WA}" target="_blank" rel="noopener"><b>واتساب</b><span dir="ltr">{PHONE}</span></a><a href="tel:+{WA}"><b>اتصال</b><span dir="ltr">{PHONE}</span></a><a href="mailto:{EMAIL}"><b>البريد</b><span dir="ltr">{EMAIL}</span></a></div>'
-def arfoot(slug): return f"""<footer class="foot"><div class="wrap"><div class="fo f5" style="margin-top:0;padding-top:0;border:0"><div><a class="brand" href="./" style="display:flex">{logo("../")}</a><p style="margin-top:12px;max-width:34ch">وكيل توريد من الصين لتجار الجملة والمتاجر الإلكترونية والمشاريع الكاملة.</p></div><div><p class="lab">الصفحات العربية</p>{''.join(f'<a href="{u}">{t}</a>' for u,t in AR.NAV[:3])}<a href="request-a-quote.html">اطلب عرض سعر</a></div><div><p class="lab">تجهيز المشاريع</p>{''.join(f'<a href="{s}.html">{v["crumb"]}</a>' for s,v in ARPR.items())}</div><div><p class="lab">تواصل معنا</p><a href="https://wa.me/{WA}" target="_blank" rel="noopener">واتساب <span dir="ltr">{PHONE}</span></a><a href="mailto:{EMAIL}" dir="ltr" style="text-align:right">{EMAIL}</a></div><div><p class="lab">بالإنجليزية</p><a href="../{HUB}.html" hreflang="en">قواعد الاستيراد حسب البلد</a><a href="../how-to-import-from-china.html" hreflang="en">دليل الاستيراد من الصين</a><a href="../privacy.html" hreflang="en">الخصوصية</a></div></div><div class="b"><span>© {datetime.date.today().year} <span dir="ltr">{BRAND}</span></span></div></div></footer>"""
+def arfoot(slug): return f"""<footer class="foot"><div class="wrap"><div class="fo f5" style="margin-top:0;padding-top:0;border:0"><div><a class="brand" href="./" style="display:flex">{logo("../")}</a><p style="margin-top:12px;max-width:34ch">وكيل توريد من الصين لتجار الجملة والمتاجر الإلكترونية والمشاريع الكاملة.</p></div><div><p class="lab">الصفحات العربية</p>{''.join(f'<a href="{u}">{t}</a>' for u,t in AR.NAV[:3])}<a href="request-a-quote.html">اطلب عرض سعر</a></div><div><p class="lab">تجهيز المشاريع</p>{''.join(f'<a href="{s}.html">{v["crumb"]}</a>' for s,v in ARPROJ.items())}</div><div><p class="lab">تواصل معنا</p><a href="https://wa.me/{WA}" target="_blank" rel="noopener">واتساب <span dir="ltr">{PHONE}</span></a><a href="mailto:{EMAIL}" dir="ltr" style="text-align:right">{EMAIL}</a></div><div><p class="lab">بالإنجليزية</p><a href="../{HUB}.html" hreflang="en">قواعد الاستيراد حسب البلد</a><a href="../how-to-import-from-china.html" hreflang="en">دليل الاستيراد من الصين</a><a href="../privacy.html" hreflang="en">الخصوصية</a></div></div><div class="fm" style="padding:26px 0 0">{''.join(f'<p class="lab" style="margin:14px 0 4px">{t}</p><div>'+''.join(f'<a href="{s}.html">{ARCAT[s]["crumb"]}</a>' for s,*_ in CATS[k])+'</div>' for k,t in(('e','للمتاجر الإلكترونية'),('w','لتجار الجملة')))}</div><div class="b"><span>© {datetime.date.today().year} <span dir="ltr">{BRAND}</span></span></div></div></footer>"""
 W='background:#fff;--bg:#fff;--ink:#18181B;--mut:#52525B;--line:rgba(24,24,27,.14);color:#18181B'
 def arcost(first='uae'):
     """The homepage cost tool in Arabic: same rates as the English one, words from arabic.py."""
@@ -341,11 +345,15 @@ def arquote():
 <div class="nv"><button type="button" class="btn ghost" id="bk">رجوع</button><button type="button" class="btn" id="nx">متابعة</button><button class="btn" id="sd" data-t="أرسل الطلب">أرسل الطلب</button></div></form></div></section><script data-page>{js}</script>"""
     return q['title'],q['desc'],body,None,'اطلب عرض سعر','hero-wholesale','منصة شحن مغلفة في مستودع'
 def arproduct(slug):
-    v=ARPR[slug]; body=(SRC/'pages'/f'{slug}.html').read_text().split('\n---\n',1)[1]
+    v=ARPR[slug]; fm,body=(SRC/'pages'/f'{slug}.html').read_text().split('\n---\n',1); B=json.loads(fm).get('bars',[])
     for a,c in v['tr']: assert a in body,('text not found on the English page',slug,a); body=body.replace(a,c)
     CUR[0]='ar/'+slug; it=items(dict(items=v['items']),slug).replace('src="img/','src="../img/').replace('Brand names are demo labels that show where your own brand would go.','الأسماء التجارية للعرض فقط، وتوضح مكان علامتك.')
     crumb=f'<nav class="crumb" aria-label="مسار التنقل"><a href="./">الرئيسية</a> / {v["crumb"]}</nav>'
-    body=body.replace('{{hero}}',f"<style>{v['css']}</style>"+arhero(v['slot'],v['alt'],v,crumb,v['cta'])).replace('{{items}}',it).replace('{{faq}}',faq(v['faq'])).replace('{{related}}',archips(v['related'])); body=re.sub(r'\{\{form:.+?\}\}',lambda _:arform(*v['form']),body)
+    body=body.replace('{{hero}}',f"<style>{v['css']}</style>"+arhero(v['slot'],v['alt'],v,crumb,v['cta']) if '{{hero}}' in body else '').replace('{{items}}',it).replace('{{faq}}',faq(v['faq'])).replace('{{related}}',archips(v['related'])); body=re.sub(r'\{\{form:.+?\}\}',lambda _:arform(*v['form']),body)
+    if '{{bars}}' in body: assert len(B)==len(v['bars']); body=body.replace('{{bars}}',bars([(n,x) for n,(_,x) in zip(v['bars'],B)]).replace(BARNOTE,'تقدير لعدد عمليات البحث الشهرية في Google، من قائمة المنتجات الرائجة 2026 التي نشرتها Hostinger. تحقق من الطلب في بلدك قبل أن تطلب.'))
+    if '{{crumb}}' in body: body=body.replace('{{crumb}}',crumb)+f"<style>{v['css']}</style>"   # category pages with their own top section
+    body=re.sub(r'\{\{photo:(.+?)\}\}',lambda m:ph(m).replace('src="img/','src="../img/').replace('"img/','"../img/').replace(', img/',', ../img/'),body)
+    for a,c in v.get('labels',[]): body=body.replace(a,c)
     return v['title'],v['desc'],body,v['faq'],v['crumb'],v['slot'],v['alt']
 ARDESC=[]
 for slug,(t,d,body,fq,crumb,slot,alt) in {'index':arhome(),**{MK(k):armarket(k) for k in AR.MARKETS},**{s:arproduct(s) for s in ARPR},'request-a-quote':arquote()}.items():
@@ -366,7 +374,7 @@ for slug,(t,d,body,fq,crumb,slot,alt) in {'index':arhome(),**{MK(k):armarket(k) 
 <link rel="preload" href="../fonts/plex-arabic-600.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../site.css"><script>document.documentElement.classList.add('js')</script>
 <script type="application/ld+json">{ld}</script></head>
-<body class="{'dark' if slug=='request-a-quote' else ''}">
+<body class="{'dark' if slug=='request-a-quote' or ARPR.get(slug,{}).get('cls')=='dark' or slug=='ecommerce-smart-gadgets' else ''}">
 {arnav(slug)}
 <main id="main">
 {body}
