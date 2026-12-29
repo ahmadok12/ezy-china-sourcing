@@ -511,9 +511,10 @@ export async function makeFilm(canvas, where = () => 0, calm = () => new Promise
     const wide = W_ > 860; fit = wide ? clamp(1.62 / cam.aspect, .94, 1.3) : 1.55; // stand further back on a phone
     aim(0);
   };
+  const textSide = document.documentElement.dir === 'rtl' ? -1 : 1; // Arabic: text on the right, so the picture slides to the left
   const aim = (p) => { // slide the picture away from the text; the first screen also holds the enquiry bar
     const wide = W_ > 860, t = ss(p, .045, .1);
-    cam.setViewOffset(W_, H_, wide ? -W_ * lerp(.2, .17, t) : 0, wide ? -H_ * .1 : -H_ * lerp(.27, .17, t), W_, H_);
+    cam.setViewOffset(W_, H_, wide ? -W_ * lerp(textSide < 0 ? .13 : .2, .17, t) * textSide : 0, wide ? -H_ * .1 : -H_ * lerp(.27, .17, t), W_, H_);
   };
 
   /* ---- one frame */
