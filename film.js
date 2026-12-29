@@ -111,8 +111,8 @@ THREE.ShaderChunk.fog_fragment = `#ifdef USE_FOG
 #endif`; // fogNear carries the mist density
 
 /* ---------------------------------------------------------------- the film */
-export async function makeFilm(canvas, where = () => 0) {
-  const pause = () => new Promise((r) => setTimeout(r)); // hand the page back to the visitor between pieces of work
+export async function makeFilm(canvas, where = () => 0, calm = () => new Promise((r) => setTimeout(r))) {
+  const pause = calm; // hand the page back between pieces of work, and wait while the visitor is scrolling
   await Promise.race([Promise.all([document.fonts.load('800 80px Inter'), document.fonts.load('600 40px Inter')]), new Promise((r) => setTimeout(r, 2500))]);
   const gl = new THREE.WebGLRenderer({ canvas, antialias: false, powerPreference: 'high-performance' });
   gl.toneMapping = THREE.NoToneMapping;
@@ -581,5 +581,7 @@ export async function makeFilm(canvas, where = () => 0) {
   const lower = () => { if (dpr > 1.1) dpr = Math.max(1, dpr * .8); else if (soft_) soft_ = false; else if (dpr > .65) dpr *= .85; else return false; resize(); return true; };
   let slow = 0;
   const pace = (ms) => { slow = Math.max(0, slow + (ms > 200 ? 14 : ms > 80 ? 5 : ms > 30 ? 1 : -1)); if (slow <= 40) return true; slow = 0; return lower() || ms < 80; }; // false: too slow to be worth showing
-  return { render, pace, lower, stop: () => { removeEventListener('resize', resize); gl.dispose(); } };
+  /* real time for one picture: reading a pixel back makes the graphics card finish first */
+  const px = new Uint8Array(4), cost = () => { const t = performance.now(); render(where(), t / 1000); const c = gl.getContext(); c.readPixels(0, 0, 1, 1, c.RGBA, c.UNSIGNED_BYTE, px); return performance.now() - t; };
+  return { render, pace, lower, cost, stop: () => { removeEventListener('resize', resize); gl.dispose(); } };
 }

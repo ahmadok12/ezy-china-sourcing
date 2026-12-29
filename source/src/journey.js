@@ -48,18 +48,25 @@ const loop = (time) => {
   if (!on || document.hidden || document.documentElement.classList.contains('dlg')) { if (!on) at = p; last = 0; return; } // rest while off screen or under the quote dialog
   at = still || Math.abs(p - at) < .00004 ? p : at + (p - at) * (1 - Math.exp(-dt / 130)); // the picture follows a little behind, which hides wheel steps
   if (at !== drawn) { text(at); if (!scenes) picture(at); }
-  if (scenes && (!still || at !== drawn)) { scenes.render(at, time / 1000); if (last && !scenes.pace(time - last) && !forced) { scenes.stop(); scenes = null; film.classList.remove('live'); picture(at); } }
+  if (scenes && (!still || at !== drawn)) { scenes.render(at, time / 1000); if (last && !scenes.pace(time - last) && !forced) { const s = scenes; scenes = null; film.classList.remove('live'); picture(at); setTimeout(s.stop, 900); } }
   drawn = at; last = time;
 };
 text(at); requestAnimationFrame(loop);
 
-/* the live scene: not for visitors who save data, and not before the page itself has been drawn */
+/* the live scene: not for visitors who save data, and not before the page itself has been drawn.
+   It is built only while nobody is scrolling, so building it never makes the page stutter */
+let moved = 0; for (const n of ['scroll', 'wheel', 'touchmove', 'keydown', 'pointerdown']) addEventListener(n, () => { moved = performance.now(); }, { passive: true });
+const frame = () => new Promise(requestAnimationFrame);
+const calm = async () => { do { await frame(); await new Promise((r) => setTimeout(r)); } while (!forced && (performance.now() - moved < 350 || film.getBoundingClientRect().bottom < 0)); };
 const live = async () => {
-  const { makeFilm } = await import('./film.js'); const s = await makeFilm($('canvas', film), () => at);
-  /* try a few frames out of sight first. A device that cannot keep up stays with the pictures */
-  const frame = () => new Promise(requestAnimationFrame); let t0 = await frame(), sum = 0;
-  for (let i = 0; i < 5; i++) { s.render(at, t0 / 1000); const t1 = await frame(); if (!forced && t1 - t0 > (i ? 700 : 2000)) { s.stop(); return; } if (i > 1) sum += Math.min(2000, t1 - t0); t0 = t1; }
-  if (!forced) { if (sum / 3 > 220) { s.stop(); return; } if (sum / 3 > 45) { s.lower(); s.lower(); } }
+  const { makeFilm } = await import('./film.js'); const s = await makeFilm($('canvas', film), () => at, calm);
+  /* find a size this device draws easily, out of sight. If there is none, the pictures stay */
+  if (!forced) for (;;) {
+    const c = []; for (let i = 0; i < 4; i++) { await calm(); c.push(s.cost()); if (c[i] > 400 && i) break; } const ms = Math.min(...c.slice(1));
+    if (ms <= 11) break; if (ms > 90 || !s.lower()) { if (ms > 20) { s.stop(); return; } break; }
+  }
+  await calm(); s.render(at, performance.now() / 1000); await calm(); // the change over happens at rest too
   scenes = s; last = 0; drawn = -1; requestAnimationFrame(() => requestAnimationFrame(() => film.classList.add('live')));
 };
-if (!navigator.connection?.saveData) requestAnimationFrame(() => setTimeout(() => live().catch((e) => console.warn('3D scene not available, keeping the pictures', e))));
+const begin = () => setTimeout(() => live().catch((e) => console.warn('3D scene not available, keeping the pictures', e)), 300);
+if (!navigator.connection?.saveData) document.readyState === 'complete' ? begin() : addEventListener('load', begin, { once: true });
