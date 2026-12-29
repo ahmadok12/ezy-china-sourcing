@@ -69,5 +69,11 @@ const live = async () => {
   await calm(); s.render(at, performance.now() / 1000); await calm(); // the change over happens at rest too
   scenes = s; last = 0; drawn = -1; requestAnimationFrame(() => requestAnimationFrame(() => film.classList.add('live')));
 };
-const begin = () => setTimeout(() => live().catch((e) => console.warn('3D scene not available, keeping the pictures', e)), 300);
+/* without a graphics chip the scene would be built, found too slow and thrown away, so do not start it */
+const chip = () => {
+  const c = document.createElement('canvas'), gl = c.getContext('webgl2', { failIfMajorPerformanceCaveat: true }); if (!gl) return false;
+  const i = gl.getExtension('WEBGL_debug_renderer_info'), n = i ? gl.getParameter(i.UNMASKED_RENDERER_WEBGL) : ''; gl.getExtension('WEBGL_lose_context')?.loseContext();
+  return !/swiftshader|llvmpipe|softpipe|software|basic render/i.test(n);
+};
+const begin = () => setTimeout(() => (forced || chip()) && live().catch((e) => console.warn('3D scene not available, keeping the pictures', e)), 300);
 if (!navigator.connection?.saveData) document.readyState === 'complete' ? begin() : addEventListener('load', begin, { once: true });
