@@ -10,7 +10,7 @@ const film = $('#journey'), copies = $$('.jr-s', film), rail = $$('.jr-r a', fil
 const road = $('#jr-road'), seaPath = $('#jr-sea'), rider = $('#jr-dot'), place = $('#jr-place'), day = $('#jr-day');
 const roadLen = road.getTotalLength(), seaLen = seaPath.getTotalLength();
 const AR = document.documentElement.lang === 'ar', t = (en, ar) => AR ? ar : en, home = new URL('.', import.meta.url);
-const PLACES = [[0, t('East China Sea', 'بحر الصين الشرقي')], [.13, t('Taiwan Strait', 'مضيق تايوان')], [.2, t('South China Sea', 'بحر الصين الجنوبي')], [.42, t('Singapore Strait', 'مضيق سنغافورة')], [.49, t('Malacca Strait', 'مضيق ملقا')], [.6, t('Bay of Bengal', 'خليج البنغال')], [.71, t('South of Sri Lanka', 'جنوب سريلانكا')], [.8, t('Arabian Sea', 'بحر العرب')], [.985, t('Karachi', 'كراتشي')]];
+const PLACES = [[0, t('East China Sea', 'بحر الصين الشرقي')], [.13, t('Taiwan Strait', 'مضيق تايوان')], [.2, t('South China Sea', 'بحر الصين الجنوبي')], [.42, t('Singapore Strait', 'مضيق سنغافورة')], [.49, t('Malacca Strait', 'مضيق ملقا')], [.6, t('Bay of Bengal', 'خليج البنغال')], [.71, t('South of Sri Lanka', 'جنوب سريلانكا')], [.8, t('Arabian Sea', 'بحر العرب')], [.985, t('Your port', 'ميناؤك')]];
 let chapter = -1, tone = '', shownPlace = '', shownDay = '';
 const text = (p) => {
   copies.forEach((el, i) => {
@@ -23,9 +23,9 @@ const text = (p) => {
   $('.jr-r i', film).style.transform = `scaleX(${p})`;
   const r = ss(p, .135, .335), s = ss(p, .5, .752); road.style.strokeDashoffset = 1 - r; seaPath.style.strokeDashoffset = 1 - s;
   const q = s > 0 ? seaPath.getPointAtLength(seaLen * s) : road.getPointAtLength(roadLen * r); rider.setAttribute('transform', `translate(${q.x} ${q.y})`);
-  let n = p < .15 ? t('Yiwu', 'ييوو') : p < .33 ? t('Road to Ningbo', 'الطريق إلى نينغبو') : p < .505 ? t('Ningbo port', 'ميناء نينغبو') : t('Karachi', 'كراتشي'); if (s > 0 && s < 1) for (const [k, l] of PLACES) if (s >= k) n = l;
+  let n = p < .15 ? t('Yiwu', 'ييوو') : p < .33 ? t('Road to Ningbo', 'الطريق إلى نينغبو') : p < .505 ? t('Ningbo port', 'ميناء نينغبو') : t('Your port', 'ميناؤك'); if (s > 0 && s < 1) for (const [k, l] of PLACES) if (s >= k) n = l;
   if (n !== shownPlace) place.textContent = shownPlace = n;
-  const d = s > 0 && s < 1 ? t(`Sea day ${Math.max(1, Math.round(s * 20))} of about 20`, `اليوم ${Math.max(1, Math.round(s * 20))} من نحو 20 في البحر`) : p < .06 ? t('Scroll to follow it', 'مرّر لتتبعها') : p < .6 ? t('Before sailing', 'قبل الإبحار') : t('Arrived', 'وصلت'); if (d !== shownDay) day.textContent = shownDay = d;
+  const d = s > 0 && s < 1 ? t(`Sea day ${Math.max(1, Math.round(s * 20))}`, `اليوم ${Math.max(1, Math.round(s * 20))} في البحر`) : p < .06 ? t('Scroll to follow it', 'مرّر لتتبعها') : p < .6 ? t('Before sailing', 'قبل الإبحار') : t('Arrived', 'وصلت'); if (d !== shownDay) day.textContent = shownDay = d;
 };
 const goal = () => { const r = film.getBoundingClientRect(); return { p: clamp(-r.top / Math.max(1, r.height - innerHeight)), on: r.bottom > 0 }; };
 rail.forEach((a, i) => a.addEventListener('click', (e) => { e.preventDefault(); scrollTo({ top: film.offsetTop + STOPS[i] * (film.offsetHeight - innerHeight), behavior: still ? 'auto' : 'smooth' }); }));

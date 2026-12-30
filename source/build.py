@@ -295,7 +295,7 @@ def arhome():
     h=AR.HOME; en=(SRC/'pages'/'index.html').read_text().split('\n---\n',1)[1]
     def css(mark): i=en.index(mark); i=en.rindex('<style>',0,i); return en[i:en.index('</style>',i)+8]
     def cut(a,z): i=en.index(a); return en[i:en.index(z,i)+len(z)]
-    flag=cut('<svg class="cnf"','</svg>').replace('Flag of China','علم الصين'); sea=cut('<svg viewBox="0 0 670 390"','</svg>').replace('Map of the sea route from Ningbo past Singapore and Sri Lanka to Karachi','خريطة الطريق البحري من نينغبو مروراً بسنغافورة وسريلانكا إلى كراتشي')
+    flag=cut('<svg class="cnf"','</svg>').replace('Flag of China','علم الصين'); sea=cut('<svg viewBox="0 0 670 390"','</svg>').replace('Map of the sea route from Ningbo past Singapore and Sri Lanka to your port','خريطة الطريق البحري من نينغبو مروراً بسنغافورة وسريلانكا إلى مينائك')
     pause=cut('<button class="cz-b"','</button>').replace('aria-label="Pause"','aria-label="إيقاف الحركة"')
     card=lambda s,slot,n,t: f'<a class="cz-c" {aru(s)} draggable="false">{thumb(slot,n).replace(chr(34)+"img/",chr(34)+"../img/")}<span><b>{n}</b><small>{t}</small></span></a>'
     def group(k,i,cls,t,p,s,c):
@@ -313,7 +313,7 @@ def arhome():
 @media(max-width:860px){.jr-s,.jr-s.h1{left:0;width:auto}.jr-m p{text-align:right}.jr-s h1{font-size:clamp(1.9rem,8.4vw,2.9rem)}.jr-s h2{font-size:clamp(1.9rem,8.6vw,3rem)}.jr-s>p{line-height:1.65}}
 </style><script type="importmap">{"imports":{"three":"../vendor/three.module.min.js"}}</script><link rel="modulepreload" href="../journey.js"><link rel="modulepreload" href="../film.js" fetchpriority="low"><link rel="modulepreload" href="../vendor/three.module.min.js" fetchpriority="low">
 <noscript><style>#journey{height:100svh!important}</style></noscript>"""+f"""
-<section id="journey" data-tone="day" aria-label="حاوية واحدة من ييوو إلى كراتشي"><div class="jr-p">
+<section id="journey" data-tone="day" aria-label="حاوية واحدة من ييوو إلى مينائك"><div class="jr-p">
 <div class="jr-v"><picture><source media="(max-width:860px)" srcset="../journey-phone.webp"><img src="../journey-ar/0.webp" width="1600" height="884" alt="رافعة شوكية تحمّل كراتين في حاوية برتقالية تحمل اسم Ezy China Sourcing في ييوو" fetchpriority="high"></picture><canvas aria-hidden="true"></canvas></div>
 <div class="jr-w">{text}</div>
 <div class="jr-d"><div><nav class="jr-r" aria-label="محطات الطريق"><i></i><div>{stops}</div></nav><div class="jr-m"><p><b id="jr-place">ييوو</b><span id="jr-day">مرّر لتتبعها</span></p>{sea}</div><a class="jr-x" href="#checks">تخطَّ</a></div></div>
