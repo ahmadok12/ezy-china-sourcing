@@ -1,4 +1,4 @@
-/* Homepage hero: one container from Yiwu to Karachi, drawn live with three.js (vendor/). Scrolling moves it.
+/* Homepage hero: one container from Yiwu to your port, drawn live with three.js (vendor/). Scrolling moves it.
    journey.js runs the text and the scrolling, shows still pictures first, and loads this file. */
 import * as THREE from 'three';
 import { RoundedBoxGeometry } from './vendor/RoundedBoxGeometry.js';
@@ -152,7 +152,7 @@ export async function makeFilm(canvas, where = () => 0, calm = () => new Promise
     g.fillStyle = '#fff6ec'; g.textBaseline = 'alphabetic'; 
     g.font = '800 188px Inter, Arial'; g.fillText('EZY CHINA', 520, 232); g.fillText('SOURCING', 520, 392);
     g.font = '600 34px Inter, Arial'; g.textAlign = 'right';
-    ['YIWU', 'NINGBO', 'KARACHI'].forEach((s, i) => g.fillText(s, w - 90, 96 + i * 44));
+    ['YIWU', 'NINGBO', 'YOUR PORT'].forEach((s, i) => g.fillText(s, w - 90, 96 + i * 44));
   });
   const plainTex = paint(512, 512, (g, w, h) => { g.fillStyle = ORANGE; g.fillRect(0, 0, w, h); wear(g, w, h); });
   const cartonTex = paint(256, 256, (g, w, h) => {
@@ -378,7 +378,7 @@ export async function makeFilm(canvas, where = () => 0, calm = () => new Promise
     const face = (big, small) => paint(1024, 400, (c, w, h) => { c.fillStyle = col; c.fillRect(0, 0, w, h); c.strokeStyle = '#fff'; c.lineWidth = 9; c.beginPath(); c.roundRect(16, 16, w - 32, h - 32, 26); c.stroke(); c.fillStyle = '#fff'; c.textAlign = 'center'; c.font = '700 150px Inter, "Noto Sans CJK SC", "PingFang SC", "Microsoft YaHei", "Noto Nastaliq Urdu", "Geeza Pro", Arial'; c.fillText(big, w / 2, 190); c.font = '700 96px Inter, Arial'; c.fillText(small, w / 2, 322); });
     const f = add(g, new THREE.PlaneGeometry(8.6, 3.36), M('#fff', { map: face(big, small), roughness: .5 }), -.2, 7.8, -.6); f.rotation.y = -Math.PI / 2; const b = add(g, new THREE.PlaneGeometry(8.6, 3.36), M('#fff', { map: face(backBig, backSmall), roughness: .5 }), .2, 7.8, -.6); b.rotation.y = Math.PI / 2;
   };
-  sign(208, '宁波港', 'Ningbo Port', '#1f6a4a', '义乌', 'Yiwu'); sign(905, 'کراچی', 'Karachi', '#1f5e86', 'بندرگاہ', 'Port');
+  sign(208, '宁波港', 'Ningbo Port', '#1f6a4a', '义乌', 'Yiwu'); sign(905, 'Your Port', 'Container Terminal', '#1f5e86', 'Your Port', 'Container Terminal');
 
   /* sheds and yards */
   const shed = (x, z, w, d, h, wall, text, tcol) => {
@@ -387,7 +387,7 @@ export async function makeFilm(canvas, where = () => 0, calm = () => new Promise
     const t = paint(1024, 160, (c, cw, ch) => { c.clearRect(0, 0, cw, ch); c.fillStyle = tcol; c.textBaseline = 'middle'; c.font = '700 112px Inter, "Noto Sans CJK SC", "PingFang SC", "Microsoft YaHei", Arial'; c.fillText(text, 6, 86); });
     add(g, new THREE.PlaneGeometry(22, 3.44), new THREE.MeshStandardMaterial({ map: t, transparent: true, roughness: .8 }), -w / 2 + 13, h - 1.9, d / 2 + .1, false);
   };
-  shed(76, -56, 84, 24, 9, '#d9d4c8', '义乌 Yiwu', '#26323a'); shed(1086, -58, 70, 22, 8.4, '#e2d3b8', 'Karachi', '#5a3a22');
+  shed(76, -56, 84, 24, 9, '#d9d4c8', '义乌 Yiwu', '#26323a'); shed(1086, -58, 70, 22, 8.4, '#e2d3b8', 'Your warehouse', '#5a3a22');
   const yard = []; // boxes stacked behind both quays, and a few in each yard
   for (const cx of [X1, X2]) for (let bx = -5; bx <= 5; bx++) for (let r = 0; r < 6; r++) { if (cx === X1 ? bx > 1 : bx < -1) continue; const x = cx + bx * 13.4 + (bx >= 0 ? 6 : -6); for (let t = 0; t < 1 + Math.floor(rnd(4)); t++) yard.push([x, 1.45 + t * 2.92, 46 + r * 2.8, 1, 1, 1, 0, STACK[Math.floor(rnd(8))]]); }
   for (const [x, z, n] of [[30, -27, 2], [44, -27, 1], [1096, -28, 2], [-30, -30, 2], [1030, -30, 1]]) for (let t = 0; t < n; t++) yard.push([x, 1.45 + t * 2.92, z, 1, 1, 1, 0, STACK[Math.floor(rnd(8))]]);
